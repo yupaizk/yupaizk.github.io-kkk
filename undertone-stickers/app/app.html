@@ -362,7 +362,7 @@ const POWDERS=[['銀白','#FFFFFF'],['金','#FFD98A'],['玫瑰金','#FFB9A3'],['
 const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;};
 const mixHex=(h,w,t)=>{const a=parseInt(h.slice(1),16),b=parseInt(w.slice(1),16);const m=i=>Math.round((a>>i&255)*(1-t)+(b>>i&255)*t);return '#'+[16,8,0].map(i=>m(i).toString(16).padStart(2,'0')).join('');};
 function layers(k,shape){const p=D.pat[k];if(!p)return[];return Array.isArray(p)?p:(p[shape]||[]);}
-function nailKeys(n,shape){const k=['sh/'+shape,'ed/'+shape,'gl/'+shape,'gs/'+shape,'fs/'+n.mat,'fl/'+n.mat,'fb/'+n.mat,'fa/'+n.mat];
+function nailKeys(n,shape){const k=['sh/'+shape,'ed/'+shape,'mt/'+shape,'gl/'+shape,'gs/'+shape,'fs/'+n.mat,'fl/'+n.mat,'fb/'+n.mat,'fa/'+n.mat];
   if(n.pw)k.push('fl/chrome','fb/chrome');if(n.eye)k.push('ey/silk');
   (n.pats||[]).forEach(p=>k.push(...layers(p.k,shape)));(n.st||[]).forEach(s=>k.push('st/'+s.id));return k;}
 const SC=[];
@@ -410,6 +410,7 @@ function drawNail(n,shape,bed,withSt=true){
     col.drawImage(pc.canvas,0,0);al.drawImage(im(key),0,0,NW,NH);});}
   col.globalCompositeOperation='multiply';col.drawImage(im('fs/'+n.mat),0,0,NW,NH);
   if(METAL.has(n.mat)){col.globalCompositeOperation='multiply';col.fillStyle='#9A9A9A';col.fillRect(0,0,NW,NH);}   // 金屬本身偏暗，亮的地方都是反光
+  if(n.pw){col.globalCompositeOperation='multiply';col.globalAlpha=.3*(n.pw.s??.7);powderFill(col,n.pw);col.fillRect(0,0,NW,NH);col.globalAlpha=1;}   // 淺底色上也看得到鏡面粉的光色
   const E=n.eye;
   if(E){band(eb,E.pos,E.w??.5,'#FFFFFF',1);   // 貓眼：光帶以外稍微壓暗，磁粉集中在光帶
     tx.fillStyle=`rgba(0,0,0,${(E.pos==='cloud'||E.pos==='full'?.14:.3)*(E.s??.85)})`;tx.fillRect(0,0,NW,NH);tx.globalCompositeOperation='destination-out';tx.drawImage(eb.canvas,0,0);
@@ -418,10 +419,10 @@ function drawNail(n,shape,bed,withSt=true){
   // 反光
   const soft=SOFT.has(n.mat),G=n.gloss||'shine';li.fillStyle='#000';li.fillRect(0,0,NW,NH);
   li.globalAlpha=G==='shine'?(soft?.2:1):G==='satin'?(soft?.25:.6):(soft?.1:.22);li.drawImage(im((G==='shine'?'fl/':'fb/')+n.mat),0,0,NW,NH);li.globalAlpha=1;
-  const metal=METAL.has(n.mat);if(metal){li.globalCompositeOperation='lighter';li.globalAlpha=G==='matte'?.5:1.3;li.drawImage(im((G==='shine'?'fl/':'fb/')+n.mat),0,0,NW,NH);li.globalAlpha=1;li.globalCompositeOperation='source-over';}
+  const metal=METAL.has(n.mat);if(metal){li.globalCompositeOperation='lighter';li.globalAlpha=G==='matte'?.5:1.3;li.drawImage(im((G==='shine'?'fl/':'fb/')+n.mat),0,0,NW,NH);li.globalAlpha=G==='shine'?1:G==='satin'?.7:.4;li.drawImage(im('mt/'+shape),0,0,NW,NH);li.globalAlpha=1;li.globalCompositeOperation='source-over';}
   if(METAL.has(n.mat)||n.pw){li.globalCompositeOperation='multiply';if(n.pw)powderFill(li,{c:mixHex(n.pw.c,'#FFFFFF',.35),c2:n.pw.c2&&mixHex(n.pw.c2,'#FFFFFF',.35)});else li.fillStyle=mixHex(n.color,'#FFFFFF',.28);li.fillRect(0,0,NW,NH);li.globalCompositeOperation='source-over';}
-  if(n.pw){tx.globalCompositeOperation='source-over';tx.globalAlpha=1;tx.clearRect(0,0,NW,NH);tx.fillStyle='#000';tx.fillRect(0,0,NW,NH);tx.drawImage(im((G==='shine'?'fl/':'fb/')+'chrome'),0,0,NW,NH);
-    tx.globalCompositeOperation='multiply';powderFill(tx,n.pw);tx.fillRect(0,0,NW,NH);li.globalCompositeOperation='lighter';li.globalAlpha=Math.min(1,(n.pw.s??.7)*(G==='matte'?.6:1.25));li.drawImage(tx.canvas,0,0);li.globalAlpha=Math.max(0,(n.pw.s??.7)-.45);li.drawImage(tx.canvas,0,0);li.globalAlpha=1;li.globalCompositeOperation='source-over';}
+  if(n.pw){tx.globalCompositeOperation='source-over';tx.globalAlpha=1;tx.clearRect(0,0,NW,NH);tx.fillStyle='#000';tx.fillRect(0,0,NW,NH);tx.drawImage(im((G==='shine'?'fl/':'fb/')+'chrome'),0,0,NW,NH);tx.globalCompositeOperation='lighter';tx.globalAlpha=.6;tx.drawImage(im('mt/'+shape),0,0,NW,NH);tx.globalAlpha=1;
+    tx.globalCompositeOperation='multiply';powderFill(tx,n.pw);tx.fillRect(0,0,NW,NH);li.globalCompositeOperation='lighter';li.globalAlpha=Math.min(1,(n.pw.s??.7)*(G==='matte'?.55:.95));li.drawImage(tx.canvas,0,0);li.globalAlpha=1;li.globalCompositeOperation='source-over';}
   if(E){const s=E.s??.85;tx.globalCompositeOperation='source-over';tx.globalAlpha=1;tx.clearRect(0,0,NW,NH);tx.drawImage(eb.canvas,0,0);tx.globalCompositeOperation='source-in';tx.fillStyle=E.c;tx.fillRect(0,0,NW,NH);
     li.globalCompositeOperation='lighter';li.globalAlpha=.34*s;li.drawImage(tx.canvas,0,0);
     tx.globalCompositeOperation='source-over';tx.clearRect(0,0,NW,NH);tx.fillStyle='#000';tx.fillRect(0,0,NW,NH);tx.drawImage(im('ey/silk'),0,0,NW,NH);tx.globalCompositeOperation='multiply';tx.fillStyle=E.c;tx.fillRect(0,0,NW,NH);
@@ -438,7 +439,7 @@ async function paint(cv,n,shape,bed,withSt=true){await ready(nailKeys(n,shape));
   x.imageSmoothingQuality='high';x.drawImage(drawNail(n,shape,bed,withSt),0,0,cv.width,cv.height);}
 // 預先解碼底色、甲型
 Object.keys(D.fin).forEach(k=>['fs/','fl/','fb/','fa/'].forEach(p=>im(p+k)));
-D.items.filter(i=>i.kind==='shape').forEach(i=>['sh/','ed/','gl/','gs/'].forEach(p=>im(p+i.key)));
+D.items.filter(i=>i.kind==='shape').forEach(i=>['sh/','ed/','gl/','gs/','mt/'].forEach(p=>im(p+i.key)));
 
 /* ---------- 手 ---------- */
 const FINGERS=[['拇指',1.14],['食指',1],['中指',1.04],['無名指',1],['小指',.86]];

@@ -186,7 +186,12 @@ def topcoat(m):
     rim = np.exp(-((d - 5) / 3.5) ** 2) * .16 * (1 - ss(.85, 1, t))    # 邊緣一圈細亮邊（厚凝膠的邊）
     g = gaussian_filter(main, 1.1) + gaussian_filter(glow + root, 10) + gaussian_filter(rim, 1.2)
     g = np.clip(g, 0, 1) * m
-    return Image.fromarray((g * 255).astype(np.uint8)).convert('RGB')
+    # 鏡面金屬的環境倒影：跟著甲面弧度的寬亮帶＋暗帶，柔和、沒有硬直條
+    env = .62 * np.exp(-((u + .36) / .24) ** 2) + .30 * np.exp(-((u - .5) / .2) ** 2) + .10
+    env *= .8 + .2 * np.cos(t * 3.0)
+    env = np.clip(gaussian_filter(env * m, 4), 0, 1) * m
+    return (Image.fromarray((g * 255).astype(np.uint8)).convert('RGB'),
+            Image.fromarray((env * 255).astype(np.uint8)).convert('RGB'))
 
 PAT = {}
 def build_assets():
@@ -196,8 +201,8 @@ def build_assets():
         blk = Image.new('RGBA', e.size, (0, 0, 0, 0)); blk.putalpha(e.split()[3])
         add('ed/' + s, blk, 'alpha')
     for s, f in N['shapes'].items():   # 亮油高光：沿著甲型邊緣走的柔和反光（每種甲型一張）
-        g = topcoat(np.asarray(Image.open(os.path.join(NAILS, f['mask'])).split()[3]) > 127)
-        add('gl/' + s, g, 'rgb'); add('gs/' + s, g.filter(ImageFilter.GaussianBlur(16)), 'rgb')
+        g, env = topcoat(np.asarray(Image.open(os.path.join(NAILS, f['mask'])).split()[3]) > 127)
+        add('mt/' + s, env, 'rgb'); add('gl/' + s, g, 'rgb'); add('gs/' + s, g.filter(ImageFilter.GaussianBlur(16)), 'rgb')
     ref = np.asarray(Image.open(os.path.join(NAILS, N['shapes']['almond']['mask'])).split()[3]) > 127
     # 貓眼的「中間材質」：很細的磁粉，順著磁力方向排列，看起來像絲綢的細閃
     rng = np.random.default_rng(7)
@@ -208,16 +213,22 @@ def build_assets():
     silk = np.clip((silk - silk.mean()) * 9 + .5, 0, 1)
     tex = np.clip(fine * .9 + silk * .55, 0, 1)
     add('ey/silk', Image.fromarray((tex * 255).astype(np.uint8)).convert('RGB'), 'rgb')
+    from scipy.ndimage import median_filter
+    def flatten(a):
+        # 3D 打光留下的直條（亮條和暗條都有）只跟 x 有關：每欄中位數是直條，換成大範圍平滑後的值
+        prof = np.median(a, 0)
+        base = gf(median_filter(prof, size=(181, 1), mode='nearest'), (25, 0), mode='nearest')
+        return a - prof[None] + base[None]
     for k, f in N['finishes'].items():
         sh = np.asarray(Image.open(os.path.join(NAILS, f['shade'])).convert('RGB'), np.float32) / 255
+        # 明暗層也有兩條直的暗線（燈光的陰影面）：把比寬的明暗變化更暗的窄條補平
+        sh = np.clip(flatten(sh), 0, 1)
         p92 = np.percentile(sh[ref].mean(-1), 92)        # 提亮：明暗層最亮的地方拉到接近 1，顏色不再偏暗
         sh = np.clip(sh * min(1.35, .97 / max(p92, 1e-3)), 0, 1) ** .9
         add('fs/' + k, Image.fromarray((sh * 255).astype(np.uint8)), 'rgb')
         li = np.asarray(Image.open(os.path.join(NAILS, f['light'])).convert('RGB'), np.float32)
         # 去掉 3D 燈光留下的兩條直條反光：每欄取中位數當成直條，只扣掉比寬柔光多出來的窄條部分，亮片等細節保留
-        prof = np.median(li, 0)
-        stripe = np.clip(prof - gf(prof, (40, 0), mode='nearest'), 0, None)
-        li = Image.fromarray(np.clip(li - stripe[None], 0, 255).astype(np.uint8))
+        li = Image.fromarray(np.clip(flatten(li), 0, 255).astype(np.uint8))
         if k in SOFT: li = li.filter(ImageFilter.GaussianBlur(12))
         add('fl/' + k, li, 'rgb')
         add('fb/' + k, li.filter(ImageFilter.GaussianBlur(14)), 'rgb')   # 霧面／緞光用的柔光
