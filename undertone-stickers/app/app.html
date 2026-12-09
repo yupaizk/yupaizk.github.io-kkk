@@ -349,7 +349,7 @@ const DEF_GLOSS=k=>k==='cream'?'matte':k==='velvet'?'satin':'shine';
 // 舊的材質 key 轉成 材質＋光澤＋貓眼
 function normMat(k){if(k==='matte')return{mat:'cream',gloss:'matte'};if(k==='cateye')return{mat:'gloss',gloss:'shine',eye:{pos:'center',c:'#E9E4FF',s:.85,w:.5}};
   if(k==='cateye2')return{mat:'gloss',gloss:'shine',eye:{pos:'double',c:'#E9E4FF',s:.85,w:.5}};return{mat:MATS.includes(k)?k:'gloss',gloss:DEF_GLOSS(k)};}
-const SOFT=new Set(['gloss','cream','jelly','glass','milky','satin']);   // 這些材質主要靠亮油高光
+const SOFT=new Set(['gloss','cream','jelly','glass','milky','satin','frost']);   // 這些材質主要靠亮油高光
 const METAL=new Set(['chrome']);                                        // 金屬：反光整個染上底色
 // 甲片本身的底（半透明底色會透出這個顏色）
 const SKINS=[['透明甲片','#F4F0ED'],['奶白甲片','#FBF7F1'],['裸粉甲片','#F2D3C9'],['黑底甲片','#2A2A2E']];

@@ -20,6 +20,7 @@ const HOLO=canvasTex(512,(x,n)=>{const d=x.createImageData(n,n);for(let j=0;j<n;
 const RAINBOW=canvasTex(512,(x,n)=>{const g=x.createLinearGradient(0,0,n,n);['#F7C6E0','#C9D8F8','#BFF0E4','#F8F0C0','#F2C8F0','#C6E0FA','#D8F7D0','#F7C6E0'].forEach((c,i,a)=>g.addColorStop(i/(a.length-1),c));x.fillStyle=g;x.fillRect(0,0,n,n);},1);RAINBOW.colorSpace=THREE.SRGBColorSpace;
 const SATIN=canvasTex(256,(x,n)=>{x.fillStyle='rgb(128,128,255)';x.fillRect(0,0,n,n);for(let i=0;i<n;i++){const v=128+Math.sin(i*.9)*6+(rnd()-.5)*10;x.fillStyle=`rgb(${v|0},128,255)`;x.fillRect(i,0,1,n);}},4);
 const FROST=canvasTex(256,(x,n)=>{const d=x.createImageData(n,n);for(let k=0;k<n*n*4;k+=4){d.data[k]=128+(rnd()-.5)*60;d.data[k+1]=128+(rnd()-.5)*60;d.data[k+2]=255;d.data[k+3]=255;}x.putImageData(d,0,0);},3);
+const MIRROR=canvasTex(512,(x,n)=>{const g=x.createLinearGradient(0,0,n*.8,n);[[0,'#8E949E'],[.18,'#FFFFFF'],[.3,'#C9CED6'],[.46,'#5E646E'],[.58,'#E9ECF0'],[.66,'#FFFFFF'],[.8,'#9AA0AA'],[1,'#D8DCE2']].forEach(([t,c])=>g.addColorStop(t,c));x.fillStyle=g;x.fillRect(0,0,n,n);},1);MIRROR.colorSpace=THREE.SRGBColorSpace;
 // ---------- 材質 ----------
 const C=(c,d)=>new THREE.Color(c||d);
 const MATS={
@@ -39,7 +40,8 @@ const MATS={
   sticker:c=>new THREE.MeshPhysicalMaterial({color:C(c,0xF4F6FA),roughness:.5,clearcoat:1,clearcoatRoughness:.02}),
   holo:c=>new THREE.MeshPhysicalMaterial({map:RAINBOW,color:C(c,0xFFFFFF),metalness:.7,roughness:.12,iridescence:1,iridescenceIOR:2,iridescenceThicknessRange:[100,1400],normalMap:HOLO,normalScale:new THREE.Vector2(.18,.18),clearcoat:1,clearcoatRoughness:.03}),
   glitter:c=>new THREE.MeshPhysicalMaterial({color:C(c,0xDDE3EC),metalness:.9,roughness:.28,normalMap:FLAKE,normalScale:new THREE.Vector2(1.4,1.4),clearcoat:1,clearcoatRoughness:.03}),
-  mirror:c=>new THREE.MeshPhysicalMaterial({color:C(c,0xF4F6FA),metalness:1,roughness:.04,clearcoat:1,clearcoatRoughness:0}),
+  // 鏡面貼紙：平面金屬只會反射一片均勻的灰，所以加一張斜向亮暗交錯的倒影當顏色
+  mirror:c=>new THREE.MeshPhysicalMaterial({map:MIRROR,color:C(c,0xFFFFFF),metalness:1,roughness:.05,clearcoat:1,clearcoatRoughness:0}),
 };
 // ---------- 形狀 ----------
 function roundPoly(pts,rd){const s=new THREE.Shape(),L=pts.length,lp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
@@ -51,7 +53,7 @@ const SH={
   heart:()=>{const s=new THREE.Shape();s.moveTo(0,-.85);s.bezierCurveTo(-.4,-.55,-1.02,-.1,-.97,.33);s.bezierCurveTo(-.93,.8,-.38,.98,0,.5);s.bezierCurveTo(.38,.98,.93,.8,.97,.33);s.bezierCurveTo(1.02,-.1,.4,-.55,0,-.85);return s;},
   moon:()=>{const s=new THREE.Shape();s.absarc(0,0,1,Math.PI*.36,Math.PI*1.64,false);s.absarc(.45,.02,.8,Math.PI*1.72,Math.PI*.28,true);return s;},
   drop:()=>{const s=new THREE.Shape();s.moveTo(0,1);s.bezierCurveTo(.15,.55,.72,.08,.72,-.3);s.absarc(0,-.3,.72,0,-Math.PI,true);s.bezierCurveTo(-.72,.08,-.15,.55,0,1);return s;},
-  ellipse:(rx,ry)=>{const s=new THREE.Shape();s.absellipse(0,0,rx,ry,0,TAU);return s;},
+  ellipse:(rx,ry)=>{const s=new THREE.Shape(),N=72;for(let i=0;i<N;i++){const t=i/N*TAU;i?s.lineTo(Math.cos(t)*rx,Math.sin(t)*ry):s.moveTo(rx,0);}s.closePath();return s;},   // 不重複起點，倒角不會有接縫
   cross:()=>{const a=.24,b=.7,t=.28;return roundPoly([[-a,1],[a,1],[a,t+a],[b,t+a],[b,t-a],[a,t-a],[a,-1],[-a,-1],[-a,t-a],[-b,t-a],[-b,t+a],[-a,t+a]],.18);},
   cloud:()=>{const s=new THREE.Shape();s.moveTo(-.9,-.3);s.bezierCurveTo(-1.08,-.02,-.82,.32,-.5,.22);s.bezierCurveTo(-.44,.72,.12,.8,.22,.4);s.bezierCurveTo(.48,.64,.92,.44,.86,.06);s.bezierCurveTo(1.12,-.02,1.1,-.46,.78,-.5);s.lineTo(-.7,-.5);s.bezierCurveTo(-.92,-.5,-.98,-.4,-.9,-.3);return s;},
   leaf:()=>{const s=new THREE.Shape();s.moveTo(0,-1);s.bezierCurveTo(.55,-.6,.6,.4,0,1);s.bezierCurveTo(-.6,.4,-.55,-.6,0,-1);return s;},
@@ -95,10 +97,10 @@ function bowTail(m,sg,o={}){const L=o.L??1.15,w=o.w??.2,ang=o.ang??-1.15;
 function bowKnot(m){const g=new THREE.SphereGeometry(1,64,48);const p=g.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);if(z<0)z*=.2;z*=1+.08*Math.cos(y*9);p.setXYZ(i,x*.2,y*.27,z*.2);}g.computeVertexNormals();const me=new THREE.Mesh(g,m);me.position.z=.22;return me;}
 // ---------- 元素 ----------
 const EL={
-  star:(m,o)=>[mesh(o.flat?flatS(SH.star()):puff(SH.star(.5,.22)),m)],
+  star:(m,o)=>[mesh(o.flat?flatS(SH.star()):puff(SH.star(.5,.22),o.k??1),m)],
   sharpstar:(m,o)=>[mesh(o.flat?flatS(SH.sharpstar()):facet(SH.sharpstar()),m)],
   sparkle:(m,o)=>[mesh(o.flat?flatS(SH.sparkle()):puff(SH.sparkle(),.7),m)],
-  heart:(m,o)=>[mesh(o.flat?flatS(SH.heart()):puff(SH.heart(),1.2),m)],
+  heart:(m,o)=>[mesh(o.flat?flatS(SH.heart()):puff(SH.heart(),o.k??1.2),m)],
   moon:(m,o)=>[mesh(o.flat?flatS(SH.moon()):puff(SH.moon(),.85),m)],
   drop:(m,o)=>[mesh(o.flat?flatS(SH.drop()):puff(SH.drop(),1.2),m)],
   cross:(m,o)=>[mesh(o.flat?flatS(SH.cross()):puff(SH.cross(),.7),m)],

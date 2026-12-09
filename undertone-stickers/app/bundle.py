@@ -156,7 +156,7 @@ if '--quiz' in sys.argv:  # 檢查用：印出每個選項推到的風格
 
 # ---------------------------------------------------------------- 打包素材
 
-SOFT = {'gloss', 'cream', 'jelly', 'glass', 'milky', 'satin', 'matte'}
+SOFT = {'gloss', 'cream', 'jelly', 'glass', 'milky', 'satin', 'matte', 'frost'}
 
 def topcoat(m):
     """亮油高光（灰階）：左上一顆橢圓反光、右下一點小亮點、甲尖和甲根各一點柔光。

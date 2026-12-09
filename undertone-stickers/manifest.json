@@ -2335,5 +2335,182 @@
   "flat": true,
   "tint": true,
   "batch": 2
+ },
+ {
+  "file": "stickers/gem-gemflower.png",
+  "element": "gemflower",
+  "element_zh": "水鑽花",
+  "material": "gem",
+  "material_zh": "刻面水鑽",
+  "flat": false,
+  "tint": false,
+  "batch": 3
+ },
+ {
+  "file": "stickers/gem-gemflower-pink.png",
+  "element": "gemflower",
+  "element_zh": "水鑽花",
+  "material": "gem",
+  "material_zh": "刻面水鑽",
+  "flat": false,
+  "tint": false,
+  "batch": 3,
+  "color": "#F4A6C6"
+ },
+ {
+  "file": "stickers/gold-gemflower.png",
+  "element": "gemflower",
+  "element_zh": "水鑽花",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 3
+ },
+ {
+  "file": "stickers/gel-lips-red.png",
+  "element": "lips",
+  "element_zh": "嘴唇",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": false,
+  "batch": 3,
+  "color": "#D8304A"
+ },
+ {
+  "file": "stickers/gold-lips.png",
+  "element": "lips",
+  "element_zh": "嘴唇",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 3
+ },
+ {
+  "file": "stickers/glitter-lips-pink.png",
+  "element": "lips",
+  "element_zh": "嘴唇",
+  "material": "glitter",
+  "material_zh": "亮粉貼紙（平面）",
+  "flat": false,
+  "tint": false,
+  "batch": 3,
+  "color": "#F4A6C6"
+ },
+ {
+  "file": "stickers/sticker-lips.png",
+  "element": "lips",
+  "element_zh": "嘴唇",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 3
+ },
+ {
+  "file": "stickers/gel-evileye.png",
+  "element": "evileye",
+  "element_zh": "藍眼睛",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": false,
+  "batch": 3,
+  "color": "#1E3F9A"
+ },
+ {
+  "file": "stickers/sticker-evileye.png",
+  "element": "evileye",
+  "element_zh": "藍眼睛",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": false,
+  "batch": 3,
+  "color": "#1E3F9A"
+ },
+ {
+  "file": "stickers/gel-bunny.png",
+  "element": "bunny",
+  "element_zh": "兔子",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 3
+ },
+ {
+  "file": "stickers/matte-bunny-pink.png",
+  "element": "bunny",
+  "element_zh": "兔子",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": false,
+  "batch": 3,
+  "color": "#F6D3DC"
+ },
+ {
+  "file": "stickers/gold-bunny.png",
+  "element": "bunny",
+  "element_zh": "兔子",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 3
+ },
+ {
+  "file": "stickers/sticker-bunny.png",
+  "element": "bunny",
+  "element_zh": "兔子",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 3
+ },
+ {
+  "file": "stickers/gel-cat.png",
+  "element": "cat",
+  "element_zh": "貓咪",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 3
+ },
+ {
+  "file": "stickers/gel-cat-black.png",
+  "element": "cat",
+  "element_zh": "貓咪",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": false,
+  "batch": 3,
+  "color": "#2A2A30"
+ },
+ {
+  "file": "stickers/silver-cat.png",
+  "element": "cat",
+  "element_zh": "貓咪",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 3
+ },
+ {
+  "file": "stickers/sticker-cat.png",
+  "element": "cat",
+  "element_zh": "貓咪",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 3
  }
 ]

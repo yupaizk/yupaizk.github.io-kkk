@@ -384,7 +384,7 @@
 "mirror",
 "mirror-heart",
 {
-"flat": true
+"k": 0.3
 }
 ],
 [
@@ -392,7 +392,7 @@
 "mirror",
 "mirror-star",
 {
-"flat": true
+"k": 0.3
 }
 ],
 [
@@ -1528,6 +1528,138 @@
 "m2": [
 "pearl"
 ]
+}
+],
+[
+"gemflower",
+"gem",
+"gem-gemflower",
+{
+"m2": [
+"pearl",
+null
+]
+}
+],
+[
+"gemflower",
+"gem",
+"gem-gemflower-pink",
+{
+"col": "#F4A6C6",
+"m2": [
+"pearl",
+null
+]
+}
+],
+[
+"gemflower",
+"gold",
+"gold-gemflower",
+{
+"m2": [
+"pearl",
+null
+]
+}
+],
+[
+"lips",
+"gel",
+"gel-lips-red",
+{
+"col": "#D8304A"
+}
+],
+[
+"lips",
+"gold",
+"gold-lips"
+],
+[
+"lips",
+"glitter",
+"glitter-lips-pink",
+{
+"col": "#F4A6C6"
+}
+],
+[
+"lips",
+"sticker",
+"sticker-lips",
+{
+"flat": true
+}
+],
+[
+"evileye",
+"gel",
+"gel-evileye",
+{
+"col": "#1E3F9A"
+}
+],
+[
+"evileye",
+"sticker",
+"sticker-evileye",
+{
+"col": "#1E3F9A",
+"flat": true
+}
+],
+[
+"bunny",
+"gel",
+"gel-bunny"
+],
+[
+"bunny",
+"matte",
+"matte-bunny-pink",
+{
+"col": "#F6D3DC"
+}
+],
+[
+"bunny",
+"gold",
+"gold-bunny"
+],
+[
+"bunny",
+"sticker",
+"sticker-bunny",
+{
+"flat": true
+}
+],
+[
+"cat",
+"gel",
+"gel-cat"
+],
+[
+"cat",
+"gel",
+"gel-cat-black",
+{
+"col": "#2A2A30"
+}
+],
+[
+"cat",
+"silver",
+"silver-cat"
+],
+[
+"cat",
+"sticker",
+"sticker-cat",
+{
+"flat": true
 }
 ]
 ]

@@ -102,9 +102,30 @@ return {
   gemrow:(m)=>{const out=[];for(let i=-2;i<=2;i++){const pts=[[0,-.25],[.55,.12],[1,.34],[1,.42],[.66,.72],[.44,.78],[0,.78]].map(([x,y])=>new THREE.Vector2(x,y));const g=new THREE.LatheGeometry(pts,16).toNonIndexed();g.computeVertexNormals();
     const me=new THREE.Mesh(g,m);me.rotation.x=Math.PI/2;me.scale.setScalar(.3);me.position.set(i*.66,0,.08);out.push(me);}return out;},
   // 飄帶
-  ribbon:(m)=>{DS(m);const A=.5,F=1.05;const g=new ParametricGeometry((u,v,p)=>{const x=-1.1+2.2*u,y=A*Math.sin(u*TAU*F+.3),tw=Math.PI*(.15+.8*u),w=.3*(1-.3*Math.pow(2*u-1,2)),vv=v*2-1;
-      const dy=Math.cos(u*TAU*F+.3)*A*TAU*F/2.2,nl=Math.hypot(1,dy);p.set(x-dy/nl*vv*w*Math.cos(tw),y+1/nl*vv*w*Math.cos(tw),.4+vv*w*Math.sin(tw)*.6+.05*Math.sin(u*9));},200,16);
+  ribbon:(m)=>{DS(m);
+    // 捲曲緞帶：一條寬緞帶繞一個圈再飄出去，寬面朝上、轉彎處稍微翻面露出摺痕；後段比前段高，交叉時從上面跨過
+    const C=new THREE.CatmullRomCurve3([[-1.2,-.7],[-.75,-.2],[-.2,.35],[.4,.5],[.62,.05],[.25,-.38],[-.25,-.12],[-.12,.45],[.45,.85],[1.2,.6]].map(([x,y])=>new THREE.Vector3(x,y,0)),false,'catmullrom',.5);
+    const g=new ParametricGeometry((u,v,p)=>{const c=C.getPointAt(u),t=C.getTangentAt(u),n=new THREE.Vector3(-t.y,t.x,0),tw=.75*Math.sin(u*Math.PI*3.2),w=.23*(1-.25*Math.pow(2*u-1,4)),vv=v*2-1;
+      p.set(c.x+n.x*vv*w*Math.cos(tw),c.y+n.y*vv*w*Math.cos(tw),.22+.55*u+vv*w*Math.sin(tw));},260,12);
     g.computeVertexNormals();return [new THREE.Mesh(g,m)];},
+  // 水鑽花：六顆小圓鑽圍一顆珍珠
+  gemflower:(m,o)=>{const out=[];const pts=[[0,-.25],[.55,.12],[1,.34],[1,.42],[.66,.72],[.44,.78],[0,.78]].map(([x,y])=>new THREE.Vector2(x,y));
+    for(let k=0;k<6;k++){const g=new THREE.LatheGeometry(pts,12).toNonIndexed();g.computeVertexNormals();const me=new THREE.Mesh(g,m);me.rotation.x=Math.PI/2;me.scale.setScalar(.36);const a=k/6*TAU+Math.PI/2;me.position.set(Math.cos(a)*.62,Math.sin(a)*.62,.08);out.push(me);}
+    out.push(sphere(o.m2||MATS.pearl(),.3,0,0,.3));return out;},
+  // 嘴唇
+  lips:(m,o)=>{const up=new THREE.Shape();up.moveTo(-1,0);up.bezierCurveTo(-.7,.18,-.45,.52,-.22,.5);up.bezierCurveTo(-.1,.5,-.04,.4,0,.36);up.bezierCurveTo(.04,.4,.1,.5,.22,.5);up.bezierCurveTo(.45,.52,.7,.18,1,0);up.bezierCurveTo(.6,.05,.3,.1,0,.04);up.bezierCurveTo(-.3,.1,-.6,.05,-1,0);
+    const lo=new THREE.Shape();lo.moveTo(-1,0);lo.bezierCurveTo(-.6,-.02,-.3,-.03,0,-.02);lo.bezierCurveTo(.3,-.03,.6,-.02,1,0);lo.bezierCurveTo(.7,-.42,.35,-.6,0,-.6);lo.bezierCurveTo(-.35,-.6,-.7,-.42,-1,0);
+    const F=(sh,k)=>o.flat?flatS(sh):puff(sh,k);return [mesh(F(up,.75),m,0,.03),mesh(F(lo,.9),m,0,-.03)];},
+  // 藍眼睛（土耳其眼）：深藍底、白圈、淺藍、黑瞳；m 是外圈
+  evileye:(m,o)=>{const L=(r,mat,z)=>{const me=mesh(o.flat?flatS(SH.ellipse(r,r)):puff(SH.ellipse(r,r),.35),mat,0,0,z);return me;};
+    return [L(1,m,0),L(.68,MATS.gel(0xFFFFFF),o.flat?.03:.07),L(.46,MATS.gel(0x5FB3E8),o.flat?.06:.13),L(.22,MATS.gel(0x15161C),o.flat?.09:.19),sphere(MATS.gel(0xFFFFFF),.06,-.08,.1,o.flat?.12:.3)];},
+  // 兔子頭
+  bunny:(m,o)=>{const F=(sh,k)=>o.flat?flatS(sh):puff(sh,k);const out=[mesh(F(SH.ellipse(.62,.52),.9),m,0,-.35)];
+    [[-.27,.12],[.27,-.12]].forEach(([x,r])=>out.push(mesh(F(SH.ellipse(.17,.5),.55),m,x,.42,-.02,{r})));
+    if(!o.flat){const k=MATS.gel(0x2A2A30),Z=.52,fl=me=>{me.scale.z=.45;return me;};out.push(fl(sphere(k,.06,-.2,-.28,Z)),fl(sphere(k,.06,.2,-.28,Z)));const pk=MATS.matte(0xF4B6C6);out.push(fl(sphere(pk,.1,-.36,-.46,Z-.04)),fl(sphere(pk,.1,.36,-.46,Z-.04)));}return out;},
+  // 貓咪頭
+  cat:(m,o)=>{const sh=new THREE.Shape();sh.moveTo(-.72,.05);sh.lineTo(-.66,.72);sh.lineTo(-.3,.45);sh.bezierCurveTo(-.1,.5,.1,.5,.3,.45);sh.lineTo(.66,.72);sh.lineTo(.72,.05);sh.bezierCurveTo(.75,-.45,.4,-.62,0,-.62);sh.bezierCurveTo(-.4,-.62,-.75,-.45,-.72,.05);
+    const out=[mesh(o.flat?flatS(sh):puff(sh,.8),m)];if(!o.flat){const k=MATS.gel(0x2A2A30),Z=.47,fl=me=>{me.scale.z=.45;return me;};out.push(fl(sphere(k,.07,-.25,0,Z)),fl(sphere(k,.07,.25,0,Z)),fl(sphere(MATS.matte(0xF4B6C6),.055,0,-.15,Z)));}return out;},
   // 一串珍珠（垂墜弧線，中間大）
   pearlstrand:(m)=>{const out=[];const N=13;for(let i=0;i<N;i++){const t=i/(N-1)*2-1,r=.065+.055*(1-t*t);out.push(sphere(m,r,t*.95,-.5+.85*t*t,r*.8));}return out;},
   // 有翅膀的愛心
