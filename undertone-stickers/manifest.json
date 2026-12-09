@@ -1,0 +1,2339 @@
+[
+ {
+  "file": "stickers/brushed-heart.png",
+  "element": "heart",
+  "element_zh": "愛心",
+  "material": "brushed",
+  "material_zh": "髮絲銀",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/brushed-star.png",
+  "element": "star",
+  "element_zh": "星星",
+  "material": "brushed",
+  "material_zh": "髮絲銀",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/candy-bolt-yellow.png",
+  "element": "bolt",
+  "element_zh": "閃電",
+  "material": "candy",
+  "material_zh": "糖果色透明凝膠",
+  "flat": false,
+  "tint": false,
+  "color": "#F6D66A",
+  "batch": 2
+ },
+ {
+  "file": "stickers/candy-cherry.png",
+  "element": "cherry",
+  "element_zh": "櫻桃",
+  "material": "candy",
+  "material_zh": "糖果色透明凝膠",
+  "flat": false,
+  "tint": false,
+  "color": "#D8364A"
+ },
+ {
+  "file": "stickers/candy-drop-blue.png",
+  "element": "drop",
+  "element_zh": "水滴",
+  "material": "candy",
+  "material_zh": "糖果色透明凝膠",
+  "flat": false,
+  "tint": false,
+  "color": "#9FD3E8"
+ },
+ {
+  "file": "stickers/candy-heart-pink.png",
+  "element": "heart",
+  "element_zh": "愛心",
+  "material": "candy",
+  "material_zh": "糖果色透明凝膠",
+  "flat": false,
+  "tint": false,
+  "color": "#F4A3BE"
+ },
+ {
+  "file": "stickers/candy-star-blue.png",
+  "element": "star",
+  "element_zh": "星星",
+  "material": "candy",
+  "material_zh": "糖果色透明凝膠",
+  "flat": false,
+  "tint": false,
+  "color": "#A9C8F0"
+ },
+ {
+  "file": "stickers/candy-strawberry.png",
+  "element": "strawberry",
+  "element_zh": "草莓",
+  "material": "candy",
+  "material_zh": "糖果色透明凝膠",
+  "flat": false,
+  "tint": false,
+  "color": "#D8364A",
+  "batch": 2
+ },
+ {
+  "file": "stickers/clear-bow.png",
+  "element": "bow",
+  "element_zh": "緞帶蝴蝶結",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/clear-bubble.png",
+  "element": "bubble",
+  "element_zh": "泡泡",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/clear-bubbles.png",
+  "element": "bubbles",
+  "element_zh": "一串泡泡",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/clear-butterfly.png",
+  "element": "butterfly",
+  "element_zh": "蝴蝶",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/clear-cloud.png",
+  "element": "cloud",
+  "element_zh": "雲",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/clear-clover.png",
+  "element": "clover",
+  "element_zh": "四葉草",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/clear-dewdrops.png",
+  "element": "dewdrops",
+  "element_zh": "小水珠",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/clear-drip.png",
+  "element": "drip",
+  "element_zh": "金屬滴落",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/clear-drop.png",
+  "element": "drop",
+  "element_zh": "水滴",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/clear-heart.png",
+  "element": "heart",
+  "element_zh": "愛心",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/clear-moon.png",
+  "element": "moon",
+  "element_zh": "月亮",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/clear-ripple.png",
+  "element": "ripple",
+  "element_zh": "水波",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/clear-rose.png",
+  "element": "rose",
+  "element_zh": "玫瑰",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/clear-sakura.png",
+  "element": "sakura",
+  "element_zh": "櫻花",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/clear-snowflake.png",
+  "element": "snowflake",
+  "element_zh": "雪花",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/clear-sparkle.png",
+  "element": "sparkle",
+  "element_zh": "四芒星／閃光",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/clear-star.png",
+  "element": "star",
+  "element_zh": "星星",
+  "material": "clear",
+  "material_zh": "透明果凍",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/frost-butterfly.png",
+  "element": "butterfly",
+  "element_zh": "蝴蝶",
+  "material": "frost",
+  "material_zh": "霧面玻璃",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/frost-cloud.png",
+  "element": "cloud",
+  "element_zh": "雲",
+  "material": "frost",
+  "material_zh": "霧面玻璃",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/frost-heart.png",
+  "element": "heart",
+  "element_zh": "愛心",
+  "material": "frost",
+  "material_zh": "霧面玻璃",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/frost-ripple.png",
+  "element": "ripple",
+  "element_zh": "水波",
+  "material": "frost",
+  "material_zh": "霧面玻璃",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/frost-star.png",
+  "element": "star",
+  "element_zh": "星星",
+  "material": "frost",
+  "material_zh": "霧面玻璃",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-bolt.png",
+  "element": "bolt",
+  "element_zh": "閃電",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-butterfly.png",
+  "element": "butterfly",
+  "element_zh": "蝴蝶",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-cherry.png",
+  "element": "cherry",
+  "element_zh": "櫻桃",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-cloud.png",
+  "element": "cloud",
+  "element_zh": "雲",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-clover.png",
+  "element": "clover",
+  "element_zh": "四葉草",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-cross.png",
+  "element": "cross",
+  "element_zh": "十字",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-crown.png",
+  "element": "crown",
+  "element_zh": "皇冠",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-daisy-yellow.png",
+  "element": "daisy",
+  "element_zh": "小雛菊",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": false,
+  "color": null
+ },
+ {
+  "file": "stickers/gel-daisy.png",
+  "element": "daisy",
+  "element_zh": "小雛菊",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-drop.png",
+  "element": "drop",
+  "element_zh": "水滴",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-flame.png",
+  "element": "flame",
+  "element_zh": "火焰",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-fleurcross.png",
+  "element": "fleurcross",
+  "element_zh": "金屬花十字",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-flower.png",
+  "element": "flower",
+  "element_zh": "五瓣花",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-heart.png",
+  "element": "heart",
+  "element_zh": "愛心",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-heartframe.png",
+  "element": "heartframe",
+  "element_zh": "愛心線框",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-leaf-green.png",
+  "element": "leaf",
+  "element_zh": "葉子",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": false,
+  "color": "#A9C79A"
+ },
+ {
+  "file": "stickers/gel-leaf.png",
+  "element": "leaf",
+  "element_zh": "葉子",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-lock.png",
+  "element": "lock",
+  "element_zh": "愛心鎖",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-moon.png",
+  "element": "moon",
+  "element_zh": "月亮",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-moonstar.png",
+  "element": "moonstar",
+  "element_zh": "星月",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-mushroom-red.png",
+  "element": "mushroom",
+  "element_zh": "蘑菇",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": false,
+  "color": "#D8484E",
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-note.png",
+  "element": "note",
+  "element_zh": "音符",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-planet.png",
+  "element": "planet",
+  "element_zh": "土星",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-rose-red.png",
+  "element": "rose",
+  "element_zh": "玫瑰",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": false,
+  "color": "#C93A4E",
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-rose.png",
+  "element": "rose",
+  "element_zh": "玫瑰",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-sakura.png",
+  "element": "sakura",
+  "element_zh": "櫻花",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-shell.png",
+  "element": "shell",
+  "element_zh": "貝殼",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-snowflake.png",
+  "element": "snowflake",
+  "element_zh": "雪花",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-sparkle.png",
+  "element": "sparkle",
+  "element_zh": "四芒星／閃光",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-star.png",
+  "element": "star",
+  "element_zh": "星星",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-starfish.png",
+  "element": "starfish",
+  "element_zh": "海星",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-strawberry.png",
+  "element": "strawberry",
+  "element_zh": "草莓",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": false,
+  "color": "#E04A5C",
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-sun.png",
+  "element": "sun",
+  "element_zh": "太陽",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-swirl.png",
+  "element": "swirl",
+  "element_zh": "捲草線條",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-trebleclef.png",
+  "element": "trebleclef",
+  "element_zh": "高音譜記號",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gel-tulip-red.png",
+  "element": "tulip",
+  "element_zh": "鬱金香",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": false,
+  "color": "#E25A5A",
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-tulip.png",
+  "element": "tulip",
+  "element_zh": "鬱金香",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-twinkles.png",
+  "element": "twinkles",
+  "element_zh": "一大兩小閃光",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-wingheart.png",
+  "element": "wingheart",
+  "element_zh": "翅膀愛心",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gel-wings.png",
+  "element": "wings",
+  "element_zh": "天使翅膀",
+  "material": "gel",
+  "material_zh": "白色亮面凝膠（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/gem-baguette.png",
+  "element": "baguette",
+  "element_zh": "長條鑽",
+  "material": "gem",
+  "material_zh": "刻面水鑽",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/gem-gemrow-pink.png",
+  "element": "gemrow",
+  "element_zh": "一排水鑽",
+  "material": "gem",
+  "material_zh": "刻面水鑽",
+  "flat": false,
+  "tint": false,
+  "color": "#E8A0B8",
+  "batch": 2
+ },
+ {
+  "file": "stickers/gem-gemrow.png",
+  "element": "gemrow",
+  "element_zh": "一排水鑽",
+  "material": "gem",
+  "material_zh": "刻面水鑽",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gem-gemstar-blue.png",
+  "element": "gemstar",
+  "element_zh": "鑽面星",
+  "material": "gem",
+  "material_zh": "刻面水鑽",
+  "flat": false,
+  "tint": false,
+  "color": "#9DBBE8",
+  "batch": 2
+ },
+ {
+  "file": "stickers/gem-gemstar-pink.png",
+  "element": "gemstar",
+  "element_zh": "鑽面星",
+  "material": "gem",
+  "material_zh": "刻面水鑽",
+  "flat": false,
+  "tint": false,
+  "color": "#E8A0B8",
+  "batch": 2
+ },
+ {
+  "file": "stickers/gem-gemstar.png",
+  "element": "gemstar",
+  "element_zh": "鑽面星",
+  "material": "gem",
+  "material_zh": "刻面水鑽",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gem-heart.png",
+  "element": "heartgem",
+  "element_zh": "愛心鑽",
+  "material": "gem",
+  "material_zh": "刻面水鑽",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/gem-marquise.png",
+  "element": "marquise",
+  "element_zh": "馬眼鑽",
+  "material": "gem",
+  "material_zh": "刻面水鑽",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/gem-pear.png",
+  "element": "pear",
+  "element_zh": "水滴鑽",
+  "material": "gem",
+  "material_zh": "刻面水鑽",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/gem-round-blue.png",
+  "element": "gem",
+  "element_zh": "圓鑽",
+  "material": "gem",
+  "material_zh": "刻面水鑽",
+  "flat": false,
+  "tint": false,
+  "color": "#8FB4E8"
+ },
+ {
+  "file": "stickers/gem-round-pink.png",
+  "element": "gem",
+  "element_zh": "圓鑽",
+  "material": "gem",
+  "material_zh": "刻面水鑽",
+  "flat": false,
+  "tint": false,
+  "color": "#F4A6C6"
+ },
+ {
+  "file": "stickers/gem-round.png",
+  "element": "gem",
+  "element_zh": "圓鑽",
+  "material": "gem",
+  "material_zh": "刻面水鑽",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/gem-square.png",
+  "element": "squaregem",
+  "element_zh": "方鑽",
+  "material": "gem",
+  "material_zh": "刻面水鑽",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/glitter-bolt.png",
+  "element": "bolt",
+  "element_zh": "閃電",
+  "material": "glitter",
+  "material_zh": "亮粉貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/glitter-flame.png",
+  "element": "flame",
+  "element_zh": "火焰",
+  "material": "glitter",
+  "material_zh": "亮粉貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/glitter-heart-pink.png",
+  "element": "heart",
+  "element_zh": "愛心",
+  "material": "glitter",
+  "material_zh": "亮粉貼紙（平面）",
+  "flat": true,
+  "tint": false,
+  "color": "#F2A9C0"
+ },
+ {
+  "file": "stickers/glitter-heart.png",
+  "element": "heart",
+  "element_zh": "愛心",
+  "material": "glitter",
+  "material_zh": "亮粉貼紙（平面）",
+  "flat": true,
+  "tint": true
+ },
+ {
+  "file": "stickers/glitter-moon-gold.png",
+  "element": "moon",
+  "element_zh": "月亮",
+  "material": "glitter",
+  "material_zh": "亮粉貼紙（平面）",
+  "flat": true,
+  "tint": false,
+  "color": "#F0D58A"
+ },
+ {
+  "file": "stickers/glitter-moon.png",
+  "element": "moon",
+  "element_zh": "月亮",
+  "material": "glitter",
+  "material_zh": "亮粉貼紙（平面）",
+  "flat": true,
+  "tint": true
+ },
+ {
+  "file": "stickers/glitter-moonstar-gold.png",
+  "element": "moonstar",
+  "element_zh": "星月",
+  "material": "glitter",
+  "material_zh": "亮粉貼紙（平面）",
+  "flat": true,
+  "tint": false,
+  "color": "#E5C06A",
+  "batch": 2
+ },
+ {
+  "file": "stickers/glitter-snowflake.png",
+  "element": "snowflake",
+  "element_zh": "雪花",
+  "material": "glitter",
+  "material_zh": "亮粉貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/glitter-sparkle.png",
+  "element": "sparkle",
+  "element_zh": "四芒星／閃光",
+  "material": "glitter",
+  "material_zh": "亮粉貼紙（平面）",
+  "flat": true,
+  "tint": true
+ },
+ {
+  "file": "stickers/glitter-star.png",
+  "element": "star",
+  "element_zh": "星星",
+  "material": "glitter",
+  "material_zh": "亮粉貼紙（平面）",
+  "flat": true,
+  "tint": true
+ },
+ {
+  "file": "stickers/glitter-trebleclef.png",
+  "element": "trebleclef",
+  "element_zh": "高音譜記號",
+  "material": "glitter",
+  "material_zh": "亮粉貼紙（平面）",
+  "flat": true,
+  "tint": true
+ },
+ {
+  "file": "stickers/glitter-twinkles.png",
+  "element": "twinkles",
+  "element_zh": "一大兩小閃光",
+  "material": "glitter",
+  "material_zh": "亮粉貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-bolt.png",
+  "element": "bolt",
+  "element_zh": "閃電",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-bow.png",
+  "element": "bow",
+  "element_zh": "緞帶蝴蝶結",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/gold-butterfly.png",
+  "element": "butterfly",
+  "element_zh": "蝴蝶",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-cherry.png",
+  "element": "cherry",
+  "element_zh": "櫻桃",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-clover.png",
+  "element": "clover",
+  "element_zh": "四葉草",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-cross.png",
+  "element": "cross",
+  "element_zh": "十字",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-crown.png",
+  "element": "crown",
+  "element_zh": "皇冠",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/gold-drip.png",
+  "element": "drip",
+  "element_zh": "金屬滴落",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-drop.png",
+  "element": "drop",
+  "element_zh": "水滴",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-flame.png",
+  "element": "flame",
+  "element_zh": "火焰",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-fleurcross.png",
+  "element": "fleurcross",
+  "element_zh": "金屬花十字",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-flower.png",
+  "element": "flower",
+  "element_zh": "五瓣花",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-heart.png",
+  "element": "heart",
+  "element_zh": "愛心",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/gold-heartframe.png",
+  "element": "heartframe",
+  "element_zh": "愛心線框",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-hoop.png",
+  "element": "hoop",
+  "element_zh": "圓環",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-key.png",
+  "element": "key",
+  "element_zh": "鑰匙",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-leaf.png",
+  "element": "leaf",
+  "element_zh": "葉子",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-lock.png",
+  "element": "lock",
+  "element_zh": "愛心鎖",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-moon.png",
+  "element": "moon",
+  "element_zh": "月亮",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/gold-moonstar.png",
+  "element": "moonstar",
+  "element_zh": "星月",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-pearlstrand.png",
+  "element": "pearlstrand",
+  "element_zh": "垂墜珍珠串",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-planet.png",
+  "element": "planet",
+  "element_zh": "土星",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-ripple.png",
+  "element": "ripple",
+  "element_zh": "水波",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-rose.png",
+  "element": "rose",
+  "element_zh": "玫瑰",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-shell.png",
+  "element": "shell",
+  "element_zh": "貝殼",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-sparkle.png",
+  "element": "sparkle",
+  "element_zh": "四芒星／閃光",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-star.png",
+  "element": "star",
+  "element_zh": "星星",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/gold-starfish.png",
+  "element": "starfish",
+  "element_zh": "海星",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-starframe.png",
+  "element": "starframe",
+  "element_zh": "星星線框",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-sun.png",
+  "element": "sun",
+  "element_zh": "太陽",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-swirl.png",
+  "element": "swirl",
+  "element_zh": "捲草線條",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-trebleclef.png",
+  "element": "trebleclef",
+  "element_zh": "高音譜記號",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/gold-twinkles.png",
+  "element": "twinkles",
+  "element_zh": "一大兩小閃光",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-wingheart.png",
+  "element": "wingheart",
+  "element_zh": "翅膀愛心",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/gold-wings.png",
+  "element": "wings",
+  "element_zh": "天使翅膀",
+  "material": "gold",
+  "material_zh": "金色金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/matte-bow.png",
+  "element": "bow",
+  "element_zh": "緞帶蝴蝶結",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/matte-butterfly.png",
+  "element": "butterfly",
+  "element_zh": "蝴蝶",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/matte-cloud.png",
+  "element": "cloud",
+  "element_zh": "雲",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/matte-heart-pink.png",
+  "element": "heart",
+  "element_zh": "愛心",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": false,
+  "color": "#F3C6D3"
+ },
+ {
+  "file": "stickers/matte-heart.png",
+  "element": "heart",
+  "element_zh": "愛心",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/matte-moon.png",
+  "element": "moon",
+  "element_zh": "月亮",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/matte-mushroom-pink.png",
+  "element": "mushroom",
+  "element_zh": "蘑菇",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": false,
+  "color": "#F4B6C6",
+  "batch": 2
+ },
+ {
+  "file": "stickers/matte-rose-pink.png",
+  "element": "rose",
+  "element_zh": "玫瑰",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": false,
+  "color": "#F4B6C6",
+  "batch": 2
+ },
+ {
+  "file": "stickers/matte-rose.png",
+  "element": "rose",
+  "element_zh": "玫瑰",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/matte-sakura-pink.png",
+  "element": "sakura",
+  "element_zh": "櫻花",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": false,
+  "color": "#F6C9D4",
+  "batch": 2
+ },
+ {
+  "file": "stickers/matte-star-blue.png",
+  "element": "star",
+  "element_zh": "星星",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": false,
+  "color": "#C8D6EA"
+ },
+ {
+  "file": "stickers/matte-star.png",
+  "element": "star",
+  "element_zh": "星星",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/matte-starfish-peach.png",
+  "element": "starfish",
+  "element_zh": "海星",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": false,
+  "color": "#F5C3A8",
+  "batch": 2
+ },
+ {
+  "file": "stickers/matte-starfish.png",
+  "element": "starfish",
+  "element_zh": "海星",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/matte-strawberry-pink.png",
+  "element": "strawberry",
+  "element_zh": "草莓",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": false,
+  "color": "#F4A9B8",
+  "batch": 2
+ },
+ {
+  "file": "stickers/matte-tulip-pink.png",
+  "element": "tulip",
+  "element_zh": "鬱金香",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": false,
+  "color": "#F4B6C6",
+  "batch": 2
+ },
+ {
+  "file": "stickers/matte-wingheart-pink.png",
+  "element": "wingheart",
+  "element_zh": "翅膀愛心",
+  "material": "matte",
+  "material_zh": "霧面（立體）",
+  "flat": false,
+  "tint": false,
+  "color": "#F4B6C6",
+  "batch": 2
+ },
+ {
+  "file": "stickers/mirror-heart.png",
+  "element": "heart",
+  "element_zh": "愛心",
+  "material": "mirror",
+  "material_zh": "鏡面貼紙（平面）",
+  "flat": true,
+  "tint": false
+ },
+ {
+  "file": "stickers/mirror-star.png",
+  "element": "star",
+  "element_zh": "星星",
+  "material": "mirror",
+  "material_zh": "鏡面貼紙（平面）",
+  "flat": true,
+  "tint": false
+ },
+ {
+  "file": "stickers/pearl-heart.png",
+  "element": "pearlheart",
+  "element_zh": "珍珠排成的愛心",
+  "material": "pearl",
+  "material_zh": "珍珠",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/pearl-hoop.png",
+  "element": "hoop",
+  "element_zh": "圓環",
+  "material": "pearl",
+  "material_zh": "珍珠",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/pearl-pearl.png",
+  "element": "pearl",
+  "element_zh": "珍珠",
+  "material": "pearl",
+  "material_zh": "珍珠",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/pearl-pearlcluster.png",
+  "element": "pearlcluster",
+  "element_zh": "珍珠堆",
+  "material": "pearl",
+  "material_zh": "珍珠",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/pearl-pearlstrand.png",
+  "element": "pearlstrand",
+  "element_zh": "垂墜珍珠串",
+  "material": "pearl",
+  "material_zh": "珍珠",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/pearl-puffheart.png",
+  "element": "heart",
+  "element_zh": "愛心",
+  "material": "pearl",
+  "material_zh": "珍珠",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/pearl-rose.png",
+  "element": "rose",
+  "element_zh": "玫瑰",
+  "material": "pearl",
+  "material_zh": "珍珠",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/pearl-row.png",
+  "element": "pearlrow",
+  "element_zh": "一排珍珠",
+  "material": "pearl",
+  "material_zh": "珍珠",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/pearl-shell.png",
+  "element": "shell",
+  "element_zh": "貝殼",
+  "material": "pearl",
+  "material_zh": "珍珠",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/pearl-star.png",
+  "element": "star",
+  "element_zh": "星星",
+  "material": "pearl",
+  "material_zh": "珍珠",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/pearl-swirl.png",
+  "element": "swirl",
+  "element_zh": "捲草線條",
+  "material": "pearl",
+  "material_zh": "珍珠",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/pearl-trebleclef.png",
+  "element": "trebleclef",
+  "element_zh": "高音譜記號",
+  "material": "pearl",
+  "material_zh": "珍珠",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/pearl-wings.png",
+  "element": "wings",
+  "element_zh": "天使翅膀",
+  "material": "pearl",
+  "material_zh": "珍珠",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/satin-bow-black.png",
+  "element": "bow",
+  "element_zh": "緞帶蝴蝶結",
+  "material": "satin",
+  "material_zh": "緞面布料",
+  "flat": false,
+  "tint": false,
+  "color": "#2A2A30"
+ },
+ {
+  "file": "stickers/satin-bow-blue.png",
+  "element": "bow",
+  "element_zh": "緞帶蝴蝶結",
+  "material": "satin",
+  "material_zh": "緞面布料",
+  "flat": false,
+  "tint": false,
+  "color": "#A9BCD6"
+ },
+ {
+  "file": "stickers/satin-bow-pink.png",
+  "element": "bow",
+  "element_zh": "緞帶蝴蝶結",
+  "material": "satin",
+  "material_zh": "緞面布料",
+  "flat": false,
+  "tint": false,
+  "color": "#F2B9C9"
+ },
+ {
+  "file": "stickers/satin-bow-white.png",
+  "element": "bow",
+  "element_zh": "緞帶蝴蝶結",
+  "material": "satin",
+  "material_zh": "緞面布料",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/satin-ribbon-black.png",
+  "element": "ribbon",
+  "element_zh": "飄帶",
+  "material": "satin",
+  "material_zh": "緞面布料",
+  "flat": false,
+  "tint": false,
+  "color": "#2A2A30",
+  "batch": 2
+ },
+ {
+  "file": "stickers/satin-ribbon-pink.png",
+  "element": "ribbon",
+  "element_zh": "飄帶",
+  "material": "satin",
+  "material_zh": "緞面布料",
+  "flat": false,
+  "tint": false,
+  "color": "#F4B6C6",
+  "batch": 2
+ },
+ {
+  "file": "stickers/satin-ribbon.png",
+  "element": "ribbon",
+  "element_zh": "飄帶",
+  "material": "satin",
+  "material_zh": "緞面布料",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/satin-ribbonbow.png",
+  "element": "ribbonbow",
+  "element_zh": "長尾緞帶蝴蝶結",
+  "material": "satin",
+  "material_zh": "緞面布料",
+  "flat": false,
+  "tint": true
+ },
+ {
+  "file": "stickers/satin-rose-black.png",
+  "element": "rose",
+  "element_zh": "玫瑰",
+  "material": "satin",
+  "material_zh": "緞面布料",
+  "flat": false,
+  "tint": false,
+  "color": "#2A2A30",
+  "batch": 2
+ },
+ {
+  "file": "stickers/satin-rose.png",
+  "element": "rose",
+  "element_zh": "玫瑰",
+  "material": "satin",
+  "material_zh": "緞面布料",
+  "flat": false,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-bead.png",
+  "element": "bead",
+  "element_zh": "鋼珠",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-bolt.png",
+  "element": "bolt",
+  "element_zh": "閃電",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-bow.png",
+  "element": "bow",
+  "element_zh": "緞帶蝴蝶結",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-bubbles.png",
+  "element": "bubbles",
+  "element_zh": "一串泡泡",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-butterfly.png",
+  "element": "butterfly",
+  "element_zh": "蝴蝶",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-chain.png",
+  "element": "chain",
+  "element_zh": "鍊條",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-clover.png",
+  "element": "clover",
+  "element_zh": "四葉草",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-cross.png",
+  "element": "cross",
+  "element_zh": "十字",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-crown.png",
+  "element": "crown",
+  "element_zh": "皇冠",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-daisy.png",
+  "element": "daisy",
+  "element_zh": "小雛菊",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-drip.png",
+  "element": "drip",
+  "element_zh": "金屬滴落",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-drop.png",
+  "element": "drop",
+  "element_zh": "水滴",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-flame.png",
+  "element": "flame",
+  "element_zh": "火焰",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-fleurcross.png",
+  "element": "fleurcross",
+  "element_zh": "金屬花十字",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-flower.png",
+  "element": "flower",
+  "element_zh": "五瓣花",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-gothcross.png",
+  "element": "gothcross",
+  "element_zh": "哥德十字",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-heart.png",
+  "element": "heart",
+  "element_zh": "愛心",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-heartframe.png",
+  "element": "heartframe",
+  "element_zh": "愛心線框",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-hoop.png",
+  "element": "hoop",
+  "element_zh": "圓環",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-key.png",
+  "element": "key",
+  "element_zh": "鑰匙",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-leaf.png",
+  "element": "leaf",
+  "element_zh": "葉子",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-lock.png",
+  "element": "lock",
+  "element_zh": "愛心鎖",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-moon.png",
+  "element": "moon",
+  "element_zh": "月亮",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-moonstar.png",
+  "element": "moonstar",
+  "element_zh": "星月",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-note.png",
+  "element": "note",
+  "element_zh": "音符",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-pearlstrand.png",
+  "element": "pearlstrand",
+  "element_zh": "垂墜珍珠串",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-planet.png",
+  "element": "planet",
+  "element_zh": "土星",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-ripple.png",
+  "element": "ripple",
+  "element_zh": "水波",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-rose.png",
+  "element": "rose",
+  "element_zh": "玫瑰",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-safetypin.png",
+  "element": "safetypin",
+  "element_zh": "安全別針",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-sharpstar.png",
+  "element": "sharpstar",
+  "element_zh": "尖角星",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-shell.png",
+  "element": "shell",
+  "element_zh": "貝殼",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-snowflake.png",
+  "element": "snowflake",
+  "element_zh": "雪花",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-sparkle.png",
+  "element": "sparkle",
+  "element_zh": "四芒星／閃光",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-spike.png",
+  "element": "spike",
+  "element_zh": "錐形尖刺",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-star.png",
+  "element": "star",
+  "element_zh": "星星",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-starframe.png",
+  "element": "starframe",
+  "element_zh": "星星線框",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-stud.png",
+  "element": "stud",
+  "element_zh": "鉚釘",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-swirl.png",
+  "element": "swirl",
+  "element_zh": "捲草線條",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-trebleclef.png",
+  "element": "trebleclef",
+  "element_zh": "高音譜記號",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/silver-twinkles.png",
+  "element": "twinkles",
+  "element_zh": "一大兩小閃光",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-wingheart.png",
+  "element": "wingheart",
+  "element_zh": "翅膀愛心",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false,
+  "batch": 2
+ },
+ {
+  "file": "stickers/silver-wings.png",
+  "element": "wings",
+  "element_zh": "天使翅膀",
+  "material": "silver",
+  "material_zh": "亮銀金屬",
+  "flat": false,
+  "tint": false
+ },
+ {
+  "file": "stickers/sticker-bolt.png",
+  "element": "bolt",
+  "element_zh": "閃電",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/sticker-butterfly-blue.png",
+  "element": "butterfly",
+  "element_zh": "蝴蝶",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": false,
+  "color": "#9CC0F0"
+ },
+ {
+  "file": "stickers/sticker-butterfly.png",
+  "element": "butterfly",
+  "element_zh": "蝴蝶",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true
+ },
+ {
+  "file": "stickers/sticker-cloud.png",
+  "element": "cloud",
+  "element_zh": "雲",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true
+ },
+ {
+  "file": "stickers/sticker-flame.png",
+  "element": "flame",
+  "element_zh": "火焰",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/sticker-flower-yellow.png",
+  "element": "flower",
+  "element_zh": "五瓣花",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": false,
+  "color": "#FFFFFF"
+ },
+ {
+  "file": "stickers/sticker-flower.png",
+  "element": "flower",
+  "element_zh": "五瓣花",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true
+ },
+ {
+  "file": "stickers/sticker-heart-pink.png",
+  "element": "heart",
+  "element_zh": "愛心",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": false,
+  "color": "#F28FAE"
+ },
+ {
+  "file": "stickers/sticker-heart.png",
+  "element": "heart",
+  "element_zh": "愛心",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true
+ },
+ {
+  "file": "stickers/sticker-moon.png",
+  "element": "moon",
+  "element_zh": "月亮",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true
+ },
+ {
+  "file": "stickers/sticker-moonstar.png",
+  "element": "moonstar",
+  "element_zh": "星月",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/sticker-note.png",
+  "element": "note",
+  "element_zh": "音符",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true
+ },
+ {
+  "file": "stickers/sticker-sakura-pink.png",
+  "element": "sakura",
+  "element_zh": "櫻花",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": false,
+  "color": "#F7C4D2",
+  "batch": 2
+ },
+ {
+  "file": "stickers/sticker-sakura.png",
+  "element": "sakura",
+  "element_zh": "櫻花",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/sticker-shell.png",
+  "element": "shell",
+  "element_zh": "貝殼",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/sticker-snowflake.png",
+  "element": "snowflake",
+  "element_zh": "雪花",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/sticker-sparkle.png",
+  "element": "sparkle",
+  "element_zh": "四芒星／閃光",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true
+ },
+ {
+  "file": "stickers/sticker-star-yellow.png",
+  "element": "star",
+  "element_zh": "星星",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": false,
+  "color": "#F6D36B"
+ },
+ {
+  "file": "stickers/sticker-star.png",
+  "element": "star",
+  "element_zh": "星星",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true
+ },
+ {
+  "file": "stickers/sticker-starfish.png",
+  "element": "starfish",
+  "element_zh": "海星",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/sticker-sun-yellow.png",
+  "element": "sun",
+  "element_zh": "太陽",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": false,
+  "color": "#F6D978",
+  "batch": 2
+ },
+ {
+  "file": "stickers/sticker-sun.png",
+  "element": "sun",
+  "element_zh": "太陽",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/sticker-tulip.png",
+  "element": "tulip",
+  "element_zh": "鬱金香",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/sticker-twinkles.png",
+  "element": "twinkles",
+  "element_zh": "一大兩小閃光",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 2
+ },
+ {
+  "file": "stickers/sticker-wingheart.png",
+  "element": "wingheart",
+  "element_zh": "翅膀愛心",
+  "material": "sticker",
+  "material_zh": "亮面印刷貼紙（平面）",
+  "flat": true,
+  "tint": true,
+  "batch": 2
+ }
+]
