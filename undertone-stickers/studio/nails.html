@@ -40,7 +40,7 @@ function studioEnv(){const sc=new THREE.Scene();const g=new THREE.SphereGeometry
   for(let i=0;i<p.count;i++){const y=p.getY(i)/50,z=p.getZ(i)/50;const v=.025+.45*Math.pow(Math.max(0,y),1.6)+.02*Math.max(0,z);c.push(v,v,v*1.04);}
   g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));sc.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
   const box=(w,h,x,y,z,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(k,k,k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);sc.add(m);};
-  box(3,16,-7,2,9,4);box(2,14,8,0,8,2.2);box(14,4,0,10,6,2.5);box(30,30,0,0,-30,.05);return pm.fromScene(sc,.02).texture;}
+  box(3,16,-7,2,9,1.9);box(2,14,8,0,8,1);box(14,4,0,10,6,1.6);box(30,30,0,0,-30,.05);return pm.fromScene(sc,.02).texture;}
 const ENV=studioEnv();
 // 甲面：橫向拱起、縱向微彎
 const GEO=new THREE.PlaneGeometry(2,4,120,240);{const p=GEO.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,.32*(1-x*x)+.1*(1-(y/2)**2));}GEO.computeVertexNormals();GEO.computeTangents();}
@@ -59,7 +59,7 @@ const FIN={
   matte:{a0:0.66,zh:'霧面',mat:{roughness:1}},
   velvet:{a0:0.8,zh:'絨面',mat:{roughness:1,sheen:1,sheenRoughness:.3,...nm('velvet',.5)},sheenTint:true},
   satin:{a0:0.7,zh:'緞面',mat:{roughness:.3,metalness:.25,anisotropy:.95,anisotropyRotation:Math.PI/2,clearcoat:.4,clearcoatRoughness:.3}},
-  chrome:{a0:0.82,zh:'鏡面',mat:{metalness:1,roughness:.17,envMapIntensity:3.2,clearcoat:1,clearcoatRoughness:.02}},
+  chrome:{a0:0.82,zh:'鏡面',mat:{metalness:1,roughness:.17,envMapIntensity:3.2,clearcoat:1,clearcoatRoughness:.02},post:'chrome'},
   pearly:{a0:0.62,zh:'珍珠光',mat:{metalness:.45,roughness:.28,clearcoat:1,clearcoatRoughness:.08,sheen:.8,sheenRoughness:.4,sheenColor:0xffffff}},
   glazed:{a0:0.55,zh:'水光（甜甜圈光澤）',mat:{metalness:.35,roughness:.22,clearcoat:1,clearcoatRoughness:.03,sheen:1,sheenRoughness:.25,sheenColor:0xffffff,envMapIntensity:1.6},post:'glazed'},
   glitter:{a0:0.68,zh:'亮片',mat:{metalness:.85,roughness:.28,clearcoat:1,clearcoatRoughness:.03,...nm('glitter',1.4)}},
@@ -82,6 +82,10 @@ function grabFin(f,albedo){const sc=new THREE.Scene();sc.environment=ENV;sc.envi
 const POST={
   cateye(A,B,X,Y,k){const band=Math.exp(-Math.pow((Y-.46+.12*(X-.5))/.12,2));return [A*(.3+.75*band),B+band*.22,band];},
   glazed(A,B){return [A*.85,B+.1];},
+  // 鉻粉：整體是亮銀，反光帶在上面再亮一點
+  chrome(A,B){return [Math.min(1,.5+A*.75),B];},
+  // 鉻粉：整體是亮銀，反光帶在上面再亮一點
+  chrome(A,B){return [Math.min(1,.5+A*.75),B];},
   cateye2(A,B,X,Y){const b1=Math.exp(-Math.pow((X-.18)/.12,2)),b2=Math.exp(-Math.pow((X-.82)/.12,2)),band=Math.max(b1,b2);return [A*(.3+.75*band),B+band*.2,band];},
   magnet(A,B,X,Y){const w=Math.sin((Y*3.2+.25*Math.sin(X*6))*Math.PI);const band=Math.pow(Math.max(0,w),3);return [A*(.36+.7*band),B+band*.18,band];},
   jelly(A,B,X,Y){return [A,B,null,.42+.33*Math.pow(Math.abs(X-.5)*2,2)+.18*Math.pow(Y,6)];},

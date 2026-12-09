@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNDERTONE 後台</title>
+<style>
+:root{--bg:#F7F3EF;--card:#FFFFFF;--ink:#2B2523;--mute:#8C817C;--line:#EAE2DC;--accent:#C2456A;--soft:#F6E7EA;--chip:#F1EBE6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
+header{position:sticky;top:0;z-index:20;background:rgba(247,243,239,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 28px 0}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand h1{font-size:15px;letter-spacing:.22em;font-weight:700}
+.brand .stat{color:var(--mute);font-size:12px}
+nav{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+nav button{border:0;background:none;padding:9px 14px;font-size:14px;color:var(--mute);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--ink);border-color:var(--ink);font-weight:600}
+main{padding:22px 28px 80px;max-width:1500px;margin:0 auto}
+.row{display:flex;gap:22px;align-items:flex-start}
+aside.filters{width:230px;flex:none;position:sticky;top:120px;max-height:calc(100vh - 140px);overflow:auto;padding-right:4px}
+.fgroup{margin-bottom:18px}.fgroup h4{font-size:12px;color:var(--mute);font-weight:600;margin-bottom:7px;letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 11px;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip .n{color:var(--mute);margin-left:4px;font-size:11px}.chip.on .n{color:#ddd}
+input.search{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px}
+.grid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 9px;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(60,40,30,.08)}
+.card .im{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#F4F0EC 50%,#2A2630 50%);border-radius:9px;overflow:hidden}
+.card.tall .im{background:#F4F0EC}
+.card img{max-width:100%;max-height:100%;object-fit:contain}
+.card .nm{font-size:13px;font-weight:600;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .sub{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{position:absolute;top:7px;right:7px;font-size:10.5px;background:var(--soft);color:var(--accent);border-radius:6px;padding:1px 6px}
+.sec-title{font-size:13px;color:var(--mute);margin:6px 0 10px;font-weight:600;letter-spacing:.05em}
+.empty{color:var(--mute);padding:40px 0}
+/* 抽屜 */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--card);box-shadow:-10px 0 40px rgba(40,25,20,.15);z-index:50;transform:translateX(105%);transition:transform .25s;overflow:auto;padding:22px 24px 40px}
+.drawer.open{transform:none}
+.drawer .x{position:absolute;top:14px;right:16px;border:0;background:var(--chip);border-radius:99px;width:32px;height:32px;font-size:16px;cursor:pointer}
+.big{background:linear-gradient(90deg,#F4F0EC 50%,#2A2630 50%);border-radius:14px;display:flex;justify-content:center;padding:16px;margin:10px 0 16px}
+.big.light{background:#F4F0EC}
+.big img{max-width:100%;max-height:360px}
+dl.kv{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;font-size:13.5px}dl.kv dt{color:var(--mute)}
+.mini{display:flex;flex-wrap:wrap;gap:8px}
+.mini .m{width:74px;cursor:pointer;text-align:center}
+.mini .m .t{width:74px;height:74px;border-radius:10px;background:#F4F0EC;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--line)}
+.mini .m img{max-width:100%;max-height:100%}
+.mini .m span{display:block;font-size:11px;color:var(--mute);margin-top:3px;line-height:1.3}
+.mini .m em{display:block;font-style:normal;font-size:10.5px;color:var(--accent)}
+.sw{display:inline-flex;align-items:center;gap:6px;margin:0 10px 6px 0;font-size:12.5px}.sw i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.08);display:inline-block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.panel h3{font-size:16px;margin-bottom:4px}.panel h5{font-size:12.5px;color:var(--mute);margin:14px 0 7px;font-weight:600;letter-spacing:.05em}
+.look{width:100%;border-radius:12px;display:block;background:#F6F1EC}
+.why li{margin:3px 0 3px 18px;font-size:13px}
+.slist{width:220px;flex:none;position:sticky;top:120px;max-height:calc(100vh - 140px);overflow:auto}
+.slist .g{font-size:12px;color:var(--mute);margin:12px 0 6px;font-weight:600}
+.slist button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:9px;font-size:14px;cursor:pointer;color:var(--ink)}
+.slist button.on{background:var(--ink);color:#fff}
+.pill{display:inline-block;background:var(--chip);border-radius:7px;padding:2px 8px;margin:0 6px 6px 0;font-size:12.5px}
+.raw{font-size:13px;color:#4c423e}.raw b{color:var(--mute);font-weight:600;margin-right:6px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600;font-size:12px}
+.fingers{display:inline-flex;gap:3px}.fingers b{display:inline-flex;width:22px;height:30px;border-radius:9px 9px 6px 6px;background:var(--soft);color:var(--accent);font-size:11px;align-items:center;justify-content:center}
+.cols2{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:16px}
+.pair{display:flex;align-items:center;gap:10px}.pair .plus{color:var(--mute);font-size:18px}
+.note{color:var(--mute);font-size:12.5px}
+a{color:var(--accent)}
+@media (max-width:860px){.row{flex-direction:column}aside.filters,.slist{width:100%;position:static;max-height:none}main{padding:16px}.cols2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>UNDERTONE 後台</h1><span class="stat" id="stat"></span></div>
+  <nav id="tabs"></nav>
+</header>
+<main id="main"></main>
+<div class="drawer" id="drawer"><button class="x" onclick="closeD()">✕</button><div id="dbody"></div></div>
+<script>
+const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=null,BY={},TAB='lib',F={kind:'sticker',cat:null,mat:null,flag:null,q:''},STYLE=0;
+const KIND={sticker:'飾品貼圖',finish:'底色材質',pattern:'圖樣',shape:'甲型'};
+const TABS=[['lib','素材圖庫'],['style','風格提案'],['refs','參考圖'],['feel','感覺用語'],['rules','搭配與規則'],['map','推算對照表']];
+fetch('catalog.json').then(r=>r.json()).then(d=>{D=d;d.items.forEach(i=>BY[i.id]=i);
+  $('#stat').textContent=`飾品 ${d.counts.sticker}・底色材質 ${d.counts.finish}・圖樣 ${d.counts.pattern}・甲型 ${d.counts.shape}・風格 ${d.styles.length}・參考圖 ${d.refs.length}`;
+  const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))TAB=h;tabs();render();})
+ .catch(()=>{$('#main').innerHTML='<p class="empty">讀不到 catalog.json。這個頁面要用網址開（GitHub Pages 或在資料夾裡跑 python3 -m http.server），不能直接雙擊檔案。</p>';});
+function tabs(){$('#tabs').innerHTML=TABS.map(([k,n])=>`<button class="${k===TAB?'on':''}" onclick="go('${k}')">${n}</button>`).join('');}
+function go(k){TAB=k;location.hash=k;tabs();render();scrollTo(0,0);}
+function render(){({lib,style,refs,feel,rules,map})[TAB]();}
+// 小縮圖
+function m(id,em){const i=BY[id];if(!i)return '';return `<div class="m" onclick="openItem('${id}')"><div class="t"><img loading="lazy" src="${i.thumb}" alt=""></div><span>${esc(i.name)}</span>${em?`<em>「${esc(em)}」</em>`:''}</div>`;}
+function minis(ids,match,kind){if(!ids||!ids.length)return '<span class="note">（後台沒有寫到）</span>';return `<div class="mini">${ids.map(id=>m(id,match&&match[(kind||kindKey(id))+':'+(BY[id]?(BY[id].kind==='sticker'?BY[id].element:BY[id].key):'')])).join('')}</div>`;}
+const kindKey=id=>id.startsWith('st:')?'el':id.startsWith('fin:')?'fin':'pat';
+const sw=p=>(p||[]).map(c=>`<span class="sw"><i style="background:${c.hex}"></i>${esc(c.word)}</span>`).join('')||'<span class="note">（沒寫顏色）</span>';
+// ---------- 素材圖庫 ----------
+function lib(){const all=D.items.filter(i=>i.kind===F.kind);const cats=D.cats[F.kind];
+  const mats=F.kind==='sticker'?[...new Map(all.map(i=>[i.material,i.mat_short||i.material_zh]))]:[];
+  const cnt=(f)=>all.filter(f).length;
+  let list=all.filter(i=>(!F.cat||i.cat===F.cat)&&(!F.mat||i.material===F.mat)&&(!F.q||(i.name+i.key+(i.element_zh||'')+(i.cat||'')).toLowerCase().includes(F.q.toLowerCase())));
+  if(F.flag==='tint')list=list.filter(i=>i.tint);if(F.flag==='color')list=list.filter(i=>i.color);if(F.flag==='flat')list=list.filter(i=>i.flat);if(F.flag==='new')list=list.filter(i=>i.batch===2);if(F.flag==='multi')list=list.filter(i=>(i.slots||[]).length>1);if(F.flag==='shape')list=list.filter(i=>i.perShape);
+  const flags=F.kind==='sticker'?[['tint','可上色（白色版）'],['color','本身有顏色'],['flat','平面貼紙'],['new','第二批新增']]:F.kind==='pattern'?[['multi','多層（可配多色）'],['shape','跟著甲型走']]:[];
+  const chip=(on,txt,fn,n)=>`<button class="chip ${on?'on':''}" onclick="${fn}">${esc(txt)}${n!=null?`<span class="n">${n}</span>`:''}</button>`;
+  $('#main').innerHTML=`<div class="row"><aside class="filters">
+    <div class="fgroup"><input class="search" placeholder="搜尋名稱，例如：愛心、法式" value="${esc(F.q)}" oninput="F.q=this.value;libGrid()"></div>
+    <div class="fgroup"><h4>類型</h4><div class="chips">${Object.entries(KIND).map(([k,n])=>chip(F.kind===k,n,`setF({kind:'${k}',cat:null,mat:null,flag:null})`,D.counts[k])).join('')}</div></div>
+    ${cats.length>1?`<div class="fgroup"><h4>圖像分類</h4><div class="chips">${chip(!F.cat,'全部',`setF({cat:null})`)}${cats.map(c=>chip(F.cat===c,c,`setF({cat:'${c}'})`,cnt(i=>i.cat===c))).join('')}</div></div>`:''}
+    ${mats.length?`<div class="fgroup"><h4>材質</h4><div class="chips">${chip(!F.mat,'全部',`setF({mat:null})`)}${mats.map(([k,n])=>chip(F.mat===k,n,`setF({mat:'${k}'})`,cnt(i=>i.material===k))).join('')}</div></div>`:''}
+    ${flags.length?`<div class="fgroup"><h4>篩選</h4><div class="chips">${chip(!F.flag,'不限',`setF({flag:null})`)}${flags.map(([k,n])=>chip(F.flag===k,n,`setF({flag:'${k}'})`)).join('')}</div></div>`:''}
+    ${F.kind!=='sticker'?`<p class="note" style="margin-top:8px">${F.kind==='finish'?'底色材質都是半透明的：明暗層＋高光層＋透明度，可以換成任何顏色。縮圖用示範色。':F.kind==='pattern'?'圖樣是可上色的遮罩，每一層各配一個顏色。縮圖用示範色、亮面裸色底。':'甲型遮罩和邊緣陰影。'}</p>`:''}
+  </aside><div style="flex:1"><div class="sec-title" id="gcount"></div><div class="grid" id="grid"></div></div></div>`;
+  libGrid(list);}
+function libGrid(list){if(!list){lib();return;}
+  const grid=$('#grid');$('#gcount').textContent=`${list.length} 個`;
+  if(!list.length){grid.innerHTML='<p class="empty">沒有符合的素材</p>';return;}
+  // 依分類分段
+  const groups={};list.forEach(i=>(groups[i.cat]=groups[i.cat]||[]).push(i));const order=D.cats[F.kind];
+  grid.innerHTML=(F.cat||order.length<2?[[F.cat||order[0],list]]:order.filter(c=>groups[c]).map(c=>[c,groups[c]])).map(([c,l])=>
+    `${order.length>1&&!F.cat?`<div class="sec-title" style="grid-column:1/-1;margin-top:8px">${esc(c)}・${l.length}</div>`:''}`+l.map(card).join('')).join('');}
+function card(i){const tall=i.kind!=='sticker';const sub=i.kind==='sticker'?`${i.mat_short||i.material_zh}${i.color?'・有色':i.tint?'・可上色':''}${i.flat?'・平面':''}`:i.kind==='pattern'?`${i.slots.length} 層：${i.slots.join('、')}`:i.kind==='finish'?i.cat:'';
+  return `<div class="card ${tall?'tall':''}" onclick="openItem('${i.id}')">${i.batch===2?'<span class="badge">新</span>':''}<div class="im"><img loading="lazy" src="${i.thumb}" alt=""></div><div class="nm">${esc(i.name)}</div><div class="sub">${esc(sub)}</div></div>`;}
+function setF(o){Object.assign(F,o);lib();}
+// ---------- 素材詳情（反查哪裡用到） ----------
+function usedBy(id){const out=[];D.styles.forEach(s=>{if([s.finish,...s.finishes,...s.patterns,...s.stickers,...s.shapes].includes(id))out.push(['風格',s.name,`openStyle('${esc(s.name)}')`]);});
+  D.refs.forEach(r=>{if([...r.finishes,...r.patterns,...r.stickers].includes(id))out.push(['參考圖',r.id+'（'+(r.style||'')+'）',`go('refs')`]);});
+  D.feelings.forEach(f=>{if([...f.finishes,...f.patterns,...f.stickers].includes(id))out.push(['感覺',f.name,`go('feel')`]);});
+  D.pairs.forEach(p=>{if(p.ia===id||p.ib===id)out.push(['搭配',`${p.a} ＋ ${p.b}（${p.ref}）`,`go('rules')`]);});return out;}
+function openItem(id){const i=BY[id];if(!i)return;const u=usedBy(id);let kv='';
+  if(i.kind==='sticker')kv=`<dt>元素</dt><dd>${esc(i.element_zh)}（${i.element}）</dd><dt>材質</dt><dd>${esc(i.material_zh)}（${i.material}）</dd><dt>分類</dt><dd>${esc(i.cat)}</dd><dt>上色</dt><dd>${i.color?`本身有顏色 <span class="sw"><i style="background:${i.color}"></i>${i.color}</span>`:i.tint?'白色版，可以染成任何顏色':'金屬／珍珠／寶石，通常不上色'}</dd><dt>平面</dt><dd>${i.flat?'是（平面貼紙）':'否（立體）'}</dd><dt>檔案</dt><dd><a href="${i.file}" target="_blank">${esc(i.file.replace('../',''))}</a>（768×768 透明 PNG，本體約佔 67%）</dd>`;
+  if(i.kind==='finish')kv=`<dt>分類</dt><dd>${esc(i.cat)}</dd><dt>示範色</dt><dd><span class="sw"><i style="background:${i.sample}"></i>${i.sample}</span></dd><dt>檔案</dt><dd>${Object.entries(i.files).map(([k,f])=>`<a href="${f}" target="_blank">${k}</a>`).join('・')}</dd><dt>合成</dt><dd class="note">${esc(D.formula)}</dd>`;
+  if(i.kind==='pattern')kv=`<dt>分類</dt><dd>${esc(i.cat)}</dd><dt>圖層</dt><dd>${i.slots.map((s,k)=>`${k+1}. ${esc(s)} <span class="sw"><i style="background:${i.demo[k]||'#ccc'}"></i></span>`).join('<br>')}</dd><dt>甲型</dt><dd>${i.perShape?'每種甲型各算一份（跟著甲尖或邊緣走）':'通用，用甲型遮罩裁切'}</dd>`;
+  if(i.kind==='shape')kv=`<dt>甲型</dt><dd>${esc(i.name)}（${i.key}）</dd><dt>說明</dt><dd>${esc((D.rules.shapes||{})[i.name]||(D.rules.shapes||{})[i.name+'／芭蕾']||'')}</dd><dt>檔案</dt><dd><a href="${i.files.mask}" target="_blank">遮罩</a>・<a href="${i.files.edge}" target="_blank">邊緣陰影</a></dd>`;
+  $('#dbody').innerHTML=`<p class="note">${KIND[i.kind]}</p><h2 style="font-size:20px">${esc(i.name)}</h2>
+   <div class="big ${i.kind==='sticker'?'':'light'}"><img src="${i.kind==='sticker'?i.file:i.thumb}" alt=""></div><dl class="kv">${kv}</dl>
+   <h5 style="margin:18px 0 8px;color:var(--mute);font-size:12.5px">後台哪裡推算到它（${u.length}）</h5>${u.length?u.map(([k,n,fn])=>`<span class="pill" style="cursor:pointer" onclick="closeD();${fn}">${k}・${esc(n)}</span>`).join(''):'<span class="note">目前後台文字沒有對應到這個素材</span>'}`;
+  $('#drawer').classList.add('open');}
+function closeD(){$('#drawer').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();});
+// ---------- 風格提案 ----------
+function openStyle(n){STYLE=Math.max(0,D.styles.findIndex(s=>s.name===n));go('style');}
+function style(){const types={};D.styles.forEach((s,k)=>(types[s.type||'其他']=types[s.type||'其他']||[]).push([s,k]));const s=D.styles[STYLE];const r=s.raw;
+  $('#main').innerHTML=`<div class="row"><div class="slist">${Object.entries(types).map(([t,l])=>`<div class="g">${esc(t)}</div>`+l.map(([x,k])=>`<button class="${k===STYLE?'on':''}" onclick="STYLE=${k};style()">${esc(x.name)}</button>`).join('')).join('')}</div>
+   <div style="flex:1;min-width:0">
+    <div class="panel"><p class="note">${esc(s.type)}</p><h3>${esc(s.name)}</h3><p class="note" style="margin:4px 0 12px">由後台資料推算的提案（建置時已算好，不即時運算）。排法 ${s.fingers.join(' ')}</p>
+      <img class="look" src="${s.look}" alt="">
+      <h5>推算依據</h5><ul class="why">${s.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>
+    <div class="panel"><h5 style="margin-top:0">配色</h5>${sw(s.palette)}
+      <h5>甲型</h5>${minis(s.shapes)}
+      <h5>底色材質（第一個是提案用的）</h5>${minis(s.finishes,s.match,'fin')}
+      <h5>圖樣</h5>${minis(s.patterns,s.match,'pat')}
+      <h5>飾品貼圖</h5>${minis(s.stickers,s.match,'el')}
+      <p class="note" style="margin-top:8px">小字「」是後台原文裡對應到的關鍵字。</p></div>
+    <div class="panel"><h5 style="margin-top:0">排法</h5>${s.arrangements.map(a=>`<div style="margin-bottom:8px"><span class="fingers">${a.fingers.split(' ').map(f=>`<b>${esc(f)}</b>`).join('')}</span> <b style="margin-left:8px">${esc(a.name)}</b> <span class="note">${esc(a.desc)}</span></div>`).join('')}
+      ${s.avoid.length?`<h5>要避免</h5>${s.avoid.map(a=>`<div style="margin-bottom:6px">⚠︎ ${esc(a.combo)} → <b>${esc(a.fix)}</b> <span class="note">${esc(a.why)}</span></div>`).join('')}`:''}
+      ${s.styleFinish?`<h5>質感對照</h5><span class="pill">首選 ${esc(s.styleFinish[0])}</span><span class="pill">也可以 ${esc(s.styleFinish[1])}</span>`:''}
+      ${s.refs.length?`<h5>參考圖</h5>${s.refs.map(x=>`<span class="pill" style="cursor:pointer" onclick="REFQ='${esc(x)}';go('refs')">${esc(x)}</span>`).join('')}`:''}</div>
+    <div class="panel raw"><h5 style="margin-top:0">後台原文</h5>${['palette','material','elements','shape'].map(k=>`<p style="margin-bottom:5px"><b>${({palette:'配色',material:'材質',elements:'元素',shape:'甲型'})[k]}</b>${esc(r[k])}</p>`).join('')}</div>
+   </div></div>`;}
+// ---------- 參考圖 ----------
+let REFQ='';
+function refs(){const l=D.refs.filter(r=>!REFQ||(r.id+r.style+(r.elements||'')+(r.notes||'')).includes(REFQ));
+  $('#main').innerHTML=`<div style="max-width:420px;margin-bottom:14px"><input class="search" placeholder="搜尋參考圖編號、風格或內容" value="${esc(REFQ)}" oninput="REFQ=this.value;refs();this.focus();this.selectionStart=this.value.length"></div>
+   <div class="cols2">${l.map(r=>`<div class="panel"><p class="note">${esc(r.style||'')}</p><h3>${esc(r.id)}</h3>
+    ${r.elements?`<p class="raw" style="margin:6px 0"><b>元素</b>${esc(r.elements)}</p>`:''}${r.notes?`<p class="raw"><b>備註</b>${esc(r.notes)}</p>`:''}
+    ${r.source?`<p class="note" style="margin-top:4px">來源：${/^https?:/.test(r.source)?`<a href="${esc(r.source)}" target="_blank" rel="noopener">${esc(r.source)}</a>`:esc(r.source)}</p>`:''}
+    <h5>配色</h5>${sw(r.palette)}${r.shapes.length?`<h5>甲型</h5>${minis(r.shapes)}`:''}
+    <h5>推算到的素材</h5>${minis([...r.finishes,...r.patterns,...r.stickers],r.match)}</div>`).join('')||'<p class="empty">沒有符合的參考圖</p>'}</div>`;}
+// ---------- 感覺用語 ----------
+function feel(){$('#main').innerHTML=`<p class="note" style="margin-bottom:14px">客人說的感覺 → 後台寫的對照 → 推算到的素材。</p><div class="cols2">${D.feelings.map(f=>`<div class="panel"><h3>${esc(f.name)}</h3><p class="raw" style="margin:4px 0 4px">${esc(f.text)}</p>
+  <h5>配色</h5>${sw(f.palette)}<h5>素材</h5>${minis([...f.finishes,...f.patterns,...f.stickers])}</div>`).join('')}</div>`;}
+// ---------- 搭配與規則 ----------
+function rules(){const R=D.rules;const side=(id,t)=>id?`<div class="mini">${m(id)}</div>`:`<span class="pill">${esc(t)}</span>`;
+  $('#main').innerHTML=`<div class="panel"><h3>常見搭配</h3><p class="note">舊代號會換成現在素材庫裡最接近的素材。</p><table><tr><th>A</th><th></th><th>B</th><th>依據</th></tr>
+   ${D.pairs.map(p=>`<tr><td>${side(p.ia,p.a)}</td><td class="plus">＋</td><td>${side(p.ib,p.b)}</td><td>${esc(p.ref)}${p.note?`<br><span class="note">${esc(p.note)}</span>`:''}</td></tr>`).join('')}</table></div>
+   <div class="cols2"><div class="panel"><h3>飾品位置</h3><table><tr><th>位置</th><th>效果</th><th>常放</th></tr>${R.placement.map(p=>`<tr><td>${esc(p.pos)}</td><td>${esc(p.effect)}</td><td>${esc(p.els)}</td></tr>`).join('')}</table>
+    <h5>比例</h5><table>${R.proportion.map(p=>`<tr><td><b>${esc(p.size)}</b></td><td>${esc(p.area)}</td><td>${esc(p.note)}</td></tr>`).join('')}</table></div>
+   <div class="panel"><h3>排法</h3><table>${R.arrangements.map(a=>`<tr><td><span class="fingers">${a.fingers.split(' ').map(f=>`<b>${esc(f)}</b>`).join('')}</span></td><td><b>${esc(a.name)}</b><br><span class="note">${esc(a.desc)}</span></td><td>${esc(a.styles)}</td></tr>`).join('')}</table></div>
+   <div class="panel"><h3>不搭的組合</h3><table>${R.avoid.map(a=>`<tr><td>${esc(a.combo)}</td><td><b>${esc(a.fix)}</b><br><span class="note">${esc(a.why)}</span></td></tr>`).join('')}</table></div>
+   <div class="panel"><h3>甲型</h3><div class="mini" style="margin-bottom:10px">${D.items.filter(i=>i.kind==='shape').map(i=>m(i.id)).join('')}</div><table>${Object.entries(R.shapes).map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join('')}</table></div>
+   <div class="panel"><h3>液態金屬做法</h3><table>${R.liquidMetal.map(x=>`<tr><td><b>${esc(x.type)}</b><br><span class="note">${esc(x.refs)}</span></td><td>${esc(x.look)}<br><span class="note">底：${esc(x.base)}；${esc(x.shape)}</span></td></tr>`).join('')}</table></div>
+   <div class="panel"><h3>特殊規則</h3><ul class="why">${R.special.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`;}
+// ---------- 推算對照表 ----------
+function map(){$('#main').innerHTML=`<div class="panel"><h3>推算怎麼做</h3><p class="raw" style="margin-top:6px">建置時（admin/build.py）把後台每一段文字照下面的對照表比對：比對到的字會拿掉，避免重複；結果照原文出現的順序排。風格的底色材質先看「材質」欄，沒有就用質感對照的首選。飾品依原文的金屬偏好挑材質（寫「只用銀」就用銀、寫金色就用金…）。所有結果和預覽圖都先算好存成 catalog.json，網頁只讀資料。</p>
+   <h5>合成公式</h5><p class="raw">${esc(D.formula)}</p></div>
+   <div class="panel"><h3>顏色用語</h3><div style="margin-top:8px">${D.colors.map(c=>`<span class="sw"><i style="background:${c.hex}"></i>${esc(c.kw)}</span>`).join('')}</div></div>
+   <div class="panel"><h3>關鍵字 → 素材</h3><table><tr><th>後台用語</th><th>推算到</th></tr>${D.keywords.map(k=>{const ids=[...(k.fin||[]).map(x=>'fin:'+x),...(k.pat||[]).map(x=>'pat:'+x)];
+     const els=(k.el||[]).map(e=>D.items.find(i=>i.kind==='sticker'&&i.element===e&&!i.color&&['gel','silver','pearl','gem','clear'].includes(i.material))||D.items.find(i=>i.kind==='sticker'&&i.element===e)).filter(Boolean).map(i=>i.id);
+     return `<tr><td style="width:180px"><b>${esc(k.kw.split('|').join('、'))}</b></td><td><div class="mini">${[...ids,...els].map(id=>m(id)).join('')}</div></td></tr>`;}).join('')}</table></div>`;}
+</script>
+</body>
+</html>
