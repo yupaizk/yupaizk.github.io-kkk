@@ -252,3 +252,22 @@ ONLY=chrome,french node bake-nails.cjs ../nails
 python3 admin/build.py            # 只補新的縮圖
 python3 admin/build.py --force    # 縮圖全部重做
 ```
+
+## 9. 單一檔案生成器：undertone.html
+
+`undertone.html` 把後台資料、全部素材（webp 內嵌）、字型都包在同一個檔案裡，直接雙擊就能開，不需要伺服器或網路。
+
+- **心理測驗**：7 題，每個選項都有圖示。每個選項的關鍵字在打包時拿去比對每個風格的後台原文（配色題比「配色」、質感題比「材質」、飾品題比「元素」、甲型題比「甲型」、感覺題用感覺用語表；越少風格寫到的字分數越高），網頁只把選到的分數加總排名，再照該風格的排法配好五片。
+- **換裝搭配**：五片甲片，可以選甲型、底色（半透明）、材質、光澤（亮面／緞光／霧面）、圖樣（每層可配色）、飾品（拖曳移動、右下角旋轉縮放、上色）；可以左右移位、套到全部、復原重做、下載 PNG。可以切換「甲片」和「戴上手試試」。
+- **後台**：原本 admin 的所有分頁。
+
+重新打包：
+
+```
+python3 admin/build.py            # 後台資料有改時
+FONTS=<@fontsource 解開的資料夾> python3 app/bundle.py
+```
+
+FONTS 底下要有 `fontsource-noto-sans-tc`、`fontsource-silkscreen`、`fontsource-dotgothic16`（npm 套件解開的 package 資料夾）；沒有的話會改用系統字型。標題用像素字，其他文字用 Noto Sans TC，只保留頁面用到的字。
+
+甲型：甲根（指緣）是圓弧、尖角會經過模糊收邊變圓滑；尖錐從甲根就開始收，沒有折角。
