@@ -159,7 +159,7 @@ if '--quiz' in sys.argv:  # 檢查用：印出每個選項推到的風格
 SOFT = {'gloss', 'cream', 'jelly', 'glass', 'milky', 'satin', 'matte'}
 
 def topcoat(m):
-    """亮油高光（灰階）：左側一條清楚但邊緣柔的長反光、右側一條淡的、甲尖和甲根各一點柔光。
+    """亮油高光（灰階）：左上一顆橢圓反光、右下一點小亮點、甲尖和甲根各一點柔光。
     用到邊緣的距離（distance transform）讓反光跟著甲型的弧度彎。"""
     from scipy.ndimage import distance_transform_edt, gaussian_filter
     H, W = m.shape; d = distance_transform_edt(m)
@@ -177,9 +177,8 @@ def topcoat(m):
         along = 1 - .35 * np.clip((t - t0) / b, 0, 1) ** 2      # 靠甲根那端稍微淡一點
         return inside * along * k
     sw = .02 * np.sin(t * 3.1)                                  # 微微的弧度，像彎曲的倒影
-    main = oval(-.46 + sw, .40, .16, .30, .2, .82)              # 主反光：左側長橢圓
-    main = np.maximum(main, oval(-.13 + sw, .30, .055, .17, .35, .55))   # 旁邊一條細的
-    main = np.maximum(main, oval(.56, .50, .07, .22, .4, .42))   # 右側一條細長淡反光
+    main = oval(-.40 + sw, .30, .17, .15, .25, .85)           # 主反光：左上一顆橢圓（不拉成長直條）
+    main = np.maximum(main, oval(.42, .66, .07, .06, .45, .35))   # 右下一點小亮點
     main = np.maximum(main, oval(-.08, .13, .34, .022, .5, .32))  # 甲尖附近一小段橫向反光
     main *= m
     glow = np.exp(-((d - 60) / 34) ** 2) * ss(.2, -.4, u) * ss(.02, .2, t) * (1 - ss(.7, .95, t)) * .14   # 柔和的大片光暈
@@ -214,8 +213,12 @@ def build_assets():
         p92 = np.percentile(sh[ref].mean(-1), 92)        # 提亮：明暗層最亮的地方拉到接近 1，顏色不再偏暗
         sh = np.clip(sh * min(1.35, .97 / max(p92, 1e-3)), 0, 1) ** .9
         add('fs/' + k, Image.fromarray((sh * 255).astype(np.uint8)), 'rgb')
-        li = Image.open(os.path.join(NAILS, f['light'])).convert('RGB')
-        if k in SOFT: li = li.filter(ImageFilter.GaussianBlur(12))   # 素色類的反光打柔，不要硬邊直條
+        li = np.asarray(Image.open(os.path.join(NAILS, f['light'])).convert('RGB'), np.float32)
+        # 去掉 3D 燈光留下的兩條直條反光：每欄取中位數當成直條，只扣掉比寬柔光多出來的窄條部分，亮片等細節保留
+        prof = np.median(li, 0)
+        stripe = np.clip(prof - gf(prof, (40, 0), mode='nearest'), 0, None)
+        li = Image.fromarray(np.clip(li - stripe[None], 0, 255).astype(np.uint8))
+        if k in SOFT: li = li.filter(ImageFilter.GaussianBlur(12))
         add('fl/' + k, li, 'rgb')
         add('fb/' + k, li.filter(ImageFilter.GaussianBlur(14)), 'rgb')   # 霧面／緞光用的柔光
         add('fa/' + k, alpha_img(Image.open(os.path.join(NAILS, f['alpha'])).convert('L')), 'alpha')
