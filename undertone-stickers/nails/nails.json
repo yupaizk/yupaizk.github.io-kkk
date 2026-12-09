@@ -602,11 +602,13 @@
   "dewdrop": {
    "zh": "水滴光點（玻璃水珠）",
    "slots": [
-    "水珠"
+    "水珠",
+    "亮點"
    ],
    "perShape": false,
    "layers": [
-    "patterns/dewdrop/1.png"
+    "patterns/dewdrop/1.png",
+    "patterns/dewdrop/2.png"
    ]
   },
   "starfrench": {
@@ -624,7 +626,7 @@
   "tortoise": {
    "zh": "玳瑁",
    "slots": [
-    "琥珀斑",
+    "琥珀",
     "深褐斑"
    ],
    "perShape": false,
@@ -637,7 +639,7 @@
    "zh": "大理石紋",
    "slots": [
     "雲霧",
-    "細紋"
+    "紋路"
    ],
    "perShape": false,
    "layers": [
@@ -701,6 +703,94 @@
    "perShape": false,
    "layers": [
     "patterns/flametip/1.png"
+   ]
+  },
+  "swirl": {
+   "zh": "流動色帶",
+   "slots": [
+    "第一色",
+    "第二色"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/swirl/1.png",
+    "patterns/swirl/2.png"
+   ]
+  },
+  "wavychecker": {
+   "zh": "波浪棋盤格",
+   "slots": [
+    "格子"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/wavychecker/1.png"
+   ]
+  },
+  "daisy": {
+   "zh": "小雛菊",
+   "slots": [
+    "花瓣",
+    "花心"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/daisy/1.png",
+    "patterns/daisy/2.png"
+   ]
+  },
+  "clouds": {
+   "zh": "小雲朵",
+   "slots": [
+    "雲"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/clouds/1.png"
+   ]
+  },
+  "argyle": {
+   "zh": "菱格紋",
+   "slots": [
+    "菱格",
+    "細線"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/argyle/1.png",
+    "patterns/argyle/2.png"
+   ]
+  },
+  "heartfrench": {
+   "zh": "愛心法式",
+   "slots": [
+    "甲尖",
+    "愛心"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/heartfrench/1.png",
+    "patterns/heartfrench/2.png"
+   ]
+  },
+  "chevron": {
+   "zh": "V 字線條",
+   "slots": [
+    "線"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/chevron/1.png"
+   ]
+  },
+  "tipdots": {
+   "zh": "點點法式",
+   "slots": [
+    "點"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/tipdots/1.png"
    ]
   }
  }

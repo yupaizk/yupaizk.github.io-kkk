@@ -19,7 +19,14 @@ BED = '#F2D0C6'  # 甲床（自然指甲）的顏色
 
 @lru_cache(maxsize=None)
 def _load(path, mode):
-    return np.asarray(Image.open(path).convert(mode), dtype=np.float32) / 255
+    a = np.asarray(Image.open(path).convert(mode), dtype=np.float32) / 255
+    if mode == 'RGB' and os.sep + 'finishes' + os.sep in path:
+        # 3D 打光在 shade／light 留下的直條（兩條亮線、兩條暗線）只跟 x 有關：換成大範圍平滑後的值
+        from scipy.ndimage import gaussian_filter, median_filter
+        prof = np.median(a, 0)
+        base = gaussian_filter(median_filter(prof, size=(181, 1), mode='nearest'), (25, 0), mode='nearest')
+        a = np.clip(a - prof[None] + base[None], 0, 1)
+    return a
 
 def L(p, mode='RGB'):
     return _load(os.path.join(NAILS, p), mode)

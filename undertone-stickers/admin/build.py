@@ -40,12 +40,12 @@ EL_CAT = {
 EL2CAT = {e: c for c, es in EL_CAT.items() for e in es}
 FIN_CAT = {'亮面與霧面': ['gloss', 'cream', 'matte', 'velvet', 'satin', 'sugar'], '金屬與珠光': ['chrome', 'glazed', 'pearly'],
            '閃粉': ['glitter', 'crushed', 'shimmer'], '光帶（貓眼、磁石）': ['cateye', 'cateye2', 'magnet'], '透明感': ['jelly', 'milky', 'glass', 'frost']}
-PAT_CAT = {'法式': ['french', 'deepfrench', 'vfrench', 'sidefrench', 'doublefrench', 'microfrench', 'outlinefrench', 'chromefrench', 'starfrench', 'flametip'],
+PAT_CAT = {'法式': ['french', 'deepfrench', 'vfrench', 'sidefrench', 'doublefrench', 'microfrench', 'outlinefrench', 'chromefrench', 'starfrench', 'flametip', 'heartfrench', 'tipdots'],
            '輪廓與留白': ['outline', 'cuticlemoon', 'halfmoon', 'halfhalf', 'diagonal'],
            '漸層與暈染': ['ombre', 'ombrebase', 'aura', 'blush', 'smoky'],
-           '點點與小圖案': ['dots', 'jpdots', 'dots3', 'hearts', 'stars', 'sparkles', 'ditsy', 'dewdrop'],
-           '線條': ['vlines', 'pinstripe', 'stripes', 'wave', 'linesw', 'retrowave', 'abstract'],
-           '格紋': ['checker', 'gingham', 'plaid'], '動物紋與天然紋': ['leopard', 'zebra', 'cow', 'tortoise', 'marble']}
+           '點點與小圖案': ['dots', 'jpdots', 'dots3', 'hearts', 'stars', 'sparkles', 'ditsy', 'dewdrop', 'daisy', 'clouds'],
+           '線條': ['vlines', 'pinstripe', 'stripes', 'wave', 'linesw', 'retrowave', 'abstract', 'swirl', 'chevron'],
+           '格紋': ['checker', 'wavychecker', 'gingham', 'plaid', 'argyle'], '動物紋與天然紋': ['leopard', 'zebra', 'cow', 'tortoise', 'marble']}
 inv = lambda d: {k: c for c, ks in d.items() for k in ks}
 FIN2CAT, PAT2CAT = inv(FIN_CAT), inv(PAT_CAT)
 SHAPE_ZH = {'round': '圓', 'oval': '橢圓', 'almond': '杏仁', 'squoval': '方圓', 'square': '方', 'coffin': '棺材／芭蕾', 'stiletto': '尖錐'}
@@ -133,8 +133,9 @@ for k, f in NM['finishes'].items():
                   'thumb': save_thumb(C.nail('almond', k, col), f'finishes/{k}.webp', 160)})
 PAT_DEMO = {'leopard': ['#3A2418', '#B07A4C'], 'tortoise': ['#B86A2A', '#3A1A0C'], 'marble': ['#C9CBD3', '#8A8C96'], 'ditsy': ['#FFFFFF', '#F2C14E'],
             'plaid': ['#B8434A', '#2E3A5C'], 'abstract': ['#E9B8A8', '#2E2E33', '#D4A84B'], 'starfrench': ['#FFFFFF', '#E4C068'],
-            'doublefrench': ['#FFFFFF', '#E4C068'], 'chromefrench': ['#B9BEC8'], 'retrowave': ['#E58A5C', '#F2C14E', '#8BA888']}
-WHITE_PAT = {'french', 'deepfrench', 'vfrench', 'sidefrench', 'microfrench', 'dewdrop'}
+            'doublefrench': ['#FFFFFF', '#E4C068'], 'chromefrench': ['#B9BEC8'], 'retrowave': ['#E58A5C', '#F2C14E', '#8BA888'],
+            'swirl': ['#E2557F', '#F4C9A8'], 'daisy': ['#FFFFFF', '#F2C14E'], 'clouds': ['#FFFFFF'], 'argyle': ['#C2456A', '#FFFFFF'], 'dewdrop': ['#FFFFFF', '#FFFFFF'], 'tipdots': ['#FFFFFF'], 'heartfrench': ['#FFFFFF', '#E2557F']}
+WHITE_PAT = {'french', 'deepfrench', 'vfrench', 'sidefrench', 'microfrench', 'dewdrop', 'heartfrench', 'clouds', 'tipdots'}
 BLACK_PAT = {'zebra', 'cow', 'checker'}
 for k, p in NM['patterns'].items():
     cols = PAT_DEMO.get(k) or (['#FFFFFF'] if k in WHITE_PAT else ['#222222'] if k in BLACK_PAT else ['#C2456A', '#E4C068', '#333333'][:len(p['slots'])])
