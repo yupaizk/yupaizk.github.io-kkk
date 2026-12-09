@@ -268,6 +268,55 @@ a{color:#C2006A}
   .tbody{padding:14px 12px}
   .ed{width:min(170px,46vw)}.scroll{max-height:360px}
 }
+
+/* ---------- 手機版：下方分頁列、上方固定甲片舞台、下面捲動工具 ---------- */
+@media (max-width:700px){
+  :root{--hh:48px;--st:228px}
+  .marquee{display:none}
+  .bar{padding:10px 14px}.logo{font-size:18px}.logo small{display:none}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:55;margin:0;width:auto;background:var(--white);border-top:2px solid var(--ink);padding:6px 10px calc(6px + env(safe-area-inset-bottom));gap:6px;overflow:visible}
+  .tab{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:6px 4px;border-radius:14px;font-size:11.5px}
+  .tab:hover{transform:none;box-shadow:none}.tab svg{width:20px;height:20px}
+  main{padding:12px 10px calc(86px + env(safe-area-inset-bottom))}
+  .btn,.tab,.tt,.icbtn{-webkit-tap-highlight-color:transparent}
+  /* 換裝：甲片和五片一覽固定在上面 */
+  .dress{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:stretch}
+  .dress>.leftcol,.dress>div:nth-child(2){display:contents}
+  .dress .editor,.dress .handwrap{position:sticky;top:calc(var(--hh) + 6px);z-index:20;grid-row:1;margin:0!important}
+  .dress::before{content:'';grid-column:1/-1;grid-row:1;position:sticky;top:var(--hh);z-index:19;height:calc(var(--st) + 14px);margin:-12px -10px 0;background:var(--paper);border-bottom:0}
+  .dress .editor{grid-column:1;flex-direction:row;align-items:center;gap:8px;padding:8px 8px 8px 12px}
+  .dress .edhead{display:none}
+  .dress .ed{width:98px}
+  .dress .edtools{flex-direction:column;flex-wrap:nowrap;gap:5px}
+  .dress .icbtn{width:34px;height:30px;border-radius:10px;box-shadow:none}
+  .dress .handwrap{grid-column:2;display:flex;flex-direction:column;justify-content:space-between}
+  .dress .handwrap>div:first-child{padding:8px 8px 0!important;flex-direction:column;align-items:stretch!important;gap:6px!important}
+  .dress .handwrap>div:first-child .px{font-size:14px!important}
+  .dress .handwrap .camb{width:100%;justify-content:center}
+  .dress .handwrap>.note{display:none}
+  .dress #dhand{padding:12px 4px 8px;gap:3px}
+  .dress #dhand .finger{gap:5px}
+  .dress #dhand .finger canvas{width:min(31px,8vw)!important;height:auto!important;aspect-ratio:1/2}
+  .dress #dhand .finger .lb{font-size:10px;padding:0 4px}
+  .dress #dhand .finger.sel{transform:translateY(-5px)}
+  .dress .actions{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;overflow-x:auto;margin:0!important;padding:2px 2px 6px;scrollbar-width:none}
+  .dress .actions::-webkit-scrollbar{display:none}
+  .dress .actions .btn{flex:none}
+  .dress .tools{grid-column:1/-1;grid-row:3;overflow:visible}
+  .dress .syncrow{border-radius:calc(var(--r) - 2px) calc(var(--r) - 2px) 0 0;flex-wrap:wrap;gap:4px;padding:10px 12px}
+  .dress .ttabs{position:sticky;top:calc(var(--hh) + var(--st) + 10px);z-index:15;box-shadow:0 2px 0 var(--ink)}
+  .dress .tt{min-width:62px;padding:8px 4px 6px;font-size:11.5px}.dress .tt svg{width:20px;height:20px}
+  .dress .tbody{min-height:60vh;padding:14px 12px 20px}
+  .dress .scroll{max-height:none}
+  /* 選到飾品時的設定：從下方浮出 */
+  .dress .selpanel.on{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:56;background:var(--white);border:2px solid var(--ink);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);max-height:42vh;overflow:auto}
+  /* 測驗、結果 */
+  .hero h1{font-size:34px}
+  .opt{min-height:44px}
+  .result .stage{padding:16px}
+  .drawer{padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
+  .arbar .btn{padding:8px 12px}.arbar .rng{width:150px}
+}
 </style>
 </head>
 <body>
@@ -587,7 +636,7 @@ function dress(){const el=$('#dress');
    </div>`;
   dressAll();}
 const TOOLS=[['shape','甲型','shape'],['color','底色','color'],['mat','材質','mat'],['gloss','光澤','gloss'],['grad','暈染','grad'],['fx','光效','spark'],['pat','圖樣','pat'],['stk','飾品','stk'],['hand','甲片','shape']];
-function dressAll(){if(!$('#ed'))return;$('#ttabs').innerHTML=TOOLS.map(([k,n,i])=>`<button class="tt ${DRESS.tool===k?'on':''}" onclick="DRESS.tool='${k}';DRESS.slot=null;dressAll()">${ic(i)}${n}</button>`).join('');
+function dressAll(){if(!$('#ed'))return;requestAnimationFrame(mobVars);$('#ttabs').innerHTML=TOOLS.map(([k,n,i])=>`<button class="tt ${DRESS.tool===k?'on':''}" onclick="DRESS.tool='${k}';DRESS.slot=null;dressAll()">${ic(i)}${n}</button>`).join('');
   refresh();toolBody();}
 function handBox(){const w=$('#dhandw');if(!w)return;w.innerHTML=handHTML('dhand',1.08,true);$('#vtg').innerHTML=camBtn('DRESS');paintHand('dhand',DRESS,DRESS.skin);$$('#dhand .finger').forEach((f,i)=>f.classList.toggle('sel',i===DRESS.sel));}
 function refresh(){if(!$('#dhand'))handBox();paintHand('dhand',DRESS,DRESS.skin).then(()=>{});
@@ -740,7 +789,7 @@ function stkTool(b,n){const all=D.items.filter(i=>i.kind==='sticker');const cats
    <div class="chips" style="margin-bottom:12px"><button class="chip ${!DRESS.stMat?'on':''}" onclick="DRESS.stMat=null;toolBody()">全部材質</button>${mats.map(([k,nm])=>`<button class="chip ${DRESS.stMat===k?'on':''}" onclick="DRESS.stMat='${k}';toolBody()">${esc(nm)}</button>`).join('')}</div>
    <div class="pgrid sm scroll">${l.map(i=>pi(false,src(i.id),i.name,`stAdd('${i.id.slice(3)}')`,false,i.tint?'可上色':'')).join('')||'<p class="empty">沒有符合的飾品</p>'}</div>`;}
 function stAdd(id){pushUndo();const n=cur();n.st=n.st||[];const k=n.st.length;n.st.push({id,x:.5+((k%3)-1)*.14,y:.5+(Math.floor(k/3)%3-1)*.12,d:.3,r:0,c:null});DRESS.stSel=n.st.length-1;refresh();toolBody();
-  if(innerWidth<960)$('#ed').scrollIntoView({behavior:'smooth',block:'center'});}
+  if(innerWidth<960&&innerWidth>700)$('#ed').scrollIntoView({behavior:'smooth',block:'center'});}
 
 /* ---------- 下載 ---------- */
 async function download(){const W=1200,H=860;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
@@ -908,11 +957,17 @@ function arShot(){const v=$('#arv'),c=$('#arc');const o=document.createElement('
    切換分頁
    ===================================================================== */
 let VIEW=null;
-function show(v){if(VIEW===v)return;VIEW=v;$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+function show(v){if(VIEW===v)return;VIEW=v;requestAnimationFrame(mobVars);$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   try{history.replaceState(null,'','#'+v);}catch(e){}
   if(v==='quiz')quiz();if(v==='dress')dress();if(v==='admin')admin();scrollTo(0,0);}
 $$('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
 $('#mq').innerHTML=Array(3).fill(`NAIL LAB<b>✦</b>心理測驗<b>✦</b>換裝搭配<b>✦</b>${D.counts.sticker} 個飾品<b>✦</b>${D.counts.finish} 種底色材質<b>✦</b>${D.counts.pattern} 種圖樣<b>✦</b>${D.styles.length} 個風格系列<b>✦</b>UNDERTONE<b>✦</b>`).join('');
+
+// 手機版：量出上方標題列和甲片舞台的高度，讓工具分頁黏在它們下面
+function mobVars(){const r=document.documentElement.style,h=document.querySelector('header');if(h)r.setProperty('--hh',h.offsetHeight+'px');
+  const e=document.querySelector('.dress .editor'),w=document.querySelector('.dress .handwrap');if(e&&e.offsetHeight)r.setProperty('--st',Math.max(e.offsetHeight,w?w.offsetHeight:0)+'px');}
+addEventListener('resize',()=>requestAnimationFrame(mobVars));
+addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),0));   // 網址的 #dress 跟元素 id 同名，瀏覽器會自己捲下去
 show(['quiz','dress','admin'].includes(location.hash.slice(1))?location.hash.slice(1):'quiz');
 </script>
 </body>
