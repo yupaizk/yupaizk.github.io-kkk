@@ -8,6 +8,7 @@
 # 字型：標題用像素字（Silkscreen／DotGothic16），其餘用 Noto Sans TC，只保留頁面用到的字。
 import base64, io, json, os, re, sys
 from PIL import Image, ImageFilter
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -154,6 +155,40 @@ if '--quiz' in sys.argv:  # 檢查用：印出每個選項推到的風格
     sys.exit()
 
 # ---------------------------------------------------------------- 打包素材
+
+SOFT = {'gloss', 'cream', 'jelly', 'glass', 'milky', 'satin', 'matte'}
+
+def topcoat(m):
+    """亮油高光（灰階）：左側一條清楚但邊緣柔的長反光、右側一條淡的、甲尖和甲根各一點柔光。
+    用到邊緣的距離（distance transform）讓反光跟著甲型的弧度彎。"""
+    from scipy.ndimage import distance_transform_edt, gaussian_filter
+    H, W = m.shape; d = distance_transform_edt(m)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    rows = np.where(m.any(1))[0]; top, bot = rows.min(), rows.max()
+    cols = [np.where(r)[0] for r in m]; cxr = np.array([(c.min() + c.max()) / 2 if len(c) else W / 2 for c in cols], np.float32)[:, None]
+    hw = np.array([(c.max() - c.min()) / 2 if len(c) else 1 for c in cols], np.float32)[:, None]
+    u = (xx - cxr) / np.maximum(hw, 1)                          # 每一列 -1（左緣）～1（右緣）
+    t = (yy - top) / max(bot - top, 1)                          # 0 甲尖 ～ 1 甲根
+    ss = lambda a, b, x: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1))
+    # 凝膠表面像一面彎的鏡子：反光是幾個「長橢圓窗戶」的倒影，邊緣清楚、兩端圓，跟著甲面弧度彎
+    def oval(u0, t0, a, b, soft=.22, k=1.0):
+        r = np.sqrt(((u - u0) / a) ** 2 + ((t - t0) / b) ** 2)
+        inside = 1 - ss(1 - soft, 1.0, r)
+        along = 1 - .35 * np.clip((t - t0) / b, 0, 1) ** 2      # 靠甲根那端稍微淡一點
+        return inside * along * k
+    sw = .02 * np.sin(t * 3.1)                                  # 微微的弧度，像彎曲的倒影
+    main = oval(-.46 + sw, .40, .16, .30, .2, .82)              # 主反光：左側長橢圓
+    main = np.maximum(main, oval(-.13 + sw, .30, .055, .17, .35, .55))   # 旁邊一條細的
+    main = np.maximum(main, oval(.56, .50, .07, .22, .4, .42))   # 右側一條細長淡反光
+    main = np.maximum(main, oval(-.08, .13, .34, .022, .5, .32))  # 甲尖附近一小段橫向反光
+    main *= m
+    glow = np.exp(-((d - 60) / 34) ** 2) * ss(.2, -.4, u) * ss(.02, .2, t) * (1 - ss(.7, .95, t)) * .14   # 柔和的大片光暈
+    root = np.exp(-((t - .9) / .05) ** 2 - (u / .5) ** 2) * .08
+    rim = np.exp(-((d - 5) / 3.5) ** 2) * .16 * (1 - ss(.85, 1, t))    # 邊緣一圈細亮邊（厚凝膠的邊）
+    g = gaussian_filter(main, 1.1) + gaussian_filter(glow + root, 10) + gaussian_filter(rim, 1.2)
+    g = np.clip(g, 0, 1) * m
+    return Image.fromarray((g * 255).astype(np.uint8)).convert('RGB')
+
 PAT = {}
 def build_assets():
     for s, f in N['shapes'].items():
@@ -161,9 +196,26 @@ def build_assets():
         e = Image.open(os.path.join(NAILS, f['edge'])).convert('RGBA')
         blk = Image.new('RGBA', e.size, (0, 0, 0, 0)); blk.putalpha(e.split()[3])
         add('ed/' + s, blk, 'alpha')
+    for s, f in N['shapes'].items():   # 亮油高光：沿著甲型邊緣走的柔和反光（每種甲型一張）
+        g = topcoat(np.asarray(Image.open(os.path.join(NAILS, f['mask'])).split()[3]) > 127)
+        add('gl/' + s, g, 'rgb'); add('gs/' + s, g.filter(ImageFilter.GaussianBlur(16)), 'rgb')
+    ref = np.asarray(Image.open(os.path.join(NAILS, N['shapes']['almond']['mask'])).split()[3]) > 127
+    # 貓眼的「中間材質」：很細的磁粉，順著磁力方向排列，看起來像絲綢的細閃
+    rng = np.random.default_rng(7)
+    from scipy.ndimage import gaussian_filter as gf
+    n0 = rng.random((800, 400)).astype(np.float32)
+    fine = np.clip((n0 - .82) * 6, 0, 1)                      # 細亮點
+    silk = gf(rng.random((800, 400)).astype(np.float32), (0.6, 3.5))   # 橫向拉長的絲光
+    silk = np.clip((silk - silk.mean()) * 9 + .5, 0, 1)
+    tex = np.clip(fine * .9 + silk * .55, 0, 1)
+    add('ey/silk', Image.fromarray((tex * 255).astype(np.uint8)).convert('RGB'), 'rgb')
     for k, f in N['finishes'].items():
-        add('fs/' + k, Image.open(os.path.join(NAILS, f['shade'])), 'rgb')
+        sh = np.asarray(Image.open(os.path.join(NAILS, f['shade'])).convert('RGB'), np.float32) / 255
+        p92 = np.percentile(sh[ref].mean(-1), 92)        # 提亮：明暗層最亮的地方拉到接近 1，顏色不再偏暗
+        sh = np.clip(sh * min(1.35, .97 / max(p92, 1e-3)), 0, 1) ** .9
+        add('fs/' + k, Image.fromarray((sh * 255).astype(np.uint8)), 'rgb')
         li = Image.open(os.path.join(NAILS, f['light'])).convert('RGB')
+        if k in SOFT: li = li.filter(ImageFilter.GaussianBlur(12))   # 素色類的反光打柔，不要硬邊直條
         add('fl/' + k, li, 'rgb')
         add('fb/' + k, li.filter(ImageFilter.GaussianBlur(14)), 'rgb')   # 霧面／緞光用的柔光
         add('fa/' + k, alpha_img(Image.open(os.path.join(NAILS, f['alpha'])).convert('L')), 'alpha')
@@ -178,8 +230,7 @@ def build_assets():
             add('st/' + i['id'][3:], st, 'rgba')
         else:
             A['th/' + i['id']] = uri(open(os.path.join(ADMIN, i['thumb']), 'rb').read(), 'image/webp')
-    for s in C['styles']:
-        A['lk/' + s['name']] = uri(open(os.path.join(ADMIN, s['look']), 'rb').read(), 'image/webp')
+    # 風格提案的五片在網頁上即時合成，不再內嵌預覽圖
 
 
 build_assets()

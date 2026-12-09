@@ -109,17 +109,16 @@ main{max-width:1440px;margin:0 auto;padding:24px 20px 90px}
 .finger .lb{font-size:11.5px;font-weight:700;border:2px solid transparent;border-radius:99px;padding:0 8px}
 .finger.sel{transform:translateY(-8px)}
 .finger.sel .lb{background:var(--pink);border-color:var(--ink)}
-/* 戴上手試試 */
-.hand.onhand{padding:18px 8px 0;gap:clamp(6px,1.6vw,14px)}
-.onhand .finger{border-radius:999px 999px 0 0;background:linear-gradient(90deg,rgba(0,0,0,.07),transparent 30%,transparent 70%,rgba(0,0,0,.09)),var(--skin);border:2px solid var(--ink);border-bottom:0;justify-content:flex-start;padding-top:7%}
-.onhand .finger canvas{filter:drop-shadow(0 1px 0 rgba(0,0,0,.3))}
-.onhand .finger .lb{position:absolute;bottom:6px;color:rgba(0,0,0,.5);background:none!important;border-color:transparent!important}
-.onhand .finger.sel{transform:translateY(-10px)}
-.onhand .finger.sel:after{content:"";position:absolute;inset:-7px -7px 0;border:3px solid var(--pink);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
-.vt{color:var(--ink);display:inline-flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--white)}
-.vt button{border:0;background:none;padding:5px 13px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
-.vt button svg{width:15px;height:15px}
-.vt button.on{background:var(--ink);color:var(--white)}
+/* 戴上手試試（相機） */
+.ar{position:fixed;inset:0;z-index:80;background:#0B0B0C;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px}
+.ar.on{display:flex}
+.arbox{position:relative;max-width:min(100%,960px);max-height:calc(100vh - 150px);aspect-ratio:var(--ar,4/3);width:100%;border:2px solid var(--tif2);border-radius:20px;overflow:hidden;background:#000}
+.arbox video,.arbox canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arbox.mirror video,.arbox.mirror canvas{transform:scaleX(-1)}
+.arhint{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(17,17,17,.78);color:#fff;border:2px solid var(--tif2);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.arbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.arbar .rng{color:#fff;width:200px;grid-template-columns:40px 1fr}
+.camb{background:var(--pink)}
 .handwrap{background:var(--white);border-radius:var(--r);border:2px solid var(--ink);overflow:hidden}
 .result .stage .handwrap{background:var(--tif3);color:var(--ink)}
 /* ---------- 換裝 ---------- */
@@ -202,6 +201,15 @@ input[type=range]{accent-color:var(--pink);width:100%}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;z-index:90;transition:transform .25s;border:2px solid var(--tif2)}
 .toast:not(.on){visibility:hidden;transition:transform .25s,visibility 0s .25s}
 .toast.on{transform:translateX(-50%)}
+
+.ni{display:inline-block;width:30px;height:48px;border-radius:50% 50% 42% 42%/38% 38% 26% 26%;border:2px solid var(--ink);flex:none;background-color:#F7F3F0}
+.ni.big{width:40px;height:64px}
+.gl4{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.gl4 .glc{padding:10px 6px}.gl4 .glc b{font-size:13.5px}.gl4 .glc span{display:block;font-size:11px;line-height:1.3}
+.pwc{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.pwc.on{box-shadow:0 0 0 3px var(--white),0 0 0 5px var(--pink)}
+.pwrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.pwrow>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;width:52px;text-align:center}
 /* ---------- 後台 ---------- */
 .adnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .adrow{display:flex;gap:20px;align-items:flex-start}
@@ -276,6 +284,8 @@ a{color:#C2006A}
   <symbol id="i-pat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9.5c3 2 6 2 9 0s6-2 9 0" /></g><g fill="currentColor"><circle cx="8" cy="15" r="1.5"/><circle cx="12.5" cy="17" r="1.5"/><circle cx="16.5" cy="14.3" r="1.5"/></g></symbol>
   <symbol id="i-stk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5S3.5 15.3 3.5 9.3A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.7c0 6-8.5 11.2-8.5 11.2z"/></g></symbol>
   <symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5v-1a1.5 1.5 0 0 1 3 0V11m0-5.5a1.5 1.5 0 0 1 3 0V12m0-3a1.5 1.5 0 0 1 3 0v5.5c0 4-3 7-7 7s-5.2-1.4-7-4.2L3.6 14a1.6 1.6 0 0 1 2.7-1.7L8 14.5"/></g></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.6-2.2h5.8L16.5 6h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.8"/></g></symbol>
+  <symbol id="i-grad" viewBox="0 0 24 24"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="M7 22V9c0-3.6 2.2-6.5 5-6.5S17 5.4 17 9v13z" fill="url(#gg)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></g></symbol>
@@ -309,6 +319,8 @@ a{color:#C2006A}
 </main>
 <div class="drawer" id="drawer"><button class="btn sm x" onclick="closeD()">✕ 關閉</button><div id="dbody"></div></div>
 <div class="toast" id="toast"></div>
+<div class="ar" id="ar"><div class="arbox" id="arbox"><video id="arv" playsinline muted autoplay></video><canvas id="arc"></canvas><div class="arhint" id="arhint">準備中…</div></div>
+ <div class="arbar"><div class="rng"><span>大小</span><input type="range" min="60" max="150" value="100" oninput="AR.k=this.value/100"></div><button class="btn sm" onclick="arFlip()">切換前後鏡頭</button><button class="btn sm tif" onclick="arShot()">拍照下載</button><button class="btn sm pink" onclick="arClose()">✕ 關閉</button></div></div>
 
 <script>
 'use strict';
@@ -330,13 +342,28 @@ const NW=D.size[0], NH=D.size[1];
 const IMG={};
 function im(k){let i=IMG[k];if(!i){i=new Image();i._p=new Promise(r=>{i.onload=i.onerror=()=>r();});i.src=A[k];IMG[k]=i;}return i;}
 const ready=keys=>Promise.all(keys.filter(k=>A[k]).map(k=>im(k)._p));
-const MATS=Object.keys(D.fin).filter(k=>k!=='matte');
+// 材質清單：霧面改由「光澤」選，貓眼改由「光效」選（可以疊在任何材質上）
+const MATS=Object.keys(D.fin).filter(k=>!['matte','cateye','cateye2'].includes(k));
 const GLOSS={shine:['亮面','高光清楚、像上了亮油'],satin:['緞光','柔柔的光，介於中間'],matte:['霧面','幾乎沒有反光，粉粉的']};
 const DEF_GLOSS=k=>k==='cream'?'matte':k==='velvet'?'satin':'shine';
+// 舊的材質 key 轉成 材質＋光澤＋貓眼
+function normMat(k){if(k==='matte')return{mat:'cream',gloss:'matte'};if(k==='cateye')return{mat:'gloss',gloss:'shine',eye:{pos:'center',c:'#E9E4FF',s:.85,w:.5}};
+  if(k==='cateye2')return{mat:'gloss',gloss:'shine',eye:{pos:'double',c:'#E9E4FF',s:.85,w:.5}};return{mat:MATS.includes(k)?k:'gloss',gloss:DEF_GLOSS(k)};}
+const SOFT=new Set(['gloss','cream','jelly','glass','milky','satin']);   // 這些材質主要靠亮油高光
+const METAL=new Set(['chrome']);                                        // 金屬：反光整個染上底色
 // 甲片本身的底（半透明底色會透出這個顏色）
 const SKINS=[['透明甲片','#F4F0ED'],['奶白甲片','#FBF7F1'],['裸粉甲片','#F2D3C9'],['黑底甲片','#2A2A2E']];
+// 暈染／漸層
+const GRADS={vert:['上下漸層','甲尖到甲根兩個顏色'],blush:['腮紅','中間一團暈開'],aura:['外圈暈染','邊緣一圈往內暈'],tip:['甲尖暈染','只有甲尖上色'],root:['甲根暈染','從甲根往上淡出'],diag:['斜向漸層','斜斜的過渡']};
+// 貓眼位置
+const EYES={cloud:['柔光','一側大片暈開、往另一側淡出'],center:['中央直線','最經典的一條光'],diag:['斜線','斜斜一道光'],hband:['橫向','橫跨甲面'],side:['側邊','光在一側邊緣'],double:['雙線','左右兩條'],halo:['光暈','中間一大圈'],tip:['甲尖光','光集中在甲尖'],full:['滿版','整片細閃']};
+// 鏡面粉（改變反光的顏色，底色不變）；兩個顏色＝極光漸變
+const POWDERS=[['銀白','#FFFFFF'],['金','#FFD98A'],['玫瑰金','#FFB9A3'],['極光粉','#FF9AD5','#A7C8FF'],['極光藍','#9FE8FF','#C9A8FF'],['極光綠','#B5FFD9','#9FD0FF'],['紫光','#D6B3FF'],['珍珠','#FFF2E8','#E8F0FF']];
+const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;};
+const mixHex=(h,w,t)=>{const a=parseInt(h.slice(1),16),b=parseInt(w.slice(1),16);const m=i=>Math.round((a>>i&255)*(1-t)+(b>>i&255)*t);return '#'+[16,8,0].map(i=>m(i).toString(16).padStart(2,'0')).join('');};
 function layers(k,shape){const p=D.pat[k];if(!p)return[];return Array.isArray(p)?p:(p[shape]||[]);}
-function nailKeys(n,shape){const k=['sh/'+shape,'ed/'+shape,'fs/'+n.mat,'fl/'+n.mat,'fb/'+n.mat,'fa/'+n.mat,'fl/gloss'];
+function nailKeys(n,shape){const k=['sh/'+shape,'ed/'+shape,'gl/'+shape,'gs/'+shape,'fs/'+n.mat,'fl/'+n.mat,'fb/'+n.mat,'fa/'+n.mat];
+  if(n.pw)k.push('fl/chrome','fb/chrome');if(n.eye)k.push('ey/silk');
   (n.pats||[]).forEach(p=>k.push(...layers(p.k,shape)));(n.st||[]).forEach(s=>k.push('st/'+s.id));return k;}
 const SC=[];
 function scr(i){if(!SC[i]){const c=document.createElement('canvas');c.width=NW;c.height=NH;SC[i]=c;}const x=SC[i].getContext('2d');
@@ -346,22 +373,63 @@ function tinted(id,col){const key=id+col;if(TC[key])return TC[key];const s=im('s
   const x=c.getContext('2d');x.drawImage(s,0,0);x.globalCompositeOperation='multiply';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);
   x.globalCompositeOperation='destination-in';x.drawImage(s,0,0);if(s.naturalWidth)TC[key]=c;return c;}
 function stickerImg(s){return s.c?tinted(s.id,s.c):im('st/'+s.id);}
-// 畫一根到 NW×NH 的暫存畫布，回傳畫布
+// 高斯形狀的漸層色標（柔和、沒有硬邊）
+function gstops(g,col,a=1,soft=.2){for(let i=0;i<=12;i++){const t=i/12;g.addColorStop(t,hexA(col,a*Math.exp(-Math.pow((t-.5)/soft,2))));}return g;}
+function band(x,pos,w,col,a){const W=NW,H=NH,ww=W*(.18+.5*w);x.save();
+  if(pos==='center'||pos==='double'){(pos==='double'?[.27,.73]:[.5]).forEach(cx=>{x.fillStyle=gstops(x.createLinearGradient(W*cx-ww,0,W*cx+ww,0),col,a,.17);x.fillRect(0,0,W,H);});}
+  else if(pos==='diag'){x.translate(W/2,H*.48);x.rotate(-.42);x.fillStyle=gstops(x.createLinearGradient(-ww,0,ww,0),col,a,.17);x.fillRect(-W*1.5,-H,W*3,H*2);}
+  else if(pos==='hband'){x.fillStyle=gstops(x.createLinearGradient(0,H*.42-ww,0,H*.42+ww),col,a,.17);x.fillRect(0,0,W,H);}
+  else if(pos==='side'){const g=x.createLinearGradient(0,0,W*(.35+.4*w),0);g.addColorStop(0,hexA(col,a));g.addColorStop(.35,hexA(col,a*.55));g.addColorStop(1,hexA(col,0));x.fillStyle=g;x.fillRect(0,0,W,H);}
+  else if(pos==='cloud'){x.translate(W*.36,H*.64);x.rotate(.35);x.scale(1,1.45);const g=x.createRadialGradient(0,0,0,0,0,W*(.45+.5*w));
+    g.addColorStop(0,hexA(col,a));g.addColorStop(.35,hexA(col,a*.8));g.addColorStop(.7,hexA(col,a*.3));g.addColorStop(1,hexA(col,0));x.fillStyle=g;x.fillRect(-W*2,-H,W*4,H*2);}
+  else if(pos==='halo'||pos==='tip'){x.translate(W/2,pos==='tip'?H*.1:H*.5);x.scale(1,pos==='tip'?1.3:1.55);const g=x.createRadialGradient(0,0,0,0,0,W*(.35+.45*w));
+    g.addColorStop(0,hexA(col,a));g.addColorStop(.45,hexA(col,a*.55));g.addColorStop(1,hexA(col,0));x.fillStyle=g;x.fillRect(-W*2,-H,W*4,H*2);}
+  else{x.fillStyle=hexA(col,a*.6);x.fillRect(0,0,W,H);}
+  x.restore();}
+// 暈染：畫在底色（albedo）上，柔和過渡
+function grad(x,g){const W=NW,H=NH,c=g.c,c2=g.c2,z=hexA(c,0);x.save();x.globalAlpha=g.s??1;let G;
+  if(g.t==='vert'){G=x.createLinearGradient(0,H*.04,0,H*.96);G.addColorStop(0,c);G.addColorStop(1,c2||z);}
+  else if(g.t==='tip'){G=x.createLinearGradient(0,0,0,H*.6);G.addColorStop(0,c);G.addColorStop(.35,hexA(c,.75));G.addColorStop(1,z);}
+  else if(g.t==='root'){G=x.createLinearGradient(0,H,0,H*.35);G.addColorStop(0,c);G.addColorStop(.35,hexA(c,.75));G.addColorStop(1,z);}
+  else if(g.t==='diag'){G=x.createLinearGradient(0,0,W,H*.75);G.addColorStop(0,c);G.addColorStop(1,c2||z);}
+  else{x.translate(W/2,H*.52);x.scale(1,1.75);const r=W*(g.t==='blush'?.46:.62);G=x.createRadialGradient(0,0,0,0,0,r);
+    if(g.t==='blush'){G.addColorStop(0,c);G.addColorStop(.4,hexA(c,.7));G.addColorStop(1,z);}else{G.addColorStop(0,c2?hexA(c2,1):z);G.addColorStop(.42,c2?hexA(c2,.9):z);G.addColorStop(1,c);}
+    x.fillStyle=G;x.fillRect(-W*2,-H,W*4,H*2);x.restore();return;}
+  x.fillStyle=G;x.fillRect(0,0,W,H);x.restore();}
+function powderFill(x,p){const P=POWDERS.find(q=>q[1]===p.c)||[0,p.c,p.c2];const c2=p.c2||P[2];if(c2){const g=x.createLinearGradient(0,0,NW,NH);g.addColorStop(0,p.c);g.addColorStop(.5,c2);g.addColorStop(1,p.c);x.fillStyle=g;}else x.fillStyle=p.c;}
+// 畫一片到 NW×NH 的暫存畫布，回傳畫布
+// 甲片底 ×(1−α) ＋ 顏色（暈染、圖樣）× 明暗 × α ＋ 反光（材質反光＋鏡面粉＋貓眼＋亮油高光）→ 邊緣陰影 → 甲型裁切 → 飾品
 function drawNail(n,shape,bed,withSt=true){
-  const col=scr(0),pc=scr(1),al=scr(2),li=scr(3),o=scr(4);
+  const col=scr(0),pc=scr(1),al=scr(2),li=scr(3),o=scr(4),eb=scr(5),tx=scr(6);
   col.fillStyle=n.color;col.fillRect(0,0,NW,NH);
   al.drawImage(im('fa/'+n.mat),0,0,NW,NH);
+  for(const g of n.gr||[]){pc.clearRect(0,0,NW,NH);grad(pc,g);col.drawImage(pc.canvas,0,0);al.drawImage(pc.canvas,0,0);}
   for(const p of n.pats||[]){layers(p.k,shape).forEach((key,j)=>{
     pc.globalCompositeOperation='source-over';pc.clearRect(0,0,NW,NH);pc.drawImage(im(key),0,0,NW,NH);
     pc.globalCompositeOperation='source-in';pc.fillStyle=(p.c&&p.c[j])||'#FFFFFF';pc.fillRect(0,0,NW,NH);
     col.drawImage(pc.canvas,0,0);al.drawImage(im(key),0,0,NW,NH);});}
   col.globalCompositeOperation='multiply';col.drawImage(im('fs/'+n.mat),0,0,NW,NH);
+  if(METAL.has(n.mat)){col.globalCompositeOperation='multiply';col.fillStyle='#9A9A9A';col.fillRect(0,0,NW,NH);}   // 金屬本身偏暗，亮的地方都是反光
+  const E=n.eye;
+  if(E){band(eb,E.pos,E.w??.5,'#FFFFFF',1);   // 貓眼：光帶以外稍微壓暗，磁粉集中在光帶
+    tx.fillStyle=`rgba(0,0,0,${(E.pos==='cloud'||E.pos==='full'?.14:.3)*(E.s??.85)})`;tx.fillRect(0,0,NW,NH);tx.globalCompositeOperation='destination-out';tx.drawImage(eb.canvas,0,0);
+    col.globalCompositeOperation='source-atop';col.drawImage(tx.canvas,0,0);}
   col.globalCompositeOperation='destination-in';col.drawImage(al.canvas,0,0);
-  if(n.gloss==='shine'){li.drawImage(im('fl/'+n.mat),0,0,NW,NH);if(n.mat!=='gloss'){li.globalCompositeOperation='lighten';li.drawImage(im('fl/gloss'),0,0,NW,NH);}}
-  else{li.globalAlpha=n.gloss==='satin'?.62:.22;li.drawImage(im('fb/'+n.mat),0,0,NW,NH);}
+  // 反光
+  const soft=SOFT.has(n.mat),G=n.gloss||'shine';li.fillStyle='#000';li.fillRect(0,0,NW,NH);
+  li.globalAlpha=G==='shine'?(soft?.2:1):G==='satin'?(soft?.25:.6):(soft?.1:.22);li.drawImage(im((G==='shine'?'fl/':'fb/')+n.mat),0,0,NW,NH);li.globalAlpha=1;
+  const metal=METAL.has(n.mat);if(metal){li.globalCompositeOperation='lighter';li.globalAlpha=G==='matte'?.5:1.3;li.drawImage(im((G==='shine'?'fl/':'fb/')+n.mat),0,0,NW,NH);li.globalAlpha=1;li.globalCompositeOperation='source-over';}
+  if(METAL.has(n.mat)||n.pw){li.globalCompositeOperation='multiply';if(n.pw)powderFill(li,{c:mixHex(n.pw.c,'#FFFFFF',.35),c2:n.pw.c2&&mixHex(n.pw.c2,'#FFFFFF',.35)});else li.fillStyle=mixHex(n.color,'#FFFFFF',.28);li.fillRect(0,0,NW,NH);li.globalCompositeOperation='source-over';}
+  if(n.pw){tx.globalCompositeOperation='source-over';tx.globalAlpha=1;tx.clearRect(0,0,NW,NH);tx.fillStyle='#000';tx.fillRect(0,0,NW,NH);tx.drawImage(im((G==='shine'?'fl/':'fb/')+'chrome'),0,0,NW,NH);
+    tx.globalCompositeOperation='multiply';powderFill(tx,n.pw);tx.fillRect(0,0,NW,NH);li.globalCompositeOperation='lighter';li.globalAlpha=Math.min(1,(n.pw.s??.7)*(G==='matte'?.6:1.25));li.drawImage(tx.canvas,0,0);li.globalAlpha=Math.max(0,(n.pw.s??.7)-.45);li.drawImage(tx.canvas,0,0);li.globalAlpha=1;li.globalCompositeOperation='source-over';}
+  if(E){const s=E.s??.85;tx.globalCompositeOperation='source-over';tx.globalAlpha=1;tx.clearRect(0,0,NW,NH);tx.drawImage(eb.canvas,0,0);tx.globalCompositeOperation='source-in';tx.fillStyle=E.c;tx.fillRect(0,0,NW,NH);
+    li.globalCompositeOperation='lighter';li.globalAlpha=.34*s;li.drawImage(tx.canvas,0,0);
+    tx.globalCompositeOperation='source-over';tx.clearRect(0,0,NW,NH);tx.fillStyle='#000';tx.fillRect(0,0,NW,NH);tx.drawImage(im('ey/silk'),0,0,NW,NH);tx.globalCompositeOperation='multiply';tx.fillStyle=E.c;tx.fillRect(0,0,NW,NH);
+    tx.globalCompositeOperation='destination-in';tx.drawImage(eb.canvas,0,0);li.globalAlpha=Math.min(1,.75*s);li.drawImage(tx.canvas,0,0);li.globalAlpha=1;}
+  li.globalCompositeOperation='screen';li.globalAlpha=G==='shine'?1:G==='satin'?.5:.12;li.drawImage(im((G==='shine'?'gl/':'gs/')+shape),0,0,NW,NH);
   o.fillStyle=bed;o.fillRect(0,0,NW,NH);o.drawImage(col.canvas,0,0);
   o.globalCompositeOperation='lighter';o.drawImage(li.canvas,0,0);
-  o.globalCompositeOperation='source-over';o.drawImage(im('ed/'+shape),0,0,NW,NH);
+  o.globalCompositeOperation='source-over';o.globalAlpha=.6;o.drawImage(im('ed/'+shape),0,0,NW,NH);o.globalAlpha=1;
   o.globalCompositeOperation='destination-in';o.drawImage(im('sh/'+shape),0,0,NW,NH);
   o.globalCompositeOperation='source-over';
   if(withSt)for(const s of n.st||[]){const z=NW*s.d/.67;o.save();o.translate(s.x*NW,s.y*NH);o.rotate((s.r||0)*Math.PI/180);o.drawImage(stickerImg(s),-z/2,-z/2,z,z);o.restore();}
@@ -370,23 +438,15 @@ async function paint(cv,n,shape,bed,withSt=true){await ready(nailKeys(n,shape));
   x.imageSmoothingQuality='high';x.drawImage(drawNail(n,shape,bed,withSt),0,0,cv.width,cv.height);}
 // 預先解碼底色、甲型
 Object.keys(D.fin).forEach(k=>['fs/','fl/','fb/','fa/'].forEach(p=>im(p+k)));
-D.items.filter(i=>i.kind==='shape').forEach(i=>{im('sh/'+i.key);im('ed/'+i.key);});
+D.items.filter(i=>i.kind==='shape').forEach(i=>['sh/','ed/','gl/','gs/'].forEach(p=>im(p+i.key)));
 
 /* ---------- 手 ---------- */
 const FINGERS=[['拇指',1.14],['食指',1],['中指',1.04],['無名指',1],['小指',.86]];
-// 顯示方式：tips＝只看甲片；hand＝戴上手試試（甲片放在手指上，半透明底會透出甲床色）
-const VIEW_M={mode:'tips',skin:1};
-const HANDSKIN=[['白皙','#F6D9C9','#F4CFC4'],['自然','#EBC0A2','#F2C6B8'],['小麥','#C98F68','#E0A796'],['深膚','#8A5A3E','#B97C6E']];
-const FH=[.70,.93,1,.95,.80];
-function handHTML(id,scale=1,clickable=false){const on=VIEW_M.mode==='hand';const sk=HANDSKIN[VIEW_M.skin];
-  return `<div class="hand ${on?'onhand':''}" id="${id}" style="--skin:${sk[1]}">${FINGERS.map(([nm,w],i)=>{const W=Math.round(clamp(innerWidth/9.5,44,84)*w*scale);
-  const nw=on?Math.round(W*.8):W;const st=on?`width:${W}px;height:${Math.round(W*3.9*FH[i])}px`:'';
-  return `<div class="finger ${clickable?'click':''}" data-i="${i}" style="${st}" ${clickable?`onclick="selFinger(${i})"`:''}><canvas width="200" height="400" style="width:${nw}px;height:${nw*2}px"></canvas><span class="lb">${nm}</span></div>`;}).join('')}</div>`;}
-function viewToggle(fn){return `<span class="vt"><button class="${VIEW_M.mode==='tips'?'on':''}" onclick="setViewM('tips',${fn})">${ic('shape')}甲片</button><button class="${VIEW_M.mode==='hand'?'on':''}" onclick="setViewM('hand',${fn})">${ic('hand')}戴上手試試</button></span>`;}
-function setViewM(m,fn){VIEW_M.mode=m;fn();}
-function skinToggle(fn){return VIEW_M.mode!=='hand'?'':`<span class="chips" style="gap:4px">${HANDSKIN.map((k,i)=>`<button class="chip ${VIEW_M.skin===i?'on':''}" onclick="VIEW_M.skin=${i};(${fn})()" title="${k[0]}"><span class="sw" style="margin:0"><i style="background:${k[1]};width:13px;height:13px"></i>${k[0]}</span></button>`).join('')}</span>`;}
+function handHTML(id,scale=1,clickable=false){return `<div class="hand" id="${id}">${FINGERS.map(([nm,w],i)=>{const W=Math.round(clamp(innerWidth/9.5,44,84)*w*scale);
+  return `<div class="finger ${clickable?'click':''}" data-i="${i}" ${clickable?`onclick="selFinger(${i})"`:''}><canvas width="200" height="400" style="width:${W}px;height:${W*2}px"></canvas><span class="lb">${nm}</span></div>`;}).join('')}</div>`;}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-async function paintHand(id,set,tip){const el=document.getElementById(id);if(!el)return;const bed=VIEW_M.mode==='hand'?HANDSKIN[VIEW_M.skin][2]:tip[1];
+const camBtn=expr=>`<button class="btn sm camb" onclick="tryOn(()=>${expr})">${ic('cam')} 戴上手試試</button>`;
+async function paintHand(id,set,tip){const el=document.getElementById(id);if(!el)return;const bed=tip[1];
   const cvs=[...el.querySelectorAll('canvas')];for(let i=0;i<5;i++)await paint(cvs[i],set.nails[i],set.shape,bed);}
 
 /* =====================================================================
@@ -402,8 +462,9 @@ function fromStyle(s,ans={}){
   let pal=s.palette.map(p=>p.hex);if(ans.color){pal=[...new Set([...pal.filter(h=>ans.color.pal.includes(h)),...ans.color.pal,...pal])];}
   if(!pal.length)pal=['#E6C3B3','#FAFAF7'];if(pal.length<2)pal.push(pal[0]==='#FAFAF7'?'#F6CFD6':'#FAFAF7');
   const shape=ans.shape?ans.shape.shape:(s.shapes[0]||'shape:almond').slice(6);
-  let mat=ans.finish?ans.finish.fin:s.finish.slice(4);if(!MATS.includes(mat))mat='cream';
-  const gloss=s.finish==='fin:matte'?'matte':DEF_GLOSS(mat);
+  const NM=normMat(ans.finish?ans.finish.fin:s.finish.slice(4));const mat=NM.mat,gloss=NM.gloss;
+  const rawM=(s.raw.material||'')+(s.raw.palette||'');   // 後台材質寫到極光／鉻粉 → 加鏡面粉
+  const pw=mat==='chrome'?null:/極光/.test(rawM)?{c:'#FF9AD5',c2:'#A7C8FF',s:.6}:/鉻粉|珍珠白|發光/.test(rawM)?{c:'#FFF2E8',c2:'#E8F0FF',s:.55}:null;
   let pats=s.patterns.map(x=>x.slice(4));if(ans.pattern){const want=ans.pattern.pats;pats=want.length?[...new Set([...want.filter(p=>pats.includes(p)),...pats,...want])]:[];}
   const sts=stickersFor(s,ans.item?ans.item.els:null);
   const amount=ans.amount?ans.amount.amount:(sts.length?(s.stickers.length>3?2:1):0);
@@ -411,9 +472,11 @@ function fromStyle(s,ans={}){
   let sp=0;const nextSt=()=>sts.length?sts[(sp++)%sts.length]:null;
   const design={};
   [...new Set(letters)].forEach((L,li)=>{
-    const base=pal[li%pal.length];const n={color:base,mat,gloss,pats:[],st:[]};
+    const base=pal[li%pal.length];const n={color:base,mat,gloss,pats:[],gr:[],st:[]};if(NM.eye)n.eye=clone(NM.eye);if(pw)n.pw=clone(pw);
     const pk=allSame?pats[0]:(li===0?null:pats[(li-1)%Math.max(1,pats.length)]);
-    if(pk&&D.pat[pk]){const P=BY['pat:'+pk];const nl=layers(pk,shape).length;
+    const GMAP={ombre:'vert',ombrebase:'root',blush:'blush',aura:'aura',smoky:'aura'};
+    if(pk&&GMAP[pk]){const c=pal.find(h=>h!==base)||'#F4B6C6';n.gr.push({t:GMAP[pk],c,c2:null,s:pk==='smoky'?.7:.9});}
+    else if(pk&&D.pat[pk]){const P=BY['pat:'+pk];const nl=layers(pk,shape).length;
       n.pats.push({k:pk,c:Array.from({length:nl},(_,j)=>{let c=pal[(li+1+j)%pal.length];if(c===base)c=pal[(li+2+j)%pal.length];if(c===base)c=(P.demo&&P.demo[j])||'#FAFAF7';return c;})});}
     const add=(pos,d,r=0)=>{const id=nextSt();if(id)n.st.push({id,x:PLACE[pos][0],y:PLACE[pos][1],d,r,c:null});};
     if(amount===1&&li===1)add('root',.2);
@@ -465,7 +528,7 @@ function qResult(){const rk=qScores(),top=rk[0];const ans={};D.quiz.forEach(q=>{
   $('#quiz').innerHTML=`<div class="result">
    <div class="card stage"><svg class="deco pk" style="right:20px;top:18px;width:30px;height:30px"><use href="#i-spark"/></svg><svg class="deco tf" style="right:58px;top:52px;width:14px;height:14px"><use href="#i-spark"/></svg>
     <p class="tp px" data-px>YOUR NAIL SERIES</p><h2 class="px">${esc(s.name)}</h2><p style="color:#ccc;font-size:13px">${esc(s.type)}・${esc(s.raw.palette||'')}</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center">${viewToggle('qResult')}${skinToggle('qResult')}</div><div class="handwrap" style="margin-top:10px">${handHTML('qhand',.76)}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center">${camBtn('RESULT.set')}</div><div class="handwrap" style="margin-top:10px">${handHTML('qhand',.76)}</div>
     <div class="actions" style="margin-top:16px"><button class="btn tif" onclick="toDress()">${ic('dress')} 帶去換裝繼續改</button><button class="btn" onclick="QZ.ans={};qGo(-1)">重新測驗</button><button class="btn" onclick="show('admin');adStyle('${esc(s.name)}')">看後台提案</button></div></div>
    <div>
     <div class="card rank"><h3 class="px" style="font-size:20px">配對排行</h3><p class="note">分數 = 每題選項命中後台文字的比例 × 題目權重；建置時算好，這裡只查表加總。</p>
@@ -522,10 +585,10 @@ function dress(){const el=$('#dress');
      <div class="ttabs" id="ttabs"></div><div class="tbody" id="tbody"></div></div>
    </div>`;
   dressAll();}
-const TOOLS=[['shape','甲型','shape'],['color','底色','color'],['mat','材質','mat'],['gloss','光澤','gloss'],['pat','圖樣','pat'],['stk','飾品','stk'],['hand','甲片','shape']];
+const TOOLS=[['shape','甲型','shape'],['color','底色','color'],['mat','材質','mat'],['gloss','光澤','gloss'],['grad','暈染','grad'],['fx','光效','spark'],['pat','圖樣','pat'],['stk','飾品','stk'],['hand','甲片','shape']];
 function dressAll(){if(!$('#ed'))return;$('#ttabs').innerHTML=TOOLS.map(([k,n,i])=>`<button class="tt ${DRESS.tool===k?'on':''}" onclick="DRESS.tool='${k}';DRESS.slot=null;dressAll()">${ic(i)}${n}</button>`).join('');
   refresh();toolBody();}
-function handBox(){const w=$('#dhandw');if(!w)return;w.innerHTML=handHTML('dhand',1.08,true);$('#vtg').innerHTML=viewToggle('handBox')+' '+skinToggle('handBox');paintHand('dhand',DRESS,DRESS.skin);$$('#dhand .finger').forEach((f,i)=>f.classList.toggle('sel',i===DRESS.sel));}
+function handBox(){const w=$('#dhandw');if(!w)return;w.innerHTML=handHTML('dhand',1.08,true);$('#vtg').innerHTML=camBtn('DRESS');paintHand('dhand',DRESS,DRESS.skin);$$('#dhand .finger').forEach((f,i)=>f.classList.toggle('sel',i===DRESS.sel));}
 function refresh(){if(!$('#dhand'))handBox();paintHand('dhand',DRESS,DRESS.skin).then(()=>{});
   $$('#dhand .finger').forEach((f,i)=>f.classList.toggle('sel',i===DRESS.sel));
   $('#edname').textContent=FINGERS[DRESS.sel][0];$('#edfrom').textContent=DRESS.from?'起點：'+DRESS.from:'';
@@ -595,6 +658,8 @@ function toolBody(){const b=$('#tbody');if(!b)return;const n=cur(),T=DRESS.tool;
     b.innerHTML=Object.entries(g).map(([c,l])=>`<h4>${esc(c)}</h4><div class="pgrid sm">${l.map(i=>pi(n.mat===i.key,src(i.id),i.name,`setMat('${i.key}')`,true)).join('')}</div>`).join('');}
   if(T==='gloss'){b.innerHTML=`<h4>光澤（最上層的亮油或霧面封層）</h4><div class="gl">${Object.entries(GLOSS).map(([k,[nm,d]])=>`<div class="glc ${n.gloss===k?'on':''}" onclick="setGloss('${k}')">${glossIcon(k)}<b>${nm}</b><span>${d}</span></div>`).join('')}</div>
      <p class="note" style="margin-top:14px">同一個材質可以換光澤：亮面會加上亮油的高光，緞光和霧面會把高光打散、變淡。</p>`;}
+  if(T==='grad')gradTool(b,n);
+  if(T==='fx')fxTool(b,n);
   if(T==='pat')patTool(b,n);
   if(T==='stk')stkTool(b,n);
   if(T==='hand'){b.innerHTML=`<h4>甲片底（半透明的底色會透出甲片本身的顏色）</h4><div class="chips">${SKINS.map((s,i)=>`<button class="chip ${DRESS.skin===s?'on':''}" onclick="DRESS.skin=SKINS[${i}];refresh();toolBody()"><span class="sw" style="margin:0"><i style="background:${s[1]};width:14px;height:14px"></i>${s[0]}</span></button>`).join('')}</div>
@@ -607,8 +672,51 @@ let COL_T=null;
 function setColor(c,live){if(live){if(!COL_T)pushUndo();targets().forEach(n=>n.color=c);clearTimeout(COL_T);COL_T=setTimeout(()=>{COL_T=null;refresh();},60);return;}
   if(COL_T){clearTimeout(COL_T);COL_T=null;targets().forEach(n=>n.color=c);refresh();toolBody();return;}
   edit(n=>n.color=c);toolBody();}
-function setMat(k){edit(n=>{n.mat=k;n.gloss=DEF_GLOSS(k);});toolBody();}
+function setMat(k){const m=normMat(k);edit(n=>{n.mat=m.mat;n.gloss=m.gloss;if(m.eye)n.eye=clone(m.eye);});toolBody();}
 function setGloss(k){edit(n=>n.gloss=k);toolBody();}
+
+/* 暈染 */
+function gradCss(g,base){const c=g.c,c2=g.c2,T='transparent';const bg={vert:`linear-gradient(180deg,${c},${c2||T})`,tip:`linear-gradient(180deg,${c},${T} 62%)`,root:`linear-gradient(0deg,${c},${T} 62%)`,
+  diag:`linear-gradient(150deg,${c},${c2||T})`,blush:`radial-gradient(ellipse 60% 55% at 50% 52%,${c},${T})`,aura:`radial-gradient(ellipse 70% 62% at 50% 52%,${c2||T} 30%,${c})`}[g.t];
+  return `background:${bg},${base||'#F7F3F0'}`;}
+let LT=null;
+function liveSet(fn,lab,txt){if(!LT)pushUndo();targets().forEach(fn);if(lab)lab.textContent=txt;clearTimeout(LT);LT=setTimeout(()=>{LT=null;refresh();},90);}
+function gradTool(b,n){const gr=n.gr||[],gs=DRESS.gslot;
+  const sw=(on,c,fn,t)=>`<div class="swc ${on?'on':''}" title="${esc(t)}" style="background:${c}" onclick="${fn}"></div>`;
+  b.innerHTML=`<h4>這片的暈染（最多 2 層，畫在底色上面、圖樣下面；點色圈換顏色）</h4>
+   ${gr.map((g,i)=>`<div class="layer"><span class="ni" style="${gradCss(g,n.color)}"></span><div class="sp"><div class="nm">${GRADS[g.t][0]}</div>
+     <div class="slots"><span class="slot ${gs&&gs[0]===i&&gs[1]==='c'?'on':''}" onclick="DRESS.gslot=[${i},'c'];toolBody()"><i style="background:${g.c}"></i>${g.t==='aura'?'外圈':'顏色'}</span>
+     ${['vert','diag','aura'].includes(g.t)?`<span class="slot ${gs&&gs[0]===i&&gs[1]==='c2'?'on':''}" onclick="DRESS.gslot=[${i},'c2'];toolBody()"><i style="background:${g.c2||'repeating-linear-gradient(45deg,#fff 0 3px,#ddd 3px 6px)'}"></i>${g.t==='aura'?'中間':'第二色'}</span>`:''}</div>
+     <div class="rng" style="grid-template-columns:34px 1fr 38px"><span>濃度</span><input type="range" min="10" max="100" value="${Math.round((g.s??1)*100)}" oninput="grProp(${i},'s',this.value/100,this)"><span>${Math.round((g.s??1)*100)}%</span></div></div>
+     <button class="icbtn" title="移除" onclick="grDel(${i})">${ic('trash')}</button></div>
+     ${gs&&gs[0]===i?`<div class="pop"><div class="swgrid" style="grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:6px">${gs[1]==='c2'?`<div class="swc ${!g.c2?'on':''}" title="不要（淡出）" style="background:repeating-linear-gradient(45deg,#fff 0 4px,#ddd 4px 8px)" onclick="grColor(null)"></div>`:''}${palette().map(c=>sw((g[gs[1]]||'').toUpperCase()===c.hex.toUpperCase(),c.hex,`grColor('${c.hex}')`,c.kw)).join('')}</div>
+       <div class="custom" style="margin-top:8px"><input type="color" value="${g[gs[1]]||'#ffffff'}" onchange="grColor(this.value)"><span>自訂</span></div></div>`:''}`).join('')||'<p class="note">還沒有暈染，從下面挑一種</p>'}
+   <h4 style="margin-top:16px">加一層</h4><div class="gl4">${Object.entries(GRADS).map(([k,[nm,d]])=>`<div class="glc" onclick="grAdd('${k}')"><span class="ni big" style="${gradCss({t:k,c:'#FF6FB0',c2:k==='aura'?null:'#FFD36E'})}"></span><b>${nm}</b><span>${d}</span></div>`).join('')}</div>`;}
+function grAdd(t){const n=cur();const pal=(DRESS.from&&STY[DRESS.from]?STY[DRESS.from].palette.map(p=>p.hex):[]).filter(h=>h.toUpperCase()!==n.color.toUpperCase());
+  const c=pal[0]||'#FF8FC4';edit(x=>{x.gr=x.gr||[];if(x.gr.length>=2)x.gr.shift();x.gr.push({t,c,c2:t==='vert'||t==='diag'?(pal[1]||null):null,s:.9});});DRESS.gslot=[cur().gr.length-1,'c'];toolBody();}
+function grDel(i){edit(x=>{(x.gr||[]).splice(i,1);});DRESS.gslot=null;toolBody();}
+function grProp(i,k,v,el){liveSet(x=>{if(x.gr&&x.gr[i])x.gr[i][k]=v;},el.nextElementSibling,Math.round(v*100)+'%');}
+function grColor(c){const [i,k]=DRESS.gslot;edit(x=>{if(x.gr&&x.gr[i])x.gr[i][k]=c;});toolBody();}
+/* 光效：貓眼、鏡面粉 */
+const EYECOL=[['香檳金','#FFE2C2'],['銀白','#F2EEFF'],['金','#FFE0A0'],['粉','#FFB0D8'],['藍','#A8D2FF'],['紫','#CDB0FF'],['綠','#B2F2D4'],['紅','#FF9A9A']];
+function eyeCss(p){const D='#3A3150',L='#F1ECFF';return 'background:'+({center:`linear-gradient(90deg,${D} 30%,${L} 50%,${D} 70%)`,diag:`linear-gradient(118deg,${D} 32%,${L} 50%,${D} 68%)`,hband:`linear-gradient(180deg,${D} 22%,${L} 42%,${D} 62%)`,
+  side:`linear-gradient(90deg,${L},${D} 60%)`,double:`linear-gradient(90deg,${D} 12%,${L} 27%,${D} 42%,${D} 58%,${L} 73%,${D} 88%)`,halo:`radial-gradient(ellipse 60% 50% at 50% 50%,${L},${D})`,
+  tip:`radial-gradient(ellipse 70% 45% at 50% 8%,${L},${D})`,cloud:`radial-gradient(ellipse 80% 65% at 30% 68%,${L},${D})`,full:`radial-gradient(${L} 1px,transparent 1.5px) 0 0/5px 5px,#6A5E8E`,none:'#F7F3F0'})[p];}
+function fxTool(b,n){const e=n.eye,p=n.pw;
+  b.innerHTML=`<h4>貓眼（磁粉被磁鐵吸到的位置不同，光的位置就不同）</h4>
+   <div class="gl4"><div class="glc ${!e?'on':''}" onclick="eyeSet(null)"><span class="ni big" style="${eyeCss('none')}"></span><b>不要</b></div>${Object.entries(EYES).map(([k,[nm,d]])=>`<div class="glc ${e&&e.pos===k?'on':''}" onclick="eyeSet('${k}')"><span class="ni big" style="${eyeCss(k)}"></span><b>${nm}</b><span>${d}</span></div>`).join('')}</div>
+   ${e?`<h4>貓眼光的顏色</h4><div class="pwrow">${EYECOL.map(([nm,c])=>`<div><span class="pwc ${e.c===c?'on':''}" style="background:${c}" onclick="eyeProp('c','${c}')"></span>${nm}</div>`).join('')}<div><input type="color" value="${e.c}" onchange="eyeProp('c',this.value)" style="width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;padding:0">自訂</div></div>
+     <div class="rng"><span>強度</span><input type="range" min="20" max="140" value="${Math.round((e.s??.85)*100)}" oninput="eyeLive('s',this.value/100,this)"><span>${Math.round((e.s??.85)*100)}%</span></div>
+     <div class="rng"><span>寬度</span><input type="range" min="0" max="100" value="${Math.round((e.w??.5)*100)}" oninput="eyeLive('w',this.value/100,this)"><span>${Math.round((e.w??.5)*100)}%</span></div>`:''}
+   <h4 style="margin-top:18px">鏡面粉（只改變反光的顏色，底色不變）</h4>
+   <div class="pwrow"><div><span class="pwc ${!p?'on':''}" style="background:repeating-linear-gradient(45deg,#fff 0 4px,#ddd 4px 8px)" onclick="pwSet(-1)"></span>不要</div>${POWDERS.map(([nm,c,c2],i)=>`<div><span class="pwc ${p&&p.c===c?'on':''}" style="background:${c2?`linear-gradient(135deg,${c},${c2})`:c}" onclick="pwSet(${i})"></span>${nm}</div>`).join('')}</div>
+   ${p?`<div class="rng"><span>強度</span><input type="range" min="10" max="120" value="${Math.round((p.s??.7)*100)}" oninput="pwLive(this.value/100,this)"><span>${Math.round((p.s??.7)*100)}%</span></div>`:''}
+   <p class="note" style="margin-top:12px">材質選「鏡面」時整片是金屬，反光會染上底色（例如粉色鏡面）；鏡面粉可以疊在任何材質上。</p>`;}
+function eyeSet(pos){edit(x=>{if(!pos){delete x.eye;return;}x.eye=Object.assign({c:'#FFE2C2',s:.85,w:.5},x.eye||{},{pos});});toolBody();}
+function eyeProp(k,v){edit(x=>{if(x.eye)x.eye[k]=v;});toolBody();}
+function eyeLive(k,v,el){liveSet(x=>{if(x.eye)x.eye[k]=v;},el.nextElementSibling,Math.round(v*100)+'%');}
+function pwSet(i){edit(x=>{if(i<0){delete x.pw;return;}const P=POWDERS[i];x.pw={c:P[1],c2:P[2]||null,s:(x.pw&&x.pw.s)||.7};});toolBody();}
+function pwLive(v,el){liveSet(x=>{if(x.pw)x.pw.s=v;},el.nextElementSibling,Math.round(v*100)+'%');}
 /* 圖樣 */
 function patTool(b,n){const pats=D.items.filter(i=>i.kind==='pattern');const cats=D.cats.pattern;const sl=DRESS.slot;
   b.innerHTML=`<h4>這根的圖樣圖層（最多 3 個，後加的在上面）</h4>
@@ -638,9 +746,6 @@ async function download(){const W=1200,H=860;const c=document.createElement('can
   x.fillStyle='#F3F3F0';x.fillRect(0,0,W,H);x.strokeStyle='#E2E2DE';x.lineWidth=1;for(let i=0;i<W;i+=26){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke();}for(let j=0;j<H;j+=26){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke();}
   x.fillStyle='#111';x.font='40px PX, PXZH, "Noto Sans TC", sans-serif';x.fillText('UNDERTONE',48,78);x.font='700 22px "Noto Sans TC", sans-serif';x.fillStyle='#FF3E9A';x.fillText(DRESS.from?DRESS.from+'・自己改過的版本':'我的五片搭配',48,116);
   const base=H-60;let cx=90;for(let i=0;i<5;i++){const [nm,w]=FINGERS[i];const fw=160*w;
-    const onh=VIEW_M.mode==='hand',sk=HANDSKIN[VIEW_M.skin];
-    if(onh){const fh=560*FH[i];x.fillStyle=sk[1];x.strokeStyle='#111';x.lineWidth=4;x.beginPath();x.moveTo(cx,base+40);x.lineTo(cx,base-fh+fw/2);x.arc(cx+fw/2,base-fh+fw/2,fw/2,Math.PI,0);x.lineTo(cx+fw,base+40);x.fill();x.stroke();
-      await ready(nailKeys(DRESS.nails[i],DRESS.shape));const nw=fw*.78;x.drawImage(drawNail(DRESS.nails[i],DRESS.shape,sk[2]),cx+fw*.11,base-fh+fh*.06,nw,nw*2);cx+=fw+52;continue;}
     await ready(nailKeys(DRESS.nails[i],DRESS.shape));const nw=fw*.9;x.save();x.shadowColor='rgba(17,17,17,.85)';x.shadowOffsetX=3;x.shadowOffsetY=4;
     x.drawImage(drawNail(DRESS.nails[i],DRESS.shape,DRESS.skin[1]),cx,base-nw*2,nw,nw*2);x.restore();cx+=nw+70;}
   const a=document.createElement('a');a.download='undertone-nails.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();toast('已下載 PNG');}
@@ -699,7 +804,7 @@ function openItem(id){const i=BY[id];if(!i)return;const u=usedBy(id);let kv='';
 function closeD(){$('#drawer').classList.remove('open');}
 function useInDress(id){closeD();const i=BY[id];show('dress');
   if(i.kind==='sticker'){DRESS.tool='stk';stAdd(id.slice(3));}
-  if(i.kind==='finish'){DRESS.tool='mat';setMat(i.key==='matte'?'cream':i.key);if(i.key==='matte')setGloss('matte');}
+  if(i.kind==='finish'){DRESS.tool=/cateye/.test(i.key)?'fx':'mat';setMat(i.key);}
   if(i.kind==='pattern'){DRESS.tool='pat';patAdd(i.key);}
   if(i.kind==='shape'){DRESS.tool='shape';setShape(i.key);}
   dressAll();}
@@ -710,7 +815,7 @@ function adStyleV(){const types={};D.styles.forEach((s,k)=>(types[s.type||'其�
    <div style="flex:1;min-width:0">
     <div class="panel"><p class="note">${esc(s.type)}</p><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 class="px" style="font-size:28px">${esc(s.name)}</h3><button class="btn sm tif" onclick="show('dress');fromStyleBtn('${esc(s.name)}')">${ic('dress')} 帶去換裝</button></div>
       <p class="note" style="margin:4px 0 12px">由後台資料推算的提案（建置時已算好，不即時運算）。排法 ${s.fingers.join(' ')}</p>
-      <img class="look" src="${A['lk/'+s.name]}" alt="">
+      <div class="handwrap" style="background:var(--paper)">${handHTML('adlook',1)}</div>
       <h5>推算依據</h5><ul class="why">${s.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>
     <div class="panel"><h5 style="margin-top:0">配色</h5>${swl(s.palette)}
       <h5>甲型</h5>${minis(s.shapes)}<h5>底色材質（第一個是提案用的）</h5>${minis(s.finishes,s.match,'fin')}
@@ -721,7 +826,7 @@ function adStyleV(){const types={};D.styles.forEach((s,k)=>(types[s.type||'其�
       ${s.styleFinish?`<h5>質感對照</h5><span class="pill">首選 ${esc(s.styleFinish[0])}</span><span class="pill">也可以 ${esc(s.styleFinish[1])}</span>`:''}
       ${s.refs.length?`<h5>參考圖</h5>${s.refs.map(x=>`<span class="pill" style="cursor:pointer" onclick="REFQ='${esc(x)}';adGo('refs')">${esc(x)}</span>`).join('')}`:''}</div>
     <div class="panel raw"><h5 style="margin-top:0">後台原文</h5>${['palette','material','elements','shape'].map(k=>`<p style="margin-bottom:5px"><b>${({palette:'配色',material:'材質',elements:'元素',shape:'甲型'})[k]}</b>${esc(r[k])}</p>`).join('')}</div>
-   </div></div>`;}
+   </div></div>`;paintHand('adlook',fromStyle(s),SKINS[0]);}
 function adRefs(){const l=D.refs.filter(r=>!REFQ||(r.id+r.style+(r.elements||'')+(r.notes||'')).includes(REFQ));
   $('#adm').innerHTML=`<div style="max-width:420px;margin-bottom:14px"><input class="search" id="refq" placeholder="搜尋參考圖編號、風格或內容" value="${esc(REFQ)}" oninput="REFQ=this.value;adRefs();const e=$('#refq');e.focus();e.selectionStart=e.value.length"></div>
    <div class="cols2">${l.map(r=>`<div class="panel"><p class="note">${esc(r.style||'')}</p><h3 class="px" style="font-size:22px">${esc(r.id)}</h3>
@@ -748,6 +853,56 @@ function adMap(){$('#adm').innerHTML=`<div class="panel"><h3>推算怎麼做</h3
      const els=(k.el||[]).map(e=>D.items.find(i=>i.kind==='sticker'&&i.element===e&&!i.color&&['gel','silver','pearl','gem','clear'].includes(i.material))||D.items.find(i=>i.kind==='sticker'&&i.element===e)).filter(Boolean).map(i=>i.id);
      return `<tr><td style="width:180px"><b>${esc(k.kw.split('|').join('、'))}</b></td><td><div class="mini">${[...ids,...els].map(id=>mm(id)).join('')}</div></td></tr>`;}).join('')}</table></div>`;}
 
+
+/* =====================================================================
+   戴上手試試：開相機、偵測手部，把五片甲片貼在指甲的位置
+   手部偵測用 Google MediaPipe Hand Landmarker（第一次按的時候才從網路載入，約 10MB；設計資料不會上傳）
+   ===================================================================== */
+const MP_VER='1.3.0';
+const MP_CDN=()=>window.MP_BASE_OVERRIDE?[window.MP_BASE_OVERRIDE]:[`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}`,`https://unpkg.com/@mediapipe/tasks-vision@${MP_VER}`];
+const MP_MODEL=()=>window.MP_MODEL_OVERRIDE||'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+const AR={hl:null,stream:null,facing:'user',raf:0,nails:[],sm:[],k:1,getSet:null};
+const TIPS=[4,8,12,16,20],DIPS=[3,7,11,15,19],NWF=[1.12,.95,1,.92,.78];
+function arHint(t){$('#arhint').textContent=t;}
+async function arLoad(){if(AR.hl)return AR.hl;let err;
+  for(const base of MP_CDN()){try{const m=await import(base+'/vision_bundle.mjs');const fs=await m.FilesetResolver.forVisionTasks(base+'/wasm');
+    const opt=d=>({baseOptions:{modelAssetPath:MP_MODEL(),delegate:d},runningMode:'VIDEO',numHands:2,minHandDetectionConfidence:.5,minTrackingConfidence:.5});
+    try{AR.hl=await m.HandLandmarker.createFromOptions(fs,opt('GPU'));}catch(e){AR.hl=await m.HandLandmarker.createFromOptions(fs,opt('CPU'));}
+    return AR.hl;}catch(e){err=e;}}
+  throw err;}
+async function arPrep(){const set=AR.getSet();AR.nails=[];for(let i=0;i<5;i++){const c=document.createElement('canvas');c.width=200;c.height=400;await paint(c,set.nails[i],set.shape,DRESS.skin[1]);AR.nails.push(c);}}
+async function tryOn(getSet){AR.getSet=getSet;$('#ar').classList.add('on');document.body.style.overflow='hidden';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){arHint('這個瀏覽器不能開相機（要用 https 網址或直接開檔案）');return;}
+  await arPrep();arHint('開啟相機中…');
+  try{await arCam();}catch(e){arHint('相機打不開：'+(e.name==='NotAllowedError'?'沒有允許使用相機':e.message||e.name));return;}
+  arHint('載入手部偵測（第一次需要網路）…');
+  try{await arLoad();}catch(e){arHint('手部偵測載入失敗，請確認有網路');console.warn(e);return;}
+  arHint('手背朝鏡頭、手指張開');arLoop();}
+async function arCam(){if(AR.stream)AR.stream.getTracks().forEach(t=>t.stop());
+  AR.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:AR.facing,width:{ideal:1280},height:{ideal:720}},audio:false});
+  const v=$('#arv');v.srcObject=AR.stream;await v.play().catch(()=>{});await new Promise(r=>v.readyState>=2?r():v.onloadeddata=r);
+  $('#arbox').style.setProperty('--ar',`${v.videoWidth}/${v.videoHeight}`);$('#arbox').classList.toggle('mirror',AR.facing==='user');AR.sm=[];}
+async function arFlip(){AR.facing=AR.facing==='user'?'environment':'user';try{await arCam();}catch(e){arHint('切換失敗');}}
+function arClose(){cancelAnimationFrame(AR.raf);AR.raf=0;if(AR.stream)AR.stream.getTracks().forEach(t=>t.stop());AR.stream=null;$('#ar').classList.remove('on');document.body.style.overflow='';}
+function arLoop(){const v=$('#arv'),c=$('#arc');let last=-1;
+  const tick=()=>{AR.raf=requestAnimationFrame(tick);if(!AR.hl||v.readyState<2||v.currentTime===last)return;last=v.currentTime;
+    if(c.width!==v.videoWidth){c.width=v.videoWidth;c.height=v.videoHeight;}
+    let res;try{res=AR.hl.detectForVideo(v,performance.now());}catch(e){return;}
+    arDraw(c.getContext('2d'),res.landmarks||[],c.width,c.height);
+    arHint((res.landmarks||[]).length?'偵測到 '+res.landmarks.length+' 隻手':'手背朝鏡頭、手指張開');};
+  cancelAnimationFrame(AR.raf);tick();}
+// 依指尖（TIP）和末端關節（DIP）的位置放甲片：甲根在關節往指尖 35% 的地方，往指尖方向延伸
+function arDraw(x,hands,W,H){x.clearRect(0,0,W,H);
+  hands.forEach((L,h)=>{const P=L.map(p=>({x:p.x*W,y:p.y*H}));
+    const prev=AR.sm[h];if(prev&&prev.length===P.length)P.forEach((p,i)=>{p.x=prev[i].x*.45+p.x*.55;p.y=prev[i].y*.45+p.y*.55;});AR.sm[h]=P;
+    const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);const fw=(d(P[5],P[9])+d(P[9],P[13])+d(P[13],P[17]))/3;
+    for(let f=0;f<5;f++){const t=P[TIPS[f]],j=P[DIPS[f]];const ux=t.x-j.x,uy=t.y-j.y,len=Math.hypot(ux,uy)||1;
+      const nw=fw*.82*NWF[f]*AR.k;const fore=clamp(len/(fw*(f===0?.85:.95)),.35,1.05);const nh=nw*2*fore*.82;
+      const cx=j.x+ux*.32,cy=j.y+uy*.32;x.save();x.translate(cx,cy);x.rotate(Math.atan2(ux,-uy));
+      x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=nw*.12;x.shadowOffsetY=nw*.04;x.drawImage(AR.nails[f],-nw/2,-nh,nw,nh);x.restore();}});}
+function arShot(){const v=$('#arv'),c=$('#arc');const o=document.createElement('canvas');o.width=v.videoWidth;o.height=v.videoHeight;const x=o.getContext('2d');
+  if(AR.facing==='user'){x.translate(o.width,0);x.scale(-1,1);}x.drawImage(v,0,0);x.drawImage(c,0,0);
+  const a=document.createElement('a');a.download='undertone-tryon.png';a.href=o.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();toast('已下載照片');}
 /* =====================================================================
    切換分頁
    ===================================================================== */

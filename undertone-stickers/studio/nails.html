@@ -13,12 +13,12 @@ const url=c=>c.toDataURL('image/png');
 // ---------- 甲型 ----------
 // v：0＝甘皮、1＝甲尖；回傳該高度的半寬比例（沿用舊生成器 profile）
 function profile(v,s){const base=v<.27?.16+.84*Math.sqrt(1-Math.pow((.27-v)/.27,2)):1; // 甲根（指緣）做成圓弧，像甲片
-  const t0={almond:.48,round:.7,oval:.5,coffin:.55,square:.8,squoval:.72,stiletto:.14}[s];let tip=1;
+  const t0={almond:.48,round:.7,oval:.5,coffin:.55,square:.8,squoval:.72,stiletto:.24}[s];let tip=1;
   if(v>t0){const k=(v-t0)/(1-t0);
     if(s==='almond')tip=Math.pow(Math.max(0,1-Math.pow(k,1.8)),.75);else if(s==='round')tip=Math.sqrt(Math.max(0,1-k*k));
     else if(s==='oval')tip=Math.pow(Math.max(0,1-k*k),.62);else if(s==='squoval')tip=.5+.5*Math.sqrt(Math.max(0,1-Math.pow(k,3)));
-    else if(s==='coffin')tip=1-.45*k;else if(s==='stiletto')tip=Math.pow(Math.max(0,1-Math.pow(k*.962,1.55)),1.08);else tip=1-.22*Math.pow(k,3);}
-  return Math.max(base*tip,.015);}
+    else if(s==='coffin')tip=1-.45*k;else if(s==='stiletto')tip=Math.pow(Math.max(0,1-Math.pow(k*.99,2.0)),.9);else tip=1-.22*Math.pow(k,3);}
+  return Math.max(base*tip*(s==='stiletto'?.84:1),.015);}  // 尖錐整體窄一點，比較修長
 const SHAPES=['round','oval','almond','squoval','square','coffin','stiletto'];
 const PAD=6; // 四周留一點邊
 function nailPath(x,s){const w=W-PAD*2,L=H-PAD*2,cx=W/2,y0=H-PAD;const N=120;x.beginPath();x.moveTo(cx-w/2*profile(0,s),y0);
@@ -26,7 +26,7 @@ function nailPath(x,s){const w=W-PAD*2,L=H-PAD*2,cx=W/2,y0=H-PAD;const N=120;x.b
 // 遮罩：先畫輪廓，再模糊＋重新收邊，尖角和折角會變圓滑（甲尖不會像針）
 const SM={};function shapeMask(s){if(SM[s]){const c=cv();c.getContext('2d').drawImage(SM[s],0,0);return c;}
   const r=cv(),rx=r.getContext('2d');nailPath(rx,s);rx.fillStyle='#fff';rx.fill();
-  const c=cv(),x=c.getContext('2d');x.filter='blur(9px)';x.drawImage(r,0,0);x.filter='none';
+  const c=cv(),x=c.getContext('2d');x.filter=`blur(${s==='stiletto'?3.5:9}px)`;x.drawImage(r,0,0);x.filter='none';
   const d=x.getImageData(0,0,W,H);for(let i=3;i<d.data.length;i+=4){const a=d.data[i];d.data[i]=Math.max(0,Math.min(255,(a-118)*5+128));d.data[i-1]=d.data[i-2]=d.data[i-3]=255;}
   x.putImageData(d,0,0);SM[s]=c;const o=cv();o.getContext('2d').drawImage(c,0,0);return o;}
 // 邊緣立體感：內側一圈柔和的暗邊＋甲根陰影（黑色、帶透明度，疊在最上面）
