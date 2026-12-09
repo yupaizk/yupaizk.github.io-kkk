@@ -1072,7 +1072,7 @@ const DRAW={
     g.textFont('Pinyon Script');g.textAlign(CENTER,CENTER);g.textSize(58);g.noStroke();g.fill(0,0,12);g.text(random(WORDS),0,0);g.pop();}
 };
 const MATTE=new Set(['skin','bruise','cream','velvet']);
-function gloss(g){g.noStroke();for(let i=0;i<14;i++){g.fill(0,0,100,3);g.rect(28+i,20,34-i*2,TH-60,20);}}
+function gloss(g){const x=g.drawingContext;x.save();x.filter='blur(12px)';x.fillStyle='rgba(255,255,255,.16)';x.beginPath();x.ellipse(52,TH*.45,22,TH*.34,0,0,TAU);x.fill();x.restore();}
 function jpInk(c){const lum=q=>.3*red(q)+.59*green(q)+.11*blue(q);const b0=lum(c[0]);const d=[...c].sort((a,b)=>Math.abs(lum(b)-b0)-Math.abs(lum(a)-b0))[0];return Math.abs(lum(d)-b0)>60?d:(b0>128?color('#2A2A2E'):color('#F1ECE4'));}
 function frBase(c){const lum=q=>.3*red(q)+.59*green(q)+.11*blue(q);let b=c[0];if(lum(b)>238){const alt=c.find(q=>lum(q)<=238&&lum(q)>130);b=alt||color('#F3DCD8');}if(lum(b)<120)b=color('#EAD7CF');return b;}
 function minBase(c){const lum=q=>.3*red(q)+.59*green(q)+.11*blue(q);const l=[...c].filter(q=>lum(q)<246&&lum(q)>150&&saturation(q)<30).sort((a,b)=>lum(b)-lum(a))[0];return l||color('#EDE6E1');}
@@ -1109,10 +1109,16 @@ Object.assign(DRAW,{
     TX.blur(x,14,()=>{x.globalAlpha=.18;x.fillStyle=css(t);x.beginPath();x.ellipse(TW*.7,TH*.65,TW*.5,TH*.25,-.5,0,TAU);x.fill();});
     TX.fine(x,900,()=>`rgba(255,255,255,${random(.05,.25)})`,[.3,.8]);},
   // 貓眼：深底上一條發光的斜光帶，光帶是很多細小的閃粉
-  cateye(g,c){const x=TX.ctx(g),base=darken(c[0],.35),glow=lighten(c[1]||c[0],.4),cy=random(TH*.3,TH*.65),ang=random(-.35,.35);
+  cateye(g,c){if(brightness(c[0])>72)return DRAW.cateyeLight(g,c);const x=TX.ctx(g),base=darken(c[0],.35),glow=lighten(c[1]||c[0],.4),cy=random(TH*.3,TH*.65),ang=random(-.35,.35);
     x.fillStyle=TX.grad(x,[[0,css(darken(base,.15))],[.5,css(base)],[1,css(darken(base,.25))]],0,0,TW,TH);x.fillRect(0,0,TW,TH);
     x.save();x.translate(TW/2,cy);x.rotate(ang);TX.blur(x,18,()=>{x.fillStyle=TX.grad(x,[[0,css(glow,0)],[.5,css(glow,.75)],[1,css(glow,0)]],0,-70,0,70);x.fillRect(-TW,-70,TW*2,140);});
     for(let i=0;i<2600;i++){const yy=randomGaussian(0,26),xx=random(-TW,TW);const a=Math.exp(-yy*yy/(2*30*30));x.fillStyle=`rgba(255,255,255,${a*random(.2,.9)})`;x.fillRect(xx,yy,random(.5,1.4),random(.5,1.4));}x.restore();},
+  // 淺色貓眼：淺底兩側稍深，中間一道直向、霧霧的銀白光帶，光帶裡是很細的閃粉
+  cateyeLight(g,c){const x=TX.ctx(g),b=c[0],edge=darken(lerpColor(b,c[1]||b,.3),.12),cxp=TW*random(.42,.58);
+    x.fillStyle=TX.grad(x,[[0,css(edge)],[.5,css(b)],[1,css(edge)]],0,0,TW,0);x.fillRect(0,0,TW,TH);
+    TX.blur(x,20,()=>{x.fillStyle=TX.grad(x,[[0,'rgba(255,255,255,0)'],[.5,'rgba(255,255,255,.75)'],[1,'rgba(255,255,255,0)']],cxp-TW*.3,0,cxp+TW*.3,0);x.fillRect(0,0,TW,TH);});
+    for(let i=0;i<3200;i++){const xx=cxp+randomGaussian(0,TW*.16),yy=random(TH),a=Math.exp(-Math.pow((xx-cxp)/(TW*.2),2));x.fillStyle=`rgba(255,255,255,${a*random(.15,.7)})`;x.fillRect(xx,yy,random(.5,1.2),random(.5,1.2));}
+    TX.blur(x,16,()=>{x.fillStyle='rgba(255,255,255,.35)';x.fillRect(0,0,TW,TH*.12);});},
   // 暈染外框：中間透亮、外圈柔柔地染上顏色
   aura(g,c){const x=TX.ctx(g),b=c[0],edge=lerpColor(c[1]||b,color(0,0,0),.1),core=lerpColor(b,color(0,0,100),.55);
     x.fillStyle=css(core);x.fillRect(0,0,TW,TH);
@@ -1535,10 +1541,9 @@ function drawNail2D(f,g,P,T,i){
   if(FLIP&&UPRIGHT_TEX.has(f.motif)){c.save();c.translate(0,-L/2);c.rotate(Math.PI);image(f.tex,-w/2,-L/2,w,L);c.restore();}else image(f.tex,-w/2,-L,w,L);
   c.fillStyle=lin(-w/2,0,w/2,0,[[0,'rgba(0,0,0,.13)'],[.22,'rgba(0,0,0,0)'],[.78,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,.16)']]);c.fillRect(-w/2,-L,w,L);
   c.fillStyle=lin(0,0,0,-L*.14,[[0,'rgba(0,0,0,.16)'],[1,'rgba(0,0,0,0)']]);c.fillRect(-w/2,-L,w,L+w*.2);
-  if(f.motif==='cateye'){const y=-L*(.5+.25*Math.sin(i*1.7));c.fillStyle=lin(0,y-L*.2,0,y+L*.2,[[0,'rgba(255,255,255,0)'],[.5,'rgba(255,255,255,.5)'],[1,'rgba(255,255,255,0)']]);c.fillRect(-w/2,-L,w,L);}
+  if(f.motif==='cateye'&&brightness(f.cols[0])<=72){const y=-L*(.5+.25*Math.sin(i*1.7));c.fillStyle=lin(0,y-L*.2,0,y+L*.2,[[0,'rgba(255,255,255,0)'],[.5,'rgba(255,255,255,.5)'],[1,'rgba(255,255,255,0)']]);c.fillRect(-w/2,-L,w,L);}
   if(['glitter','chrome','cateye'].includes(f.motif))f.tw.forEach(t=>twinkle(t.u*w*.4,-t.v*L,w*.07,Math.pow(Math.max(0,Math.sin(T*2+t.ph)),8)));
-  c.fillStyle=lin(0,-L*.85,0,-L*.12,[[0,'rgba(255,255,255,0)'],[.25,'rgba(255,255,255,.5)'],[.8,'rgba(255,255,255,.35)'],[1,'rgba(255,255,255,0)']]);
-  if(f.matte)c.globalAlpha=.18;c.beginPath();c.ellipse(-w*.24,-L*.48,w*.07,L*.34,0,0,TAU);c.fill();c.globalAlpha=1;
+  {c.save();c.translate(-w*.14,-L*.5);c.scale(1,L/w*.85);const sh=c.createRadialGradient(0,0,0,0,0,w*.42);sh.addColorStop(0,'rgba(255,255,255,.34)');sh.addColorStop(.5,'rgba(255,255,255,.14)');sh.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=sh;if(f.matte)c.globalAlpha=.4;c.fillRect(-w,-w,w*2,w*2);c.restore();c.globalAlpha=1;}
   c.restore();
   nailPath(w,L,P.shp);c.strokeStyle='rgba(0,0,0,.08)';c.lineWidth=1;c.stroke();
 }
@@ -1613,18 +1618,18 @@ const ILX_K=1.12;
 function ilxLight(){const m=cx().getTransform(),th=Math.atan2(m.b,m.a),wx=-.55,wy=-.83;return [wx*Math.cos(th)+wy*Math.sin(th),-wx*Math.sin(th)+wy*Math.cos(th)];}
 function ilxDo(s,op){const c=cx();if(s instanceof Path2D){op==='clip'?c.clip(s):op==='stroke'?c.stroke(s):c.fill(s);}else{c.beginPath();s();op==='clip'?c.clip():op==='stroke'?c.stroke():c.fill();}}
 const ilxCol=(e,k,d)=>(e.col&&e.col[k])||d;
-function ilxShadow(s,R,a,lx,ly,fill){const c=cx();c.save();c.shadowColor=`rgba(35,25,30,${a})`;c.shadowBlur=R*.3;c.shadowOffsetX=-lx*R*.1;c.shadowOffsetY=-ly*R*.15;c.fillStyle=fill||'rgba(120,120,120,1)';ilxDo(s);c.restore();}
+function ilxShadow(s,R,a,lx,ly,fill){const c=cx();c.save();c.shadowColor=`rgba(55,62,80,${a*.62})`;c.shadowBlur=R*.42;c.shadowOffsetX=-lx*R*.06;c.shadowOffsetY=-ly*R*.12;c.fillStyle=fill||'rgba(120,120,120,1)';ilxDo(s);c.restore();}
 function ilxSpec(R,lx,ly,o={}){const c=cx(),k=o.k??.4,hx=lx*R*k,hy=ly*R*k,r=R*(o.r??.55);const g=c.createRadialGradient(hx,hy,0,hx,hy,r);
   g.addColorStop(0,`rgba(255,255,255,${o.a??.85})`);g.addColorStop(.35,`rgba(255,255,255,${(o.a??.85)*.4})`);g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(-R*3,-R*3,R*6,R*6);}
-function ilxDot(R,lx,ly,o={}){if(o.dot===false)return;const c=cx(),k=o.dk??.46;c.fillStyle='rgba(255,255,255,.92)';c.beginPath();c.ellipse(lx*R*k,ly*R*k,R*(o.dw??.1),R*(o.dh??.055),Math.atan2(ly,lx)+Math.PI/2,0,TAU);c.fill();}
+function ilxDot(R,lx,ly,o={}){if(o.dot===false)return;const c=cx(),k=o.dk??.46,x=lx*R*k,y=ly*R*k,r=R*(o.dw??.1)*1.6;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();}
 // 亮面凝膠：外陰影、由亮到深的立體漸層、暗邊、柔高光＋一點亮點
 function matGel(s,R,col,o={}){const c=cx(),[lx,ly]=ilxLight(),A=o.a??1;
   ilxShadow(s,R,o.sh??.3,lx,ly,css(col,A));c.save();ilxDo(s,'clip');
-  const g=c.createRadialGradient(lx*R*.42,ly*R*.42,R*.04,0,0,R*1.3);g.addColorStop(0,css(lighten(col,.5),A));g.addColorStop(.5,css(col,A));g.addColorStop(1,css(darken(col,o.deep??.38),A));
+  const g=c.createRadialGradient(lx*R*.42,ly*R*.42,R*.04,0,0,R*1.3);g.addColorStop(0,css(lighten(col,.38),A));g.addColorStop(.55,css(col,A));g.addColorStop(1,css(darken(col,(o.deep??.38)*.42),A));
   c.fillStyle=g;c.fillRect(-R*3,-R*3,R*6,R*6);
-  c.save();c.translate(-lx*R*.09,-ly*R*.09);c.lineWidth=R*(o.rim??.24);c.strokeStyle=css(darken(col,o.deep!=null?o.deep+.1:.5),o.rimA??.32);ilxDo(s,'stroke');c.restore();
-  c.save();c.translate(lx*R*.07,ly*R*.07);c.lineWidth=R*.08;c.strokeStyle=css(lighten(col,.7),.4);ilxDo(s,'stroke');c.restore();
-  ilxSpec(R,lx,ly,o);c.restore();ilxDot(R,lx,ly,o);}
+  c.save();c.translate(-lx*R*.09,-ly*R*.09);c.lineWidth=R*(o.rim??.24);c.strokeStyle=css(darken(col,o.deep!=null?o.deep*.5+.05:.25),(o.rimA??.32)*.4);ilxDo(s,'stroke');c.restore();
+  c.save();c.translate(lx*R*.07,ly*R*.07);c.lineWidth=R*.1;c.strokeStyle=css(lighten(col,.75),.5);ilxDo(s,'stroke');c.restore();
+  ilxSpec(R,lx,ly,{...o,a:(o.a??.85)*.6,r:(o.r??.55)*1.3});c.restore();ilxDot(R,lx,ly,o);}
 // 透明果凍／純透明：半透明身體、清楚的亮邊和暗邊、底下帶色的影子
 function matJelly(s,R,col,o={}){const c=cx(),[lx,ly]=ilxLight(),A=o.a??.5;
   c.save();c.shadowColor=css(darken(col,.3),.35);c.shadowBlur=R*.25;c.shadowOffsetX=-lx*R*.08;c.shadowOffsetY=-ly*R*.12;c.fillStyle=css(col,A*.6);ilxDo(s);c.restore();
@@ -1636,10 +1641,10 @@ function matJelly(s,R,col,o={}){const c=cx(),[lx,ly]=ilxLight(),A=o.a??.5;
 function matMetal(s,R,P,o={}){const c=cx(),[lx,ly]=ilxLight(),m=o.m||safeMetal(P&&P.metal).m;
   c.save();c.shadowColor='rgba(0,0,0,.38)';c.shadowBlur=R*.22;c.shadowOffsetX=-lx*R*.08;c.shadowOffsetY=-ly*R*.13;c.fillStyle=m[2];ilxDo(s);c.restore();
   c.save();ilxDo(s,'clip');const g=c.createLinearGradient(lx*R,ly*R,-lx*R,-ly*R);
-  [[0,'#FFFFFF'],[.16,m[0]],[.34,m[1]],[.48,m[2]],[.6,m[1]],[.76,m[0]],[.9,'#FFFFFF'],[1,m[1]]].forEach(([t,v])=>g.addColorStop(t,v));c.fillStyle=g;c.fillRect(-R*3,-R*3,R*6,R*6);
-  c.save();c.translate(-lx*R*.05,-ly*R*.05);c.lineWidth=R*(o.rim??.16);c.strokeStyle='rgba(20,22,28,.38)';ilxDo(s,'stroke');c.restore();
+  [[0,'#FFFFFF'],[.2,m[0]],[.42,m[1]],[.55,mixHex(m[1],m[2],.5)],[.7,m[1]],[.86,m[0]],[1,'#FFFFFF']].forEach(([t,v])=>g.addColorStop(t,v));c.fillStyle=g;c.fillRect(-R*3,-R*3,R*6,R*6);
+  c.save();c.translate(-lx*R*.05,-ly*R*.05);c.lineWidth=R*(o.rim??.16);c.strokeStyle='rgba(40,46,60,.16)';ilxDo(s,'stroke');c.restore();
   c.save();c.translate(lx*R*.045,ly*R*.045);c.lineWidth=R*.06;c.strokeStyle='rgba(255,255,255,.8)';ilxDo(s,'stroke');c.restore();c.restore();
-  c.lineWidth=Math.max(.4,R*.025);c.strokeStyle='rgba(30,32,38,.45)';ilxDo(s,'stroke');}
+  c.lineWidth=Math.max(.4,R*.025);c.strokeStyle='rgba(60,66,80,.14)';ilxDo(s,'stroke');}
 // 同色浮雕：跟指甲同色，只靠亮邊和暗邊做出凸起
 function matEmboss(s,R,base,o={}){const c=cx(),[lx,ly]=ilxLight(),b=base||color('#E8D5C4');
   c.save();c.shadowColor=css(darken(b,.45),.55);c.shadowBlur=R*.12;c.shadowOffsetX=-lx*R*.06;c.shadowOffsetY=-ly*R*.08;c.fillStyle=css(lighten(b,.06));ilxDo(s);c.restore();
@@ -1666,7 +1671,7 @@ function ilxPearl(x,y,r,tint){const c=cx(),[lx,ly]=ilxLight();c.save();c.transla
   ilxDot(r,lx,ly,{dk:.42,dw:.16,dh:.09});c.restore();}
 function ilxBall(x,y,r,P,o={}){const c=cx(),[lx,ly]=ilxLight(),m=o.m||safeMetal(P&&P.metal).m;c.save();c.translate(x,y);ilxShadow(()=>c.arc(0,0,r,0,TAU),r,.35,lx,ly);
   const g=c.createRadialGradient(lx*r*.4,ly*r*.4,r*.02,0,0,r*1.05);g.addColorStop(0,'#FFFFFF');g.addColorStop(.22,m[0]);g.addColorStop(.55,m[1]);g.addColorStop(.82,m[2]);g.addColorStop(1,m[1]);
-  c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,TAU);c.fill();c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=Math.max(.3,r*.06);c.stroke();ilxDot(r,lx,ly,{dk:.4,dw:.18,dh:.1});c.restore();}
+  c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,TAU);c.fill();c.strokeStyle='rgba(40,46,60,.12)';c.lineWidth=Math.max(.3,r*.06);c.stroke();ilxDot(r,lx,ly,{dk:.4,dw:.18,dh:.1});c.restore();}
 function ilxBubble(x,y,r,tint){const c=cx(),[lx,ly]=ilxLight();c.save();c.translate(x,y);
   c.fillStyle=css(tint||color('#EAF2F8'),.18);c.beginPath();c.arc(0,0,r,0,TAU);c.fill();
   const g=c.createRadialGradient(0,0,r*.6,0,0,r);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.85,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(120,140,170,.55)');c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,TAU);c.fill();
@@ -3356,7 +3361,7 @@ $('#restart').onclick=()=>location.reload();
 
 /* ---------- 存檔與測試紀錄 ---------- */
 // 生成器版本：每次改版都要跟 kb/backend.md 最後一筆版本紀錄一起改，測試紀錄才看得出是哪一版做的
-const VERSION='雙模式 v68';
+const VERSION='雙模式 v69';
 let DB=null,ASSETS=null,DL=null,CUR=null,SAVE_TOKEN=0,PHOTO={file:null,id:null};
 (async()=>{if(!window.claude||!claude.use)return;
   try{DB=await claude.use('db');}catch(e){DB=null;}
