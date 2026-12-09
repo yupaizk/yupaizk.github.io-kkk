@@ -1,0 +1,707 @@
+{
+ "size": [
+  400,
+  800
+ ],
+ "note": "y=0 是甲尖、y=800 是甘皮",
+ "shapes": {
+  "round": {
+   "mask": "shapes/round.png",
+   "edge": "shapes/round-edge.png"
+  },
+  "oval": {
+   "mask": "shapes/oval.png",
+   "edge": "shapes/oval-edge.png"
+  },
+  "almond": {
+   "mask": "shapes/almond.png",
+   "edge": "shapes/almond-edge.png"
+  },
+  "squoval": {
+   "mask": "shapes/squoval.png",
+   "edge": "shapes/squoval-edge.png"
+  },
+  "square": {
+   "mask": "shapes/square.png",
+   "edge": "shapes/square-edge.png"
+  },
+  "coffin": {
+   "mask": "shapes/coffin.png",
+   "edge": "shapes/coffin-edge.png"
+  },
+  "stiletto": {
+   "mask": "shapes/stiletto.png",
+   "edge": "shapes/stiletto-edge.png"
+  }
+ },
+ "finishes": {
+  "gloss": {
+   "zh": "亮面素色",
+   "shade": "finishes/gloss/shade.jpg",
+   "light": "finishes/gloss/light.jpg",
+   "alpha": "finishes/gloss/alpha.png"
+  },
+  "cream": {
+   "zh": "奶油霧面",
+   "shade": "finishes/cream/shade.jpg",
+   "light": "finishes/cream/light.jpg",
+   "alpha": "finishes/cream/alpha.png"
+  },
+  "matte": {
+   "zh": "霧面",
+   "shade": "finishes/matte/shade.jpg",
+   "light": "finishes/matte/light.jpg",
+   "alpha": "finishes/matte/alpha.png"
+  },
+  "velvet": {
+   "zh": "絨面",
+   "shade": "finishes/velvet/shade.jpg",
+   "light": "finishes/velvet/light.jpg",
+   "alpha": "finishes/velvet/alpha.png"
+  },
+  "satin": {
+   "zh": "緞面",
+   "shade": "finishes/satin/shade.jpg",
+   "light": "finishes/satin/light.jpg",
+   "alpha": "finishes/satin/alpha.png"
+  },
+  "chrome": {
+   "zh": "鏡面",
+   "shade": "finishes/chrome/shade.jpg",
+   "light": "finishes/chrome/light.jpg",
+   "alpha": "finishes/chrome/alpha.png"
+  },
+  "pearly": {
+   "zh": "珍珠光",
+   "shade": "finishes/pearly/shade.jpg",
+   "light": "finishes/pearly/light.jpg",
+   "alpha": "finishes/pearly/alpha.png"
+  },
+  "glazed": {
+   "zh": "水光（甜甜圈光澤）",
+   "shade": "finishes/glazed/shade.jpg",
+   "light": "finishes/glazed/light.jpg",
+   "alpha": "finishes/glazed/alpha.png"
+  },
+  "glitter": {
+   "zh": "亮片",
+   "shade": "finishes/glitter/shade.jpg",
+   "light": "finishes/glitter/light.jpg",
+   "alpha": "finishes/glitter/alpha.png"
+  },
+  "crushed": {
+   "zh": "碎鑽",
+   "shade": "finishes/crushed/shade.jpg",
+   "light": "finishes/crushed/light.jpg",
+   "alpha": "finishes/crushed/alpha.png"
+  },
+  "shimmer": {
+   "zh": "微珠光",
+   "shade": "finishes/shimmer/shade.jpg",
+   "light": "finishes/shimmer/light.jpg",
+   "alpha": "finishes/shimmer/alpha.png"
+  },
+  "sugar": {
+   "zh": "糖霜顆粒",
+   "shade": "finishes/sugar/shade.jpg",
+   "light": "finishes/sugar/light.jpg",
+   "alpha": "finishes/sugar/alpha.png"
+  },
+  "cateye": {
+   "zh": "貓眼",
+   "shade": "finishes/cateye/shade.jpg",
+   "light": "finishes/cateye/light.jpg",
+   "alpha": "finishes/cateye/alpha.png"
+  },
+  "cateye2": {
+   "zh": "雙光貓眼",
+   "shade": "finishes/cateye2/shade.jpg",
+   "light": "finishes/cateye2/light.jpg",
+   "alpha": "finishes/cateye2/alpha.png"
+  },
+  "magnet": {
+   "zh": "磁石波紋",
+   "shade": "finishes/magnet/shade.jpg",
+   "light": "finishes/magnet/light.jpg",
+   "alpha": "finishes/magnet/alpha.png"
+  },
+  "jelly": {
+   "zh": "果凍",
+   "shade": "finishes/jelly/shade.jpg",
+   "light": "finishes/jelly/light.jpg",
+   "alpha": "finishes/jelly/alpha.png"
+  },
+  "milky": {
+   "zh": "奶白半透",
+   "shade": "finishes/milky/shade.jpg",
+   "light": "finishes/milky/light.jpg",
+   "alpha": "finishes/milky/alpha.png"
+  },
+  "glass": {
+   "zh": "玻璃光",
+   "shade": "finishes/glass/shade.jpg",
+   "light": "finishes/glass/light.jpg",
+   "alpha": "finishes/glass/alpha.png"
+  },
+  "frost": {
+   "zh": "霧面玻璃",
+   "shade": "finishes/frost/shade.jpg",
+   "light": "finishes/frost/light.jpg",
+   "alpha": "finishes/frost/alpha.png"
+  }
+ },
+ "patterns": {
+  "french": {
+   "zh": "法式",
+   "slots": [
+    "甲尖"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/french/1.png"
+   ]
+  },
+  "deepfrench": {
+   "zh": "深法式",
+   "slots": [
+    "甲尖"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/deepfrench/1.png"
+   ]
+  },
+  "vfrench": {
+   "zh": "V 字法式",
+   "slots": [
+    "甲尖"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/vfrench/1.png"
+   ]
+  },
+  "sidefrench": {
+   "zh": "斜法式",
+   "slots": [
+    "甲尖"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/sidefrench/1.png"
+   ]
+  },
+  "doublefrench": {
+   "zh": "雙線法式",
+   "slots": [
+    "甲尖",
+    "第二條線"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/doublefrench/1.png",
+    "patterns/doublefrench/2.png"
+   ]
+  },
+  "microfrench": {
+   "zh": "細線法式",
+   "slots": [
+    "甲尖"
+   ],
+   "perShape": true,
+   "layers": {
+    "round": [
+     "patterns/microfrench/round-1.png"
+    ],
+    "oval": [
+     "patterns/microfrench/oval-1.png"
+    ],
+    "almond": [
+     "patterns/microfrench/almond-1.png"
+    ],
+    "squoval": [
+     "patterns/microfrench/squoval-1.png"
+    ],
+    "square": [
+     "patterns/microfrench/square-1.png"
+    ],
+    "coffin": [
+     "patterns/microfrench/coffin-1.png"
+    ],
+    "stiletto": [
+     "patterns/microfrench/stiletto-1.png"
+    ]
+   }
+  },
+  "outlinefrench": {
+   "zh": "描邊法式",
+   "slots": [
+    "線"
+   ],
+   "perShape": true,
+   "layers": {
+    "round": [
+     "patterns/outlinefrench/round-1.png"
+    ],
+    "oval": [
+     "patterns/outlinefrench/oval-1.png"
+    ],
+    "almond": [
+     "patterns/outlinefrench/almond-1.png"
+    ],
+    "squoval": [
+     "patterns/outlinefrench/squoval-1.png"
+    ],
+    "square": [
+     "patterns/outlinefrench/square-1.png"
+    ],
+    "coffin": [
+     "patterns/outlinefrench/coffin-1.png"
+    ],
+    "stiletto": [
+     "patterns/outlinefrench/stiletto-1.png"
+    ]
+   }
+  },
+  "outline": {
+   "zh": "整圈描邊",
+   "slots": [
+    "線"
+   ],
+   "perShape": true,
+   "layers": {
+    "round": [
+     "patterns/outline/round-1.png"
+    ],
+    "oval": [
+     "patterns/outline/oval-1.png"
+    ],
+    "almond": [
+     "patterns/outline/almond-1.png"
+    ],
+    "squoval": [
+     "patterns/outline/squoval-1.png"
+    ],
+    "square": [
+     "patterns/outline/square-1.png"
+    ],
+    "coffin": [
+     "patterns/outline/coffin-1.png"
+    ],
+    "stiletto": [
+     "patterns/outline/stiletto-1.png"
+    ]
+   }
+  },
+  "aura": {
+   "zh": "暈染外框",
+   "slots": [
+    "外框"
+   ],
+   "perShape": true,
+   "layers": {
+    "round": [
+     "patterns/aura/round-1.png"
+    ],
+    "oval": [
+     "patterns/aura/oval-1.png"
+    ],
+    "almond": [
+     "patterns/aura/almond-1.png"
+    ],
+    "squoval": [
+     "patterns/aura/squoval-1.png"
+    ],
+    "square": [
+     "patterns/aura/square-1.png"
+    ],
+    "coffin": [
+     "patterns/aura/coffin-1.png"
+    ],
+    "stiletto": [
+     "patterns/aura/stiletto-1.png"
+    ]
+   }
+  },
+  "cuticlemoon": {
+   "zh": "甲根月牙",
+   "slots": [
+    "月牙"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/cuticlemoon/1.png"
+   ]
+  },
+  "halfmoon": {
+   "zh": "半月留白線",
+   "slots": [
+    "線"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/halfmoon/1.png"
+   ]
+  },
+  "ombre": {
+   "zh": "漸層（甲尖深）",
+   "slots": [
+    "漸層色"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/ombre/1.png"
+   ]
+  },
+  "ombrebase": {
+   "zh": "漸層（甲根深）",
+   "slots": [
+    "漸層色"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/ombrebase/1.png"
+   ]
+  },
+  "blush": {
+   "zh": "中心暈染（腮紅）",
+   "slots": [
+    "暈染色"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/blush/1.png"
+   ]
+  },
+  "halfhalf": {
+   "zh": "半邊色塊",
+   "slots": [
+    "色塊"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/halfhalf/1.png"
+   ]
+  },
+  "diagonal": {
+   "zh": "斜分色塊",
+   "slots": [
+    "色塊"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/diagonal/1.png"
+   ]
+  },
+  "dots": {
+   "zh": "波點",
+   "slots": [
+    "點"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/dots/1.png"
+   ]
+  },
+  "jpdots": {
+   "zh": "日系小點",
+   "slots": [
+    "點"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/jpdots/1.png"
+   ]
+  },
+  "dots3": {
+   "zh": "三個小點",
+   "slots": [
+    "點"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/dots3/1.png"
+   ]
+  },
+  "stripes": {
+   "zh": "斜條紋",
+   "slots": [
+    "條紋"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/stripes/1.png"
+   ]
+  },
+  "vlines": {
+   "zh": "細直線",
+   "slots": [
+    "線"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/vlines/1.png"
+   ]
+  },
+  "pinstripe": {
+   "zh": "細條紋",
+   "slots": [
+    "線"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/pinstripe/1.png"
+   ]
+  },
+  "checker": {
+   "zh": "棋盤格",
+   "slots": [
+    "格子"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/checker/1.png"
+   ]
+  },
+  "gingham": {
+   "zh": "格紋布",
+   "slots": [
+    "格線"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/gingham/1.png"
+   ]
+  },
+  "plaid": {
+   "zh": "細格紋",
+   "slots": [
+    "粗線",
+    "細線"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/plaid/1.png",
+    "patterns/plaid/2.png"
+   ]
+  },
+  "leopard": {
+   "zh": "豹紋",
+   "slots": [
+    "斑點外環",
+    "斑點內色"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/leopard/1.png",
+    "patterns/leopard/2.png"
+   ]
+  },
+  "zebra": {
+   "zh": "斑馬紋",
+   "slots": [
+    "條紋"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/zebra/1.png"
+   ]
+  },
+  "cow": {
+   "zh": "乳牛紋",
+   "slots": [
+    "斑塊"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/cow/1.png"
+   ]
+  },
+  "hearts": {
+   "zh": "小愛心",
+   "slots": [
+    "愛心"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/hearts/1.png"
+   ]
+  },
+  "stars": {
+   "zh": "小星星",
+   "slots": [
+    "星星"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/stars/1.png"
+   ]
+  },
+  "sparkles": {
+   "zh": "四芒星點點",
+   "slots": [
+    "星點"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/sparkles/1.png"
+   ]
+  },
+  "ditsy": {
+   "zh": "碎花",
+   "slots": [
+    "花瓣",
+    "花心"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/ditsy/1.png",
+    "patterns/ditsy/2.png"
+   ]
+  },
+  "wave": {
+   "zh": "海浪線",
+   "slots": [
+    "線"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/wave/1.png"
+   ]
+  },
+  "chromefrench": {
+   "zh": "鉻線法式（細鏡面甲尖）",
+   "slots": [
+    "甲尖"
+   ],
+   "perShape": true,
+   "layers": {
+    "round": [
+     "patterns/chromefrench/round-1.png"
+    ],
+    "oval": [
+     "patterns/chromefrench/oval-1.png"
+    ],
+    "almond": [
+     "patterns/chromefrench/almond-1.png"
+    ],
+    "squoval": [
+     "patterns/chromefrench/squoval-1.png"
+    ],
+    "square": [
+     "patterns/chromefrench/square-1.png"
+    ],
+    "coffin": [
+     "patterns/chromefrench/coffin-1.png"
+    ],
+    "stiletto": [
+     "patterns/chromefrench/stiletto-1.png"
+    ]
+   }
+  },
+  "dewdrop": {
+   "zh": "水滴光點（玻璃水珠）",
+   "slots": [
+    "水珠"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/dewdrop/1.png"
+   ]
+  },
+  "starfrench": {
+   "zh": "星星法式",
+   "slots": [
+    "甲尖",
+    "星星"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/starfrench/1.png",
+    "patterns/starfrench/2.png"
+   ]
+  },
+  "tortoise": {
+   "zh": "玳瑁",
+   "slots": [
+    "琥珀斑",
+    "深褐斑"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/tortoise/1.png",
+    "patterns/tortoise/2.png"
+   ]
+  },
+  "marble": {
+   "zh": "大理石紋",
+   "slots": [
+    "雲霧",
+    "細紋"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/marble/1.png",
+    "patterns/marble/2.png"
+   ]
+  },
+  "smoky": {
+   "zh": "雲霧暈染",
+   "slots": [
+    "雲霧"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/smoky/1.png"
+   ]
+  },
+  "linesw": {
+   "zh": "細線漩渦",
+   "slots": [
+    "線"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/linesw/1.png"
+   ]
+  },
+  "abstract": {
+   "zh": "抽象線條色塊",
+   "slots": [
+    "色塊",
+    "線條",
+    "圓點"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/abstract/1.png",
+    "patterns/abstract/2.png",
+    "patterns/abstract/3.png"
+   ]
+  },
+  "retrowave": {
+   "zh": "復古波浪",
+   "slots": [
+    "第一條",
+    "第二條",
+    "第三條"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/retrowave/1.png",
+    "patterns/retrowave/2.png",
+    "patterns/retrowave/3.png"
+   ]
+  },
+  "flametip": {
+   "zh": "火焰甲尖",
+   "slots": [
+    "火焰"
+   ],
+   "perShape": false,
+   "layers": [
+    "patterns/flametip/1.png"
+   ]
+  }
+ }
+}

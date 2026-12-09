@@ -1,0 +1,204 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#888">
+<!-- 指甲用的素材：甲型遮罩、底色材質（算成可上色的明暗層）、圖樣（可上色的遮罩）。用 bake-nails.cjs 批次輸出 -->
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const W=400,H=800,TAU=Math.PI*2;
+// ---------- 亂數（固定種子，每次算出來一樣）----------
+let _s=1;const seed=n=>{_s=n>>>0||1;};const rnd=()=>{_s=(_s+0x6D2B79F5)>>>0;let t=_s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};
+const R=(a,b)=>a+rnd()*(b-a);const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*v);};
+const cv=(w=W,h=H)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
+const url=c=>c.toDataURL('image/png');
+// ---------- 甲型 ----------
+// v：0＝甘皮、1＝甲尖；回傳該高度的半寬比例（沿用舊生成器 profile）
+function profile(v,s){const base=v<.12?.62+.38*Math.sqrt(1-Math.pow((.12-v)/.12,2)):1;
+  const t0={almond:.48,round:.7,oval:.5,coffin:.55,square:.8,squoval:.72,stiletto:.3}[s];let tip=1;
+  if(v>t0){const k=(v-t0)/(1-t0);
+    if(s==='almond')tip=Math.pow(Math.max(0,1-Math.pow(k,1.8)),.75);else if(s==='round')tip=Math.sqrt(Math.max(0,1-k*k));
+    else if(s==='oval')tip=Math.pow(Math.max(0,1-k*k),.62);else if(s==='squoval')tip=.5+.5*Math.sqrt(Math.max(0,1-Math.pow(k,3)));
+    else if(s==='coffin')tip=1-.45*k;else if(s==='stiletto')tip=Math.pow(1-k,.9);else tip=1-.22*Math.pow(k,3);}
+  return Math.max(base*tip,.015);}
+const SHAPES=['round','oval','almond','squoval','square','coffin','stiletto'];
+const PAD=6; // 四周留一點邊
+function nailPath(x,s){const w=W-PAD*2,L=H-PAD*2,cx=W/2,y0=H-PAD;const N=120;x.beginPath();x.moveTo(cx-w/2*profile(0,s),y0);
+  for(let i=1;i<=N;i++){const v=i/N;x.lineTo(cx-w/2*profile(v,s),y0-v*L);}for(let i=N;i>=0;i--){const v=i/N;x.lineTo(cx+w/2*profile(v,s),y0-v*L);}x.closePath();}
+function shapeMask(s){const c=cv(),x=c.getContext('2d');nailPath(x,s);x.fillStyle='#fff';x.fill();return c;}
+// 邊緣立體感：內側一圈柔和的暗邊＋甲根陰影（黑色、帶透明度，疊在最上面）
+function shapeEdge(s){const m=shapeMask(s),c=cv(),x=c.getContext('2d');
+  x.filter='blur(14px)';x.fillStyle='#000';x.fillRect(-50,-50,W+100,H+100);x.globalCompositeOperation='destination-out';x.drawImage(m,0,0);x.filter='none';
+  x.globalCompositeOperation='source-over';const g=x.createLinearGradient(0,H,0,H*.82);g.addColorStop(0,'rgba(0,0,0,.35)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='destination-in';x.drawImage(m,0,0);
+  // 降一點強度
+  const d=x.getImageData(0,0,W,H);for(let i=3;i<d.data.length;i+=4)d.data[i]*=.55;x.putImageData(d,0,0);return c;}
+// ---------- 底色材質（3D）----------
+const RD=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});RD.setSize(W,H);RD.setPixelRatio(1);
+RD.toneMapping=THREE.NoToneMapping;RD.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(RD.domElement);
+const pm=new THREE.PMREMGenerator(RD);
+// 攝影棚環境：上亮下暗的漸層，加兩條直向柔光箱和一片頂光，鏡面和亮油的反光帶才乾淨
+function studioEnv(){const sc=new THREE.Scene();const g=new THREE.SphereGeometry(50,64,32);const c=[];const p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const y=p.getY(i)/50,z=p.getZ(i)/50;const v=.025+.45*Math.pow(Math.max(0,y),1.6)+.02*Math.max(0,z);c.push(v,v,v*1.04);}
+  g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));sc.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
+  const box=(w,h,x,y,z,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(k,k,k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);sc.add(m);};
+  box(3,16,-7,2,9,4);box(2,14,8,0,8,2.2);box(14,4,0,10,6,2.5);box(30,30,0,0,-30,.05);return pm.fromScene(sc,.02).texture;}
+const ENV=studioEnv();
+// 甲面：橫向拱起、縱向微彎
+const GEO=new THREE.PlaneGeometry(2,4,120,240);{const p=GEO.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,.32*(1-x*x)+.1*(1-(y/2)**2));}GEO.computeVertexNormals();GEO.computeTangents();}
+const CAM=new THREE.OrthographicCamera(-1,1,2,-2,.1,20);CAM.position.set(0,0,6);CAM.lookAt(0,0,0);
+function nTex(n,fn,rep=1){const c=cv(n,n),x=c.getContext('2d');x.fillStyle='rgb(128,128,255)';x.fillRect(0,0,n,n);fn(x,n);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep*2);return t;}
+const flakes=(cnt,sz,tilt)=>(x,n)=>{seed(cnt);for(let i=0;i<cnt;i++){const a=rnd()*TAU,t=rnd()*tilt;x.fillStyle=`rgb(${128+Math.cos(a)*t*127|0},${128+Math.sin(a)*t*127|0},${255*Math.sqrt(1-t*t*.5)|0})`;const s=sz[0]+rnd()*(sz[1]-sz[0]);x.save();x.translate(rnd()*n,rnd()*n);x.rotate(rnd()*TAU);x.fillRect(-s/2,-s/2,s,s*.8);x.restore();}};
+const noiseN=(amp,step=1)=>(x,n)=>{seed(amp*99);const d=x.getImageData(0,0,n,n);for(let k=0;k<d.data.length;k+=4){d.data[k]=128+(rnd()-.5)*amp;d.data[k+1]=128+(rnd()-.5)*amp;}x.putImageData(d,0,0);};
+const fibers=(x,n)=>{seed(5);for(let i=0;i<30000;i++){const a=R(-1,1);x.fillStyle=`rgba(${128+a*100|0},${128+R(-1,1)*100|0},230,.5)`;x.fillRect(rnd()*n,rnd()*n,1,R(1,3));}};
+const TEX={glitter:nTex(512,flakes(14000,[2,4],.9),2),crushed:nTex(512,flakes(2600,[6,14],.95),1),shimmer:nTex(512,flakes(30000,[1,2],.6),2),sugar:nTex(256,noiseN(150),3),velvet:nTex(256,fibers,3),frost:nTex(256,noiseN(70),3)};
+const nm=(k,s)=>({normalMap:TEX[k],normalScale:new THREE.Vector2(s,s)});
+const GLOSS={roughness:.5,specularIntensity:.2,clearcoat:1,clearcoatRoughness:.04};
+// 每種材質：mat＝MeshPhysicalMaterial 參數（顏色會被換成白和黑各算一次），post＝算完之後在明暗層上加工
+const FIN={
+  gloss:{a0:0.62,zh:'亮面素色',mat:GLOSS},
+  cream:{a0:0.72,zh:'奶油霧面',mat:{roughness:.7,sheen:.5,sheenRoughness:.6,sheenColor:0xffffff,clearcoat:.25,clearcoatRoughness:.6}},
+  matte:{a0:0.66,zh:'霧面',mat:{roughness:1}},
+  velvet:{a0:0.8,zh:'絨面',mat:{roughness:1,sheen:1,sheenRoughness:.3,...nm('velvet',.5)},sheenTint:true},
+  satin:{a0:0.7,zh:'緞面',mat:{roughness:.3,metalness:.25,anisotropy:.95,anisotropyRotation:Math.PI/2,clearcoat:.4,clearcoatRoughness:.3}},
+  chrome:{a0:0.82,zh:'鏡面',mat:{metalness:1,roughness:.17,envMapIntensity:3.2,clearcoat:1,clearcoatRoughness:.02}},
+  pearly:{a0:0.62,zh:'珍珠光',mat:{metalness:.45,roughness:.28,clearcoat:1,clearcoatRoughness:.08,sheen:.8,sheenRoughness:.4,sheenColor:0xffffff}},
+  glazed:{a0:0.55,zh:'水光（甜甜圈光澤）',mat:{metalness:.35,roughness:.22,clearcoat:1,clearcoatRoughness:.03,sheen:1,sheenRoughness:.25,sheenColor:0xffffff,envMapIntensity:1.6},post:'glazed'},
+  glitter:{a0:0.68,zh:'亮片',mat:{metalness:.85,roughness:.28,clearcoat:1,clearcoatRoughness:.03,...nm('glitter',1.4)}},
+  crushed:{a0:0.75,zh:'碎鑽',mat:{metalness:.92,roughness:.08,clearcoat:1,clearcoatRoughness:.02,...nm('crushed',1.6)}},
+  shimmer:{a0:0.58,zh:'微珠光',mat:{metalness:.35,roughness:.3,clearcoat:1,clearcoatRoughness:.05,...nm('shimmer',.8)}},
+  sugar:{a0:0.7,zh:'糖霜顆粒',mat:{roughness:.85,...nm('sugar',2.2)},post:'sugar'},
+  cateye:{a0:0.72,zh:'貓眼',mat:GLOSS,post:'cateye'},
+  cateye2:{a0:0.72,zh:'雙光貓眼',mat:GLOSS,post:'cateye2'},
+  magnet:{a0:0.72,zh:'磁石波紋',mat:GLOSS,post:'magnet'},
+  jelly:{zh:'果凍',mat:GLOSS,post:'jelly'},
+  milky:{zh:'奶白半透',mat:GLOSS,post:'milky'},
+  glass:{zh:'玻璃光',mat:{...GLOSS,clearcoatRoughness:0},post:'glass'},
+  frost:{zh:'霧面玻璃',mat:{roughness:.55,...nm('frost',.4)},post:'frost'},
+};
+function grabFin(f,albedo){const sc=new THREE.Scene();sc.environment=ENV;sc.environmentIntensity=.95;sc.background=new THREE.Color(0);
+  const sun=new THREE.DirectionalLight(0xffffff,1.3);sun.position.set(-3,4,6);sc.add(sun);sc.add(new THREE.HemisphereLight(0xffffff,0xBFC6D2,.9));
+  const col=new THREE.Color(albedo);const m=new THREE.MeshPhysicalMaterial({...f.mat,color:col});if(f.sheenTint)m.sheenColor=col.clone();
+  sc.add(new THREE.Mesh(GEO,m));RD.render(sc,CAM);const c=cv(),x=c.getContext('2d');x.drawImage(RD.domElement,0,0);return x.getImageData(0,0,W,H);}
+// 結果＝使用者的顏色 × shade ＋ light（＋可選的透明度）
+const POST={
+  cateye(A,B,X,Y,k){const band=Math.exp(-Math.pow((Y-.46+.12*(X-.5))/.12,2));return [A*(.3+.75*band),B+band*.22,band];},
+  glazed(A,B){return [A*.85,B+.1];},
+  cateye2(A,B,X,Y){const b1=Math.exp(-Math.pow((X-.18)/.12,2)),b2=Math.exp(-Math.pow((X-.82)/.12,2)),band=Math.max(b1,b2);return [A*(.3+.75*band),B+band*.2,band];},
+  magnet(A,B,X,Y){const w=Math.sin((Y*3.2+.25*Math.sin(X*6))*Math.PI);const band=Math.pow(Math.max(0,w),3);return [A*(.36+.7*band),B+band*.18,band];},
+  jelly(A,B,X,Y){return [A,B,null,.42+.33*Math.pow(Math.abs(X-.5)*2,2)+.18*Math.pow(Y,6)];},
+  milky(A,B,X,Y){return [A*.62,B+.3,null,.66+.22*Math.pow(Math.abs(X-.5)*2,2)+.1*Math.pow(Y,6)];},
+  glass(A,B,X,Y){return [A,B,null,.16+.32*Math.pow(Math.abs(X-.5)*2,3)+.1*Math.pow(Y,6)];},
+  frost(A,B,X,Y){return [A*.85,B+.12,null,.48+.25*Math.pow(Math.abs(X-.5)*2,2)];},
+  sugar(A,B){return [A,B];},
+};
+window.bakeFinish=key=>{const f=FIN[key],Wh=grabFin(f,0xffffff),Bk=grabFin(f,0x000000);seed(77);
+  const sh=new ImageData(W,H),li=new ImageData(W,H),al=new ImageData(W,H);let hasA=false;const post=f.post&&POST[f.post];
+  // 給貓眼類用的閃粉點
+  const spark=new Float32Array(W*H);if(/cateye|magnet|sugar/.test(key)){const n=key==='sugar'?9000:26000;for(let i=0;i<n;i++){const p=(rnd()*W|0)+(rnd()*H|0)*W;spark[p]=rnd();}}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,X=x/W,Y=y/H;let n=Math.sin(x*.05+Math.sin(y*.02)*3)*.5+Math.sin(y*.031+x*.013)*.5;
+    for(let c=0;c<3;c++){let A=Math.max(0,(Wh.data[i+c]-Bk.data[i+c])/255),Bv=Bk.data[i+c]/255,band=null,alpha=null;
+      if(post)[A,Bv,band,alpha]=post(A,Bv,X,Y,n);
+      if(band!==null&&band!==undefined)Bv+=band*spark[y*W+x]*.9; // 光帶裡的細閃粉
+      if(key==='sugar')Bv+=spark[y*W+x]*.6;
+      sh.data[i+c]=Math.min(255,A*255);li.data[i+c]=Math.min(255,Bv*255);
+      // 半透明：沒指定就用材質的基本透明度，兩側和甲根略厚
+      if(alpha==null){const a0=f.a0??.65;alpha=a0+(1-a0)*(.45*Math.pow(Math.abs(X-.5)*2,2.2)+.25*Math.pow(Y,5));}
+      al.data[i+c]=Math.min(1,alpha)*255;hasA=true;}
+    sh.data[i+3]=li.data[i+3]=al.data[i+3]=255;}
+  const o={zh:f.zh};const put=d=>{const c=cv();c.getContext('2d').putImageData(d,0,0);return c;};
+  o.shade=put(sh).toDataURL('image/jpeg',.9);o.light=put(li).toDataURL('image/jpeg',.9);if(hasA)o.alpha=url(put(al));return o;};
+// ---------- 圖樣（2D 遮罩，白色＋透明度；每一層由使用者指定顏色）----------
+const blur=(x,px,fn)=>{x.save();x.filter=`blur(${px}px)`;fn();x.restore();};
+const mk=()=>{const c=cv();const x=c.getContext('2d');x.fillStyle='#fff';x.strokeStyle='#fff';x.lineCap='round';x.lineJoin='round';return [c,x];};
+const poisson=(n,d,pad=0)=>{const p=[];for(let t=0;t<6000&&p.length<n;t++){const q=[R(-pad,W+pad),R(-pad,H+pad)];if(p.every(a=>Math.hypot(a[0]-q[0],a[1]-q[1])>d))p.push(q);}return p;};
+const heart=(x,cx,cy,r,rot=0)=>{x.save();x.translate(cx,cy);x.rotate(rot);x.beginPath();x.moveTo(0,r*.85);x.bezierCurveTo(-r*.4,r*.55,-r*1.02,r*.1,-r*.97,-r*.33);x.bezierCurveTo(-r*.93,-r*.8,-r*.38,-r*.98,0,-r*.5);
+  x.bezierCurveTo(r*.38,-r*.98,r*.93,-r*.8,r*.97,-r*.33);x.bezierCurveTo(r*1.02,r*.1,r*.4,r*.55,0,r*.85);x.fill();x.restore();};
+const star=(x,cx,cy,r,ir=.45,rot=0,n=5)=>{x.beginPath();for(let i=0;i<n*2;i++){const a=i/(n*2)*TAU-Math.PI/2+rot,rr=i%2?r*ir:r;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);}x.closePath();x.fill();};
+const smilePath=(x,y0,d,sharp=2)=>{x.beginPath();x.moveTo(-10,-10);x.lineTo(W+10,-10);for(let i=0;i<=80;i++){const X=W+10-(W+20)*i/80,u=Math.abs(X/W*2-1);x.lineTo(X,y0+d*Math.pow(Math.min(1,u),sharp));}x.closePath();};
+// 沿甲型邊緣往內縮的一圈（給細線法式、描邊、暈染外框）：用模糊後的遮罩取等高線
+// 甲內每一點到邊緣的距離（chamfer 距離轉換）
+const DT={};function distIn(s){if(DT[s])return DT[s];const md=shapeMask(s).getContext('2d').getImageData(0,0,W,H).data,D=new Float32Array(W*H),INF=1e9;
+  for(let i=0;i<W*H;i++)D[i]=md[i*4]>127?INF:0;const a=1,b=1.4142;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!D[i])continue;let v=D[i];if(x>0)v=Math.min(v,D[i-1]+a);if(y>0){v=Math.min(v,D[i-W]+a);if(x>0)v=Math.min(v,D[i-W-1]+b);if(x<W-1)v=Math.min(v,D[i-W+1]+b);}D[i]=v;}
+  for(let y=H-1;y>=0;y--)for(let x=W-1;x>=0;x--){const i=y*W+x;if(!D[i])continue;let v=D[i];if(x<W-1)v=Math.min(v,D[i+1]+a);if(y<H-1){v=Math.min(v,D[i+W]+a);if(x<W-1)v=Math.min(v,D[i+W+1]+b);if(x>0)v=Math.min(v,D[i+W-1]+b);}D[i]=v;}
+  return DT[s]=D;}
+// 從邊緣往內 width 像素的一圈；soft＝內側柔和過渡；fade＝true 時整圈由外往內漸淡（暈染）
+function edgeBand(s,width,_o,soft=1.5,fade=false){const D=distIn(s),c=cv(),x=c.getContext('2d'),out=new ImageData(W,H);
+  for(let i=0;i<W*H;i++){const d=D[i];let a=0;if(d>0){a=fade?Math.pow(Math.max(0,1-d/width),1.6):d<width?1:d<width+soft?1-(d-width)/soft:0;a*=Math.min(1,d/1.2);}
+    out.data[i*4]=out.data[i*4+1]=out.data[i*4+2]=255;out.data[i*4+3]=a*255;}
+  x.putImageData(out,0,0);return c;}
+const tipOnly=(c,y1)=>{const x=c.getContext('2d');x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,y1,0,y1+30);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H);return c;};
+// perShape：要依甲型分別算（跟著甲尖或邊緣走）
+// 兩頭收尖的筆畫（手繪線條感）
+const bez=(p0,p1,p2,p3,n=80)=>{const o=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]]);}return o;};
+const taper=(x,pts,w,k=.7)=>{const L=pts.length,l=[],r=[];pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(L-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,t=i/(L-1),h=w/2*Math.pow(Math.sin(Math.PI*t),k)+.4;l.push([p[0]-dy/d*h,p[1]+dx/d*h]);r.push([p[0]+dy/d*h,p[1]-dx/d*h]);});
+  x.beginPath();l.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));r.reverse().forEach(q=>x.lineTo(...q));x.closePath();x.fill();};
+const vein=(x,a,b,rough,depth)=>{if(depth<=0){x.lineTo(...b);return;}const m=[(a[0]+b[0])/2+R(-rough,rough),(a[1]+b[1])/2+R(-rough,rough)];vein(x,a,m,rough*.55,depth-1);vein(x,m,b,rough*.55,depth-1);};
+const blob=(x,cx,cy,rx,ry,rot,wob=.18,ph=0)=>{x.beginPath();for(let i=0;i<=48;i++){const a=i/48*TAU,k=1+wob*Math.sin(3*a+ph)+wob*.5*Math.sin(5*a+ph*2);const px=Math.cos(a)*rx*k,py=Math.sin(a)*ry*k;x.lineTo(cx+px*Math.cos(rot)-py*Math.sin(rot),cy+px*Math.sin(rot)+py*Math.cos(rot));}x.closePath();x.fill();};
+const PAT={
+  french:{zh:'法式',slots:['甲尖'],draw:()=>{const [c,x]=mk();smilePath(x,150,110,2);x.fill();return [c];}},
+  deepfrench:{zh:'深法式',slots:['甲尖'],draw:()=>{const [c,x]=mk();smilePath(x,280,150,2);x.fill();return [c];}},
+  vfrench:{zh:'V 字法式',slots:['甲尖'],draw:()=>{const [c,x]=mk();x.beginPath();x.moveTo(-10,-10);x.lineTo(W+10,-10);x.lineTo(W+10,290);x.lineTo(W/2,150);x.lineTo(-10,290);x.closePath();x.fill();return [c];}},
+  sidefrench:{zh:'斜法式',slots:['甲尖'],draw:()=>{const [c,x]=mk();x.beginPath();x.moveTo(-10,-10);x.lineTo(W+10,-10);x.lineTo(W+10,120);x.quadraticCurveTo(W*.35,150,-10,330);x.closePath();x.fill();return [c];}},
+  doublefrench:{zh:'雙線法式',slots:['甲尖','第二條線'],draw:()=>{const [c,x]=mk();smilePath(x,120,100,2);x.fill();const [c2,x2]=mk();x2.lineWidth=12;x2.beginPath();for(let i=0;i<=80;i++){const X=-10+(W+20)*i/80,u=Math.abs(X/W*2-1);x2.lineTo(X,175+100*Math.pow(Math.min(1,u),2));}x2.stroke();return [c,c2];}},
+  microfrench:{zh:'細線法式',slots:['甲尖'],perShape:true,draw:s=>[tipOnly(edgeBand(s,22,0),H*.3)]},
+  outlinefrench:{zh:'描邊法式',slots:['線'],perShape:true,draw:s=>[tipOnly(edgeBand(s,9,0,1.5),H*.4)]},
+  outline:{zh:'整圈描邊',slots:['線'],perShape:true,draw:s=>[edgeBand(s,9,0,1.5)]},
+  aura:{zh:'暈染外框',slots:['外框'],perShape:true,draw:s=>[edgeBand(s,120,0,0,true)]},
+  cuticlemoon:{zh:'甲根月牙',slots:['月牙'],draw:()=>{const [c,x]=mk();x.beginPath();x.ellipse(W/2,H+30,W*.42,170,0,0,TAU);x.fill();return [c];}},
+  halfmoon:{zh:'半月留白線',slots:['線'],draw:()=>{const [c,x]=mk();x.lineWidth=10;x.beginPath();x.ellipse(W/2,H+30,W*.44,190,0,Math.PI,TAU);x.stroke();return [c];}},
+  ombre:{zh:'漸層（甲尖深）',slots:['漸層色'],draw:()=>{const [c,x]=mk();const g=x.createLinearGradient(0,0,0,H*.85);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H);return [c];}},
+  ombrebase:{zh:'漸層（甲根深）',slots:['漸層色'],draw:()=>{const [c,x]=mk();const g=x.createLinearGradient(0,H,0,H*.15);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H);return [c];}},
+  blush:{zh:'中心暈染（腮紅）',slots:['暈染色'],draw:()=>{const [c,x]=mk();const g=x.createRadialGradient(W/2,H*.5,0,W/2,H*.5,W*.55);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.save();x.translate(0,0);x.scale(1,1);x.fillRect(0,0,W,H);x.restore();return [c];}},
+  halfhalf:{zh:'半邊色塊',slots:['色塊'],draw:()=>{const [c,x]=mk();x.fillRect(W/2,0,W/2,H);return [c];}},
+  diagonal:{zh:'斜分色塊',slots:['色塊'],draw:()=>{const [c,x]=mk();x.beginPath();x.moveTo(W,0);x.lineTo(W,H*.25);x.lineTo(0,H*.75);x.lineTo(0,0);x.closePath();x.fill();return [c];}},
+  dots:{zh:'波點',slots:['點'],draw:()=>{const [c,x]=mk();for(let j=-1;j<11;j++)for(let i=-1;i<6;i++){x.beginPath();x.arc(i*80+(j%2?40:0)+20,j*80+30,17,0,TAU);x.fill();}return [c];}},
+  jpdots:{zh:'日系小點',slots:['點'],draw:()=>{seed(3);const [c,x]=mk();poisson(40,55).forEach(([a,b])=>{x.beginPath();x.arc(a,b,R(5,10),0,TAU);x.fill();});return [c];}},
+  dots3:{zh:'三個小點',slots:['點'],draw:()=>{const [c,x]=mk();[[.5,.3,16],[.5,.45,12],[.5,.58,9]].forEach(([a,b,r])=>{x.beginPath();x.arc(a*W,b*H,r,0,TAU);x.fill();});return [c];}},
+  stripes:{zh:'斜條紋',slots:['條紋'],draw:()=>{const [c,x]=mk();x.save();x.translate(W/2,H/2);x.rotate(-.6);for(let i=-12;i<12;i++)x.fillRect(i*70,-H,30,H*2);x.restore();return [c];}},
+  vlines:{zh:'細直線',slots:['線'],draw:()=>{const [c,x]=mk();x.lineWidth=5;[.3,.5,.7].forEach(a=>{x.beginPath();x.moveTo(a*W,H*.12);x.lineTo(a*W,H*.9);x.stroke();});return [c];}},
+  pinstripe:{zh:'細條紋',slots:['線'],draw:()=>{const [c,x]=mk();for(let i=0;i<W;i+=36)x.fillRect(i+14,0,6,H);return [c];}},
+  checker:{zh:'棋盤格',slots:['格子'],draw:()=>{const [c,x]=mk();const s=80;for(let j=0;j<H/s+1;j++)for(let i=0;i<W/s+1;i++)if((i+j)%2)x.fillRect(i*s,j*s,s,s);return [c];}},
+  gingham:{zh:'格紋布',slots:['格線'],draw:()=>{const [c,x]=mk();const s=56;x.globalAlpha=.5;for(let i=0;i<W;i+=s)x.fillRect(i,0,s/2,H);for(let j=0;j<H;j+=s)x.fillRect(0,j,W,s/2);x.globalAlpha=1;
+    // 交叉的地方最深
+    const d=x.getImageData(0,0,W,H);for(let k=3;k<d.data.length;k+=4)d.data[k]=d.data[k]>140?255:d.data[k]>0?128:0;x.putImageData(d,0,0);return [c];}},
+  plaid:{zh:'細格紋',slots:['粗線','細線'],draw:()=>{const [c,x]=mk();x.globalAlpha=.55;for(let i=0;i<W;i+=110){x.fillRect(i,0,34,H);}for(let j=0;j<H;j+=110)x.fillRect(0,j,W,34);const [c2,x2]=mk();for(let i=55;i<W;i+=110)x2.fillRect(i,0,4,H);for(let j=55;j<H;j+=110)x2.fillRect(0,j,W,4);return [c,c2];}},
+  leopard:{zh:'豹紋',slots:['斑點外環','斑點內色'],draw:()=>{seed(11);const [c,x]=mk(),[c2,x2]=mk();poisson(26,90,10).forEach(([px,py])=>{const r=R(24,34),rot=R(0,TAU);
+      blur(x2,1.5,()=>{x2.beginPath();x2.ellipse(px,py,r*.8,r*.65,rot,0,TAU);x2.fill();});const n=2+(rnd()*2|0);
+      for(let k=0;k<n;k++){const a0=k/n*TAU+R(-.3,.3),a1=a0+TAU/n*R(.6,.85);x.beginPath();for(let a=a0;a<=a1;a+=.1){const w=R(6,10)*Math.sin(Math.PI*(a-a0)/(a1-a0))+2;x.lineTo(px+Math.cos(a)*(r+w*1.6),py+Math.sin(a)*(r+w*1.6)*.85);}for(let a=a1;a>=a0;a-=.1)x.lineTo(px+Math.cos(a)*r,py+Math.sin(a)*r*.85);x.closePath();x.fill();}});return [c,c2];}},
+  zebra:{zh:'斑馬紋',slots:['條紋'],draw:()=>{seed(12);const [c,x]=mk();for(let y=-40;y<H+40;y+=R(44,64)){const side=rnd()<.5?-1:1,len=R(W*.6,W*1.1),x0=side<0?-10:W+10,tilt=R(-.5,.5),w=R(9,18);x.beginPath();
+      for(let t=0;t<=1;t+=.04){const xx=x0-side*len*t,yy=y+tilt*len*t*.5+Math.sin(t*5+y)*10,ww=w*Math.sin(Math.PI*Math.min(1,t*1.2))+.5;x.lineTo(xx,yy-ww);}
+      for(let t=1;t>=0;t-=.04){const xx=x0-side*len*t,yy=y+tilt*len*t*.5+Math.sin(t*5+y)*10,ww=w*Math.sin(Math.PI*Math.min(1,t*1.2))+.5;x.lineTo(xx,yy+ww);}x.closePath();x.fill();}return [c];}},
+  cow:{zh:'乳牛紋',slots:['斑塊'],draw:()=>{seed(13);const [c,x]=mk();poisson(9,190,40).forEach(([px,py])=>{x.beginPath();const r=R(50,85),k=R(.7,1.2);for(let i=0;i<=40;i++){const a=i/40*TAU,rr=r*(1+.25*Math.sin(3*a+px)+.15*Math.sin(5*a+py));x.lineTo(px+Math.cos(a)*rr,py+Math.sin(a)*rr*k);}x.closePath();x.fill();});return [c];}},
+  hearts:{zh:'小愛心',slots:['愛心'],draw:()=>{seed(17);const [c,x]=mk();poisson(16,110,20).forEach(([a,b])=>heart(x,a,b,R(16,26),R(-.4,.4)));return [c];}},
+  stars:{zh:'小星星',slots:['星星'],draw:()=>{seed(18);const [c,x]=mk();poisson(18,100,20).forEach(([a,b])=>star(x,a,b,R(12,24),.45,R(-.4,.4)));return [c];}},
+  sparkles:{zh:'四芒星點點',slots:['星點'],draw:()=>{seed(19);const [c,x]=mk();poisson(22,90,10).forEach(([a,b])=>{const r=R(8,22);x.beginPath();x.moveTo(a,b-r);x.quadraticCurveTo(a,b,a+r*.7,b);x.quadraticCurveTo(a,b,a,b+r);x.quadraticCurveTo(a,b,a-r*.7,b);x.quadraticCurveTo(a,b,a,b-r);x.fill();});return [c];}},
+  ditsy:{zh:'碎花',slots:['花瓣','花心'],draw:()=>{seed(20);const [c,x]=mk(),[c2,x2]=mk();poisson(20,100,20).forEach(([a,b])=>{const r=R(12,20),rot=R(0,TAU);for(let k=0;k<5;k++){const t=rot+k/5*TAU;x.beginPath();x.ellipse(a+Math.cos(t)*r*.6,b+Math.sin(t)*r*.6,r*.45,r*.32,t,0,TAU);x.fill();}x2.beginPath();x2.arc(a,b,r*.28,0,TAU);x2.fill();});return [c,c2];}},
+  wave:{zh:'海浪線',slots:['線'],draw:()=>{const [c,x]=mk();x.lineWidth=8;for(let j=0;j<H+60;j+=70){x.beginPath();for(let i=0;i<=W;i+=4)x.lineTo(i,j+14*Math.sin(i/W*TAU*1.5));x.stroke();}return [c];}},
+  chromefrench:{zh:'鉻線法式（細鏡面甲尖）',slots:['甲尖'],perShape:true,metal:true,draw:s=>[tipOnly(edgeBand(s,14,0),H*.3)]},
+  dewdrop:{zh:'水滴光點（玻璃水珠）',slots:['水珠'],draw:()=>{seed(24);const [c,x]=mk();poisson(14,120,10).forEach(([a,b])=>{const r=R(10,26);x.beginPath();x.ellipse(a,b,r,r*1.1,0,0,TAU);x.fill();});return [c];}},
+  starfrench:{zh:'星星法式',slots:['甲尖','星星'],draw:()=>{const [c,x]=mk();smilePath(x,130,90,2);x.fill();const [c2,x2]=mk();seed(25);[[.25,.3],[.62,.36],[.45,.48]].forEach(([a,b])=>star(x2,a*W,b*H,R(14,22),.45,R(-.3,.3)));return [c,c2];}},
+  tortoise:{zh:'玳瑁',slots:['琥珀斑','深褐斑'],draw:()=>{seed(31);const [c,x]=mk(),[c2,x2]=mk();const pts=poisson(14,120,40);
+    // 琥珀層：大片柔和的斑；深褐層：每塊斑中心一團由很多小橢圓疊成的深色，邊緣糊開
+    blur(x,22,()=>{x.globalAlpha=.9;pts.forEach(([a,b])=>blob(x,a,b,R(55,85),R(70,110),R(-.7,.1),.25,R(0,9)));});
+    pts.forEach(([a,b])=>{const n=8+(rnd()*6|0);blur(x2,12,()=>{x2.globalAlpha=.55;for(let k=0;k<n;k++){x2.beginPath();x2.ellipse(a+gauss()*20,b+gauss()*26,R(10,22),R(14,30),R(0,TAU),0,TAU);x2.fill();}});
+      blur(x2,4,()=>{x2.globalAlpha=.6;for(let k=0;k<n/2;k++){x2.beginPath();x2.ellipse(a+gauss()*12,b+gauss()*16,R(5,12),R(7,16),R(0,TAU),0,TAU);x2.fill();}});});return [c,c2];}},
+  marble:{zh:'大理石紋',slots:['雲霧','細紋'],draw:()=>{seed(32);const [c,x]=mk(),[c2,x2]=mk();blur(x,46,()=>{x.globalAlpha=.32;for(let i=0;i<5;i++)blob(x,R(0,W),R(0,H),R(90,180),R(60,140),R(-1,1),.3,R(0,9));});
+    const main=(a,b,w)=>{x2.globalAlpha=1;x2.lineWidth=w;x2.beginPath();x2.moveTo(...a);vein(x2,a,b,120,7);x2.stroke();};
+    for(let k=0;k<3;k++){const a=[R(-60,W*.4),R(-40,H*.25)],b=[R(W*.6,W+60),R(H*.7,H+40)];blur(x2,3,()=>{x2.globalAlpha=.25;x2.lineWidth=7;x2.beginPath();x2.moveTo(...a);seed(100+k);vein(x2,a,b,120,7);x2.stroke();});seed(100+k);main(a,b,R(1.2,2.2));
+      for(let j=0;j<3;j++){const t=R(.2,.8),q=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];x2.globalAlpha=.7;x2.lineWidth=.9;x2.beginPath();x2.moveTo(...q);vein(x2,q,[q[0]+R(-140,140),q[1]+R(60,200)],50,5);x2.stroke();}}return [c,c2];}},
+  smoky:{zh:'雲霧暈染',slots:['雲霧'],draw:()=>{seed(33);const [c,x]=mk();blur(x,34,()=>{for(let i=0;i<6;i++){x.globalAlpha=R(.35,.7);blob(x,R(0,W),R(0,H),R(60,140),R(90,190),R(-1,1),.3,R(0,9));}});blur(x,10,()=>{x.globalAlpha=.35;for(let i=0;i<4;i++)blob(x,R(0,W),R(0,H),R(20,50),R(30,70),R(-1,1),.3,R(0,9));});return [c];}},
+  linesw:{zh:'細線漩渦',slots:['線'],draw:()=>{seed(34);const [c,x]=mk();[[[-30,120],[260,40],[420,320],[150,430]],[[150,430],[-80,540],[260,640],[460,560]],[[60,-20],[380,140],[60,260],[300,330]]].forEach(([a,b,d,e],i)=>taper(x,bez(a,b,d,e,120),i===2?7:11,.5));return [c];}},
+  abstract:{zh:'抽象線條色塊',slots:['色塊','線條','圓點'],draw:()=>{seed(35);const [c,x]=mk(),[c2,x2]=mk(),[c3,x3]=mk();blob(x,W*.72,H*.3,95,120,.4,.16,2);blob(x,W*.2,H*.78,80,95,-.3,.16,5);
+    taper(x2,bez([-20,H*.62],[W*.35,H*.4],[W*.6,H*.85],[W+20,H*.55],120),9,.4);x3.beginPath();x3.arc(W*.3,H*.28,22,0,TAU);x3.fill();x3.beginPath();x3.arc(W*.78,H*.68,12,0,TAU);x3.fill();return [c,c2,c3];}},
+  retrowave:{zh:'復古波浪',slots:['第一條','第二條','第三條'],draw:()=>{const L=[mk(),mk(),mk()];const band=(x,y0,w)=>{x.beginPath();for(let i=0;i<=80;i++){const X=-10+(W+20)*i/80;x.lineTo(X,y0+55*Math.sin(X/W*TAU*1.1+.4));}for(let i=80;i>=0;i--){const X=-10+(W+20)*i/80;x.lineTo(X,y0+w+55*Math.sin(X/W*TAU*1.1+.4));}x.closePath();x.fill();};
+    L.forEach(([c,x],i)=>band(x,H*.32+i*62,52));return L.map(a=>a[0]);}},
+  flametip:{zh:'火焰甲尖',slots:['火焰'],draw:()=>{const [c,x]=mk();x.fillRect(-10,-10,W+20,70);[[.08,300,.18],[.3,360,.12],[.52,280,.16],[.74,340,.1],[.95,260,.16]].forEach(([u,len,bend])=>{const x0=u*W,pts=bez([x0-60,40],[x0-40,len*.5],[x0+bend*W*2,len*.75],[x0+bend*W*1.2,len]);
+    // 每一條火舌：上寬下尖
+    const L=pts.length,l=[],r=[];pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(L-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,h=40*Math.pow(1-i/(L-1),.9)+.5;l.push([p[0]-dy/d*h,p[1]+dx/d*h]);r.push([p[0]+dy/d*h,p[1]-dx/d*h]);});
+    x.beginPath();l.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));r.reverse().forEach(q=>x.lineTo(...q));x.closePath();x.fill();});return [c];}},
+};
+window.bakePattern=(key,s)=>{const p=PAT[key];return p.draw(s).map(url);};
+window.bakeShape=s=>({mask:url(shapeMask(s)),edge:url(shapeEdge(s))});
+window.LIST={shapes:SHAPES,finishes:Object.fromEntries(Object.entries(FIN).map(([k,v])=>[k,v.zh])),patterns:Object.fromEntries(Object.entries(PAT).map(([k,v])=>[k,{zh:v.zh,slots:v.slots,perShape:!!v.perShape}]))};
+window.ready=true;
+</script>
