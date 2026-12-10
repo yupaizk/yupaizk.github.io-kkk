@@ -255,6 +255,10 @@ DATA['quiz'] = Q
 DATA['pat'] = PAT
 DATA['fin'] = {k: v['zh'] for k, v in N['finishes'].items()}
 DATA['size'] = N['size']
+# 每張預先算好的飾品用了哪些 3D 選項（第二材質、刻面數…），即時改材質、顏色、厚度時沿用
+JOBS = json.load(open(os.path.join(ROOT, 'studio', 'jobs.json'), encoding='utf-8'))
+DATA['stOpt'] = {j[2]: {k: v for k, v in (j[3] if len(j) > 3 else {}).items() if k not in ('col', 'flat', 'k')} for j in JOBS}
+DATA['stOpt'] = {k: v for k, v in DATA['stOpt'].items() if v}
 
 tpl = open(os.path.join(HERE, 'app.html'), encoding='utf-8').read()
 
@@ -316,7 +320,47 @@ if os.path.isdir(FONTS):
 else:
     print('沒有字型資料夾，改用系統字型：', FONTS)
 
-html = (tpl.replace('/*FONTS*/', '\n'.join(css))
+# ---------- 即時 3D 飾品：把 three.js、studio 的模型和材質包成一般 <script> ----------
+STUDIO = os.path.join(ROOT, 'studio')
+def es_to_script(src, name):
+    """把 ES module 改成一般 script：import {..} from 'three' → 從 THREE 取；export {..} → 放到 THREE_ADD"""
+    src = re.sub(r"import\s*\{([^}]*)\}\s*from\s*'three';", lambda m: 'const {' + m.group(1) + '}=THREE;', src)
+    def ex(m):
+        parts = [x.strip() for x in m.group(1).split(',') if x.strip()]
+        kv = [(p.split(' as ')[1].strip() + ':' + p.split(' as ')[0].strip()) if ' as ' in p else p for p in parts]
+        return 'Object.assign(THREE_ADD,{' + ','.join(kv) + '});'
+    src = re.sub(r"export\s*\{([^}]*)\};?", ex, src)
+    names = re.findall(r"^export\s+(?:function|class|const|let)\s+(\w+)", src, flags=re.M)
+    src = re.sub(r"^export\s+(function|class|const|let)\s", r"\1 ", src, flags=re.M)
+    if names: src += '\nObject.assign(THREE_ADD,{' + ','.join(names) + '});'
+    return '(function(){' + src + '\n})();'
+def studio_bundle():
+    three = open(os.path.join(STUDIO, 'node_modules/three/build/three.module.min.js'), encoding='utf-8').read()
+    i = three.rindex('export{'); ex = three[i + 7:three.rindex('}')]
+    kv = [(q.split(' as ')[1] + ':' + q.split(' as ')[0]) if ' as ' in q else q + ':' + q for q in ex.split(',')]
+    out = ['(function(){' + three[:i] + '\nwindow.THREE={' + ','.join(kv) + '};})();', 'window.THREE_ADD={};']
+    J = 'node_modules/three/examples/jsm/'
+    for f in ('environments/RoomEnvironment.js', 'geometries/ParametricGeometry.js', 'utils/BufferGeometryUtils.js'):
+        out.append(es_to_script(open(os.path.join(STUDIO, J + f), encoding='utf-8').read(), f))
+    more = open(os.path.join(STUDIO, 'els-more.js'), encoding='utf-8').read().replace('export default function more', 'function more')
+    st = open(os.path.join(STUDIO, 'studio.html'), encoding='utf-8').read()
+    st = st[st.index('<script type="module">') + 22:st.rindex('</script>')]
+    st = re.sub(r"^import .*$", '', st, flags=re.M)
+    rep = [("const S=768", "const S=SIZE"), ("document.body.appendChild(R.domElement);", ""),
+           ("window.render=(el,mat,opt={})=>{", "const render=(el,mat,opt={})=>{"),
+           ("return cv.toDataURL('image/png');};", "return cv;};"),
+           ("grp.scale.setScalar(k);", "grp.scale.setScalar(k);grp.scale.z*=opt.th??1;"),
+           ("window.ready=true;", "return {render,MATS:Object.keys(MATS),EL:Object.keys(EL)};")]
+    for a, b in rep:
+        assert a in st, a
+        st = st.replace(a, b)
+    out.append('window.STUDIO=function(SIZE){const {RoomEnvironment,ParametricGeometry,mergeVertices}=THREE_ADD;\n' + more + '\n' + st + '\n};')
+    js = '\n'.join(out)
+    assert '</script' not in js
+    return js
+STUDIO_JS = studio_bundle()
+
+html = (tpl.replace('/*STUDIO*/', STUDIO_JS).replace('/*FONTS*/', '\n'.join(css))
            .replace('/*DATA*/null', json.dumps(DATA, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
            .replace('/*ASSETS*/null', json.dumps(A, separators=(',', ':'))))
 open(OUT, 'w', encoding='utf-8').write(html)
