@@ -127,7 +127,23 @@ return {
   cat:(m,o)=>{const sh=new THREE.Shape();sh.moveTo(-.72,.05);sh.lineTo(-.66,.72);sh.lineTo(-.3,.45);sh.bezierCurveTo(-.1,.5,.1,.5,.3,.45);sh.lineTo(.66,.72);sh.lineTo(.72,.05);sh.bezierCurveTo(.75,-.45,.4,-.62,0,-.62);sh.bezierCurveTo(-.4,-.62,-.75,-.45,-.72,.05);
     const out=[mesh(o.flat?flatS(sh):puff(sh,.8),m)];if(!o.flat){const k=MATS.gel(0x2A2A30),Z=.47,fl=me=>{me.scale.z=.45;return me;};out.push(fl(sphere(k,.07,-.25,0,Z)),fl(sphere(k,.07,.25,0,Z)),fl(sphere(MATS.matte(0xF4B6C6),.055,0,-.15,Z)));}return out;},
   // 一串珍珠（垂墜弧線，中間大）
-  pearlstrand:(m)=>{const out=[];const N=13;for(let i=0;i<N;i++){const t=i/(N-1)*2-1,r=.065+.055*(1-t*t);out.push(sphere(m,r,t*.95,-.5+.85*t*t,r*.8));}return out;},
+  pearlstrand:(m)=>{const out=[];const cy=x=>-.42+.62*x*x;let x=-.98;const rad=x=>.052+.07*Math.pow(1-x*x,1.5);
+    while(x<=.99){const r=rad(x);out.push(sphere(m,r,x,cy(x),r*.85));const d=Math.sqrt(1+Math.pow(1.24*x,2));let nx=x+(r+rad(x+r*2/d))*.97/d;x=nx;}return out;},
+  // 鉚釘（方底＋四角錐，倒角）
+  stud:(m)=>{const base=ext(roundPoly([[-.74,-.74],[.74,-.74],[.74,.74],[-.74,.74]],.1),{depth:.06,bevel:.05,seg:4});const out=[mesh(base,m)];
+    const g=new THREE.ConeGeometry(1.02,.62,4,1);g.rotateX(Math.PI/2);g.translate(0,0,.31);const c=new THREE.Mesh(g.toNonIndexed(),m);c.geometry.computeVertexNormals();c.rotation.z=Math.PI/4;c.position.z=.13;c.scale.set(.96,.96,1.1);out.push(c);return out;},
+  // 鏈條：沿弧線排列，平放與側立交錯
+  chain:(m,o)=>{const out=[];const N=7;for(let i=0;i<N;i++){const t=i/(N-1)*2-1;const x=t*.2+Math.sin(t*1.6)*.12,y=t*1.15;const a=Math.atan2(1.02,.2+1.6*.12*Math.cos(t*1.6))-Math.PI/2;
+      const k=new THREE.Mesh(new THREE.TorusGeometry(.2,.065,24,64),m);k.scale.set(1,1.55,1);
+      if(i%2){k.rotation.set(0,Math.PI/2,a,'ZYX');k.position.set(x,y,.12);}else{k.rotation.z=a;k.position.set(x,y,.07);}out.push(k);}return squash(out,o);},
+  // 安全別針：彈簧圈＋雙桿＋扣頭
+  safetypin:(m)=>{const out=[];const L=-.72,R=.78;
+    out.push(tube([[L+.05,.14,.1],[0,.15,.1],[R-.05,.16,.1]],.042,m));
+    out.push(tube([[L+.05,-.12,.1],[0,-.08,.1],[.5,-.02,.1],[R-.02,.06,.11]],.042,m));
+    const pts=[];for(let i=0;i<=120;i++){const a=i/120*Math.PI*2*2.25-Math.PI/2;pts.push(new THREE.Vector3(L-.1+.13*Math.cos(a)-.015*i/120,.01+.13*Math.sin(a),.1+.04*(i/120-.5)));}
+    out.push(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),240,.038,12,false),m));
+    const hs=new THREE.Shape();hs.moveTo(R-.14,-.2);hs.lineTo(R+.08,-.2);hs.bezierCurveTo(R+.22,-.2,R+.24,.28,R+.08,.28);hs.lineTo(R-.14,.28);hs.bezierCurveTo(R-.2,.28,R-.2,-.2,R-.14,-.2);
+    out.push(mesh(ext(hs,{depth:.1,bevel:.06,seg:6}),m,0,0,.02));return out;},
   // 有翅膀的愛心
   wingheart:(m,o)=>{const F=(s,k)=>o.flat?flatS(s):puff(s,k);const out=[mesh(F(SH.heart(),1.1),m,0,0,o.flat?.02:.08,{s:[.55,.55,o.flat?1:.8]})];
     [1,-1].forEach(sg=>{const w=mesh(F(SH.wing(),.5),m,sg*.32,-.02,0,{s:[sg*.85,.85,1]});out.push(w);});return out;},

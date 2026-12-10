@@ -34,13 +34,13 @@ def alpha_img(a):
     """灰階 → 白色＋透明度（canvas 用 destination-in／source-in 時只看透明度）"""
     w = Image.new('RGBA', a.size, (255, 255, 255, 0)); w.putalpha(a); return w
 
-def add(key, im, kind):
+def add(key, im, kind, q=None):
     if kind == 'rgb':
-        A[key] = uri(webp(im.convert('RGB'), quality=86), 'image/webp')
+        A[key] = uri(webp(im.convert('RGB'), quality=q or 82), 'image/webp')
     elif kind == 'alpha':
         A[key] = uri(webp(im, quality=80, alpha_quality=90), 'image/webp')
     else:
-        A[key] = uri(webp(im, quality=84, alpha_quality=90), 'image/webp')
+        A[key] = uri(webp(im, quality=80, alpha_quality=85), 'image/webp')
 
 # ---------------------------------------------------------------- 心理測驗計分表（建置時算好）
 FIELD = {'feel': ('name', 'palette', 'material', 'elements', 'shape'), 'color': ('palette',), 'finish': ('material',),
@@ -212,7 +212,7 @@ def build_assets():
     silk = gf(rng.random((800, 400)).astype(np.float32), (0.6, 3.5))   # 橫向拉長的絲光
     silk = np.clip((silk - silk.mean()) * 9 + .5, 0, 1)
     tex = np.clip(fine * .9 + silk * .55, 0, 1)
-    add('ey/silk', Image.fromarray((tex * 255).astype(np.uint8)).convert('RGB'), 'rgb')
+    add('ey/silk', Image.fromarray((tex * 255).astype(np.uint8)).convert('RGB'), 'rgb', 60)
     from scipy.ndimage import median_filter
     def flatten(a):
         # 3D 打光留下的直條（亮條和暗條都有）只跟 x 有關：每欄中位數是直條，換成大範圍平滑後的值
@@ -240,7 +240,7 @@ def build_assets():
         PAT[k] = {s: [one(x) for x in l] for s, l in p['layers'].items()} if p['perShape'] else [one(x) for x in p['layers']]
     for i in C['items']:
         if i['kind'] == 'sticker':
-            st = Image.open(os.path.join(ROOT, 'stickers', os.path.basename(i['file']))).convert('RGBA').resize((320, 320), Image.LANCZOS)
+            st = Image.open(os.path.join(ROOT, 'stickers', os.path.basename(i['file']))).convert('RGBA').resize((256, 256), Image.LANCZOS)
             add('st/' + i['id'][3:], st, 'rgba')
         else:
             A['th/' + i['id']] = uri(open(os.path.join(ADMIN, i['thumb']), 'rb').read(), 'image/webp')

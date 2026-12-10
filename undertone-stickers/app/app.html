@@ -141,6 +141,9 @@ main{max-width:1440px;margin:0 auto;padding:24px 20px 90px}
 .chips.stm .chip{padding:4px 10px;font-size:12px}
 .rng.thk{grid-template-columns:42px 1fr 76px}
 .pgrid.stg .pi img{background:#E4E1DC;border-radius:10px}
+.pgrid.stg .t.ld{position:relative}.pgrid.stg .t.ld img{opacity:.35;filter:grayscale(1)}
+.pgrid.stg .t.ld::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border:2px solid #0ABAB5;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+.chips.pvm .lab{font-size:12px;color:#666;align-self:center;margin-right:4px}
 .stk .hdl,.stk .del{position:absolute;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);display:none;align-items:center;justify-content:center;font-size:13px;font-weight:900;cursor:pointer}
 .stk.sel .hdl,.stk.sel .del{display:flex}
 .stk .hdl{right:0;bottom:0;background:var(--tif);cursor:nwse-resize}
@@ -818,14 +821,25 @@ function patDel(i){const k=cur().pats[i].k;edit(n=>{n.pats=(n.pats||[]).filter(p
 function patMove(i,d){edit(n=>{const j=i+d;if(j<0||j>=n.pats.length)return;[n.pats[i],n.pats[j]]=[n.pats[j],n.pats[i]];},false);DRESS.slot=null;toolBody();}
 function patColor(c){const [i,j]=DRESS.slot;const k=cur().pats[i].k;edit(n=>{const p=(n.pats||[]).find(x=>x.k===k);if(p)p.c[j]=c;});toolBody();}
 /* 飾品 */
+// 挑選區縮圖：選了材質就用那個材質的樣子；有預先算好的圖直接用，沒有就排隊即時算圖
+function stPrev(e){const r=e.rep,m=DRESS.stMat;if(!m||m===r.material)return {src:src(r.id)};
+  const k=stKey({el:e.el,mat:m,col:null,th:r.flat?0:1,id:r.id.slice(3)});if(k.startsWith('st/'))return {src:A[k]};
+  if(PV[k])return {src:PV[k]};return {src:src(r.id),k};}
+const PV={};let PVG=0;
+async function pvRun(){const g=++PVG;for(const img of [...document.querySelectorAll('.stg img[data-k]')]){if(g!==PVG)return;const k=img.dataset.k;
+    if(!PV[k]){await live(k);PV[k]=LIVE[k].toDataURL('image/webp',.85);}
+    if(!img.isConnected)return;img.src=PV[k];img.removeAttribute('data-k');img.parentNode.classList.remove('ld');}}
 function stkTool(b,n){const cats=D.cats.sticker.filter(c=>ELS.some(e=>e.cat===c));
   const l=ELS.filter(e=>!DRESS.stCat||e.cat===DRESS.stCat);
+  const mats=[[null,'原本的材質'],...Object.entries(STMAT).filter(([k])=>k!=='mirror')];
   b.innerHTML=`<h4>點一下放到「${FINGERS[DRESS.sel][0]}」中間；再點甲片上的飾品，可以換材質、顏色、厚度（這根目前 ${(n.st||[]).length} 個）</h4>
-   <div class="chips" style="margin-bottom:12px"><button class="chip ${!DRESS.stCat?'on':''}" onclick="DRESS.stCat=null;toolBody()">全部 ${ELS.length}</button>${cats.map(c=>`<button class="chip ${DRESS.stCat===c?'on':''}" onclick="DRESS.stCat='${c}';toolBody()">${esc(c)}</button>`).join('')}</div>
-   <div class="pgrid sm scroll stg">${l.map(e=>pi(false,src(e.rep.id),e.zh,`stAdd('${e.el}')`,false,'')).join('')||'<p class="empty">沒有符合的飾品</p>'}</div>`;}
+   <div class="chips" style="margin-bottom:8px"><button class="chip ${!DRESS.stCat?'on':''}" onclick="DRESS.stCat=null;toolBody()">全部 ${ELS.length}</button>${cats.map(c=>`<button class="chip ${DRESS.stCat===c?'on':''}" onclick="DRESS.stCat='${c}';toolBody()">${esc(c)}</button>`).join('')}</div>
+   <div class="chips stm pvm" style="margin-bottom:12px"><span class="lab">材質預覽</span>${mats.map(([k,z])=>`<button class="chip ${DRESS.stMat===k?'on':''}" onclick="DRESS.stMat=${k?`'${k}'`:'null'};toolBody()">${z}</button>`).join('')}</div>
+   <div class="pgrid sm scroll stg">${l.map(e=>{const v=stPrev(e);return `<div class="pi" onclick="stAdd('${e.el}')"><div class="t ${v.k?'ld':''}"><img src="${v.src}" alt=""${v.k?` data-k='${esc(v.k)}'`:''}></div>${esc(e.zh)}</div>`;}).join('')||'<p class="empty">沒有符合的飾品</p>'}</div>`;
+  pvRun();}
 function stAdd(el){const r=BY['st:'+el]||(ELBY[el]||{}).rep;if(!r)return;   // 圖案名稱（用預設材質），或後台的某一張飾品 id（用那張的材質）
-  pushUndo();const n=cur();n.st=n.st||[];const k=n.st.length;
-  n.st.push({id:r.id.slice(3),el:r.element,mat:r.material,col:r.color||null,th:r.flat?0:1,x:.5+((k%3)-1)*.14,y:.5+(Math.floor(k/3)%3-1)*.12,d:.3,r:0});DRESS.stSel=n.st.length-1;refresh();toolBody();
+  pushUndo();const n=cur();n.st=n.st||[];const k=n.st.length;const m=!BY['st:'+el]&&DRESS.stMat&&DRESS.stMat!==r.material?DRESS.stMat:null;
+  n.st.push({id:r.id.slice(3),el:r.element,mat:m||r.material,col:m?null:(r.color||null),th:r.flat?0:1,x:.5+((k%3)-1)*.14,y:.5+(Math.floor(k/3)%3-1)*.12,d:.3,r:0});DRESS.stSel=n.st.length-1;refresh();toolBody();
   if(innerWidth<960&&innerWidth>700)$('#ed').scrollIntoView({behavior:'smooth',block:'center'});}
 
 /* ---------- 下載 ---------- */
@@ -879,7 +893,7 @@ function usedBy(id){const out=[];D.styles.forEach(s=>{if([s.finish,...s.finishes
   D.feelings.forEach(f=>{if([...f.finishes,...f.patterns,...f.stickers].includes(id))out.push(['感覺',f.name,`adGo('feel')`]);});
   D.pairs.forEach(p=>{if(p.ia===id||p.ib===id)out.push(['搭配',`${p.a} ＋ ${p.b}（${p.ref}）`,`adGo('rules')`]);});return out;}
 function openItem(id){const i=BY[id];if(!i)return;const u=usedBy(id);let kv='';
-  if(i.kind==='sticker')kv=`<dt>元素</dt><dd>${esc(i.element_zh)}（${i.element}）</dd><dt>材質</dt><dd>${esc(i.material_zh)}（${i.material}）</dd><dt>分類</dt><dd>${esc(i.cat)}</dd><dt>上色</dt><dd>${i.color?`本身有顏色 <span class="sw"><i style="background:${i.color}"></i>${i.color}</span>`:i.tint?'白色版，可以染成任何顏色':'金屬／珍珠／寶石，通常不上色'}</dd><dt>平面</dt><dd>${i.flat?'是（平面貼紙）':'否（立體）'}</dd><dt>原檔</dt><dd class="note">${esc(i.file.replace('../',''))}（768×768 透明 PNG；這個檔案裡內嵌的是 320px 版）</dd>`;
+  if(i.kind==='sticker')kv=`<dt>元素</dt><dd>${esc(i.element_zh)}（${i.element}）</dd><dt>材質</dt><dd>${esc(i.material_zh)}（${i.material}）</dd><dt>分類</dt><dd>${esc(i.cat)}</dd><dt>上色</dt><dd>${i.color?`本身有顏色 <span class="sw"><i style="background:${i.color}"></i>${i.color}</span>`:i.tint?'白色版，可以染成任何顏色':'金屬／珍珠／寶石，通常不上色'}</dd><dt>平面</dt><dd>${i.flat?'是（平面貼紙）':'否（立體）'}</dd><dt>原檔</dt><dd class="note">${esc(i.file.replace('../',''))}（768×768 透明 PNG；這個檔案裡內嵌的是 256px 版）</dd>`;
   if(i.kind==='finish')kv=`<dt>分類</dt><dd>${esc(i.cat)}</dd><dt>示範色</dt><dd><span class="sw"><i style="background:${i.sample}"></i>${i.sample}</span></dd><dt>圖層</dt><dd class="note">${Object.values(i.files).map(f=>esc(f.replace('../',''))).join('<br>')}</dd><dt>合成</dt><dd class="note">${esc(D.formula)}</dd>`;
   if(i.kind==='pattern')kv=`<dt>分類</dt><dd>${esc(i.cat)}</dd><dt>圖層</dt><dd>${i.slots.map((s,k)=>`${k+1}. ${esc(s)} <span class="sw"><i style="background:${i.demo[k]||'#ccc'}"></i></span>`).join('<br>')}</dd><dt>甲型</dt><dd>${i.perShape?'每種甲型各算一份（跟著甲尖或邊緣走）':'通用，用甲型遮罩裁切'}</dd>`;
   if(i.kind==='shape')kv=`<dt>甲型</dt><dd>${esc(i.name)}（${i.key}）</dd><dt>說明</dt><dd>${esc((D.rules.shapes||{})[i.name]||(D.rules.shapes||{})[i.name+'／芭蕾']||'')}</dd>`;
