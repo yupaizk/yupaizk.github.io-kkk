@@ -152,7 +152,7 @@ window.render=(el,mat,opt={})=>{
   Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:.1,far:20});sc.add(sun);
   sc.add(new THREE.HemisphereLight(0xffffff,0xBFC6D2,.45));
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.ShadowMaterial({opacity:opt.shadow??.2,color:0x3a4255}));ground.receiveShadow=true;sc.add(ground);
-  const M=MATS[mat](opt.col);if(/bow/.test(el))M.side=THREE.DoubleSide;const o={...opt};if(opt.m2)o.m2=MATS[opt.m2[0]](opt.m2[1]);
+  const M=MATS[mat](opt.col);if(/bow/.test(el))M.side=THREE.DoubleSide;const o={...opt};if(opt.m2)o.m2=MATS[opt.m2[0]](opt.m2[1]);if(opt.m3)o.m3=MATS[opt.m3[0]](opt.m3[1]);
   const grp=new THREE.Group();EL[el](M,o).forEach(x=>{x.castShadow=true;grp.add(x);});
   const bb=new THREE.Box3().setFromObject(grp),sz=bb.getSize(new THREE.Vector3()),c=bb.getCenter(new THREE.Vector3());const k=2.5/Math.max(sz.x,sz.y);grp.position.set(-c.x*k,-c.y*k,0);grp.scale.setScalar(k);
   if(opt.tilt){grp.rotation.x=opt.tilt;}

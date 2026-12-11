@@ -143,6 +143,10 @@ main{max-width:1440px;margin:0 auto;padding:24px 20px 90px}
 .pgrid.stg .pi img{background:#E4E1DC;border-radius:10px}
 .pgrid.stg .t.ld{position:relative}.pgrid.stg .t.ld img{opacity:.35;filter:grayscale(1)}
 .pgrid.stg .t.ld::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border:2px solid #0ABAB5;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+.seg.parts{display:flex;flex-wrap:wrap;gap:0;margin:8px 0 2px;border:1.5px solid #111;border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
+.seg.parts button{border:0;border-right:1.5px solid #111;background:#fff;padding:6px 12px;font:600 13px "Noto Sans TC",sans-serif;cursor:pointer;position:relative}
+.seg.parts button:last-child{border-right:0}.seg.parts button.on{background:#111;color:#fff}
+.seg.parts button i{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#FF3E9A}
 .chips.pvm .lab{font-size:12px;color:#666;align-self:center;margin-right:4px}
 .stk .hdl,.stk .del{position:absolute;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);display:none;align-items:center;justify-content:center;font-size:13px;font-weight:900;cursor:pointer}
 .stk.sel .hdl,.stk.sel .del{display:flex}
@@ -448,12 +452,17 @@ const ELBY=Object.fromEntries(ELS.map(e=>[e.el,e]));
 // 舊的飾品（只有 id）轉成配方
 function normSt(s){if(s.el)return s;const it=BY['st:'+s.id];if(!it){const r=ELS[0].rep;Object.assign(s,{id:r.id.slice(3),el:r.element,mat:r.material,col:r.color||null,th:r.flat?0:1});return s;}
   s.el=it.element;s.mat=it.material;s.col=it.tint?(s.c||null):(it.color||null);s.th=it.flat?0:1;delete s.c;return s;}
+// 有第二、第三部分的飾品（花心、梗、身體…）：[欄位, 名稱, 沒指定時的材質]
+const PARTS={flower:[['m2','花心','gel']],daisy:[['m2','花心','gel']],sakura:[['m2','花心']],butterfly:[['m2','身體']],cherry:[['m2','梗和葉子','gel']],
+  crown:[['m2','珍珠']],gothcross:[['m2','中心']],fleurcross:[['m2','中心珠']],gemflower:[['m2','中心','pearl']],starfish:[['m2','顆粒']],
+  tulip:[['m2','葉子','gel']],strawberry:[['m2','葉子','gel'],['m3','籽','gel']],mushroom:[['m2','斑點','gel'],['m3','蕈柄','gel']]};
+const partMat=(s,k)=>(s[k]&&s[k][0])||((D.stOpt[s.id]||{})[k]||[])[0]||((PARTS[s.el]||[]).find(p=>p[0]===k)||[])[2]||s.mat;
 function stKey(s){normSt(s);const flat=s.th<=.15;const b=BAKE[[s.el,s.mat,(s.col||'').toUpperCase(),flat?1:0].join('|')];
-  if(b&&(flat||Math.abs(s.th-1)<.01))return 'st/'+b;return 'sx/'+JSON.stringify([s.el,s.mat,s.col||null,flat?0:+(+s.th).toFixed(2),s.id||'']);}
+  if(b&&!s.m2&&!s.m3&&(flat||Math.abs(s.th-1)<.01))return 'st/'+b;const a=[s.el,s.mat,s.col||null,flat?0:+(+s.th).toFixed(2),s.id||''];if(s.m2||s.m3)a.push(s.m2||null,s.m3||null);return 'sx/'+JSON.stringify(a);}
 const LIVE={};let STU=null,STQ=Promise.resolve();
 function live(k){if(LIVE[k])return LIVE[k]._p;const c=document.createElement('canvas');c.width=c.height=320;LIVE[k]=c;
-  c._p=STQ=STQ.then(()=>new Promise(r=>setTimeout(r,0))).then(()=>{const [el,mat,col,th,id]=JSON.parse(k.slice(3));
-    try{if(!STU)STU=window.STUDIO(384);const opt={...(D.stOpt[id]||{}),flat:th===0,th:th||1};if(col)opt.col=col;
+  c._p=STQ=STQ.then(()=>new Promise(r=>setTimeout(r,0))).then(()=>{const [el,mat,col,th,id,m2,m3]=JSON.parse(k.slice(3));
+    try{if(!STU)STU=window.STUDIO(384);const opt={...(D.stOpt[id]||{}),flat:th===0,th:th||1};if(col)opt.col=col;if(m2)opt.m2=m2;if(m3)opt.m3=m3;
       c.getContext('2d').drawImage(STU.render(el,mat,opt),0,0,320,320);}
     catch(e){console.warn('3D 飾品即時算圖失敗，改用預先算好的圖',e);const r=(ELBY[el]||ELS[0]).rep,img=im('st/'+r.id.slice(3));
       return img._p.then(()=>{const x=c.getContext('2d');x.drawImage(col&&r.tint?tinted(r.id.slice(3),col):img,0,0,320,320);});}});
@@ -632,7 +641,7 @@ async function heroNails(){const cvs=$$('#herohand canvas');const pick=['韓系'
 /* =====================================================================
    換裝搭配
    ===================================================================== */
-const DRESS={shape:'almond',skin:SKINS[0],sel:2,stSel:-1,tool:'color',sync:false,nails:[],from:null,patCat:null,stCat:null,stMat:null,slot:null};
+const DRESS={shape:'almond',skin:SKINS[0],sel:2,stSel:-1,tool:'color',sync:false,nails:[],from:null,patCat:null,stCat:null,stMat:null,stPart:'m',slot:null};
 const UNDO=[],REDO=[];
 function snap(){return JSON.stringify({shape:DRESS.shape,nails:DRESS.nails});}
 function pushUndo(){UNDO.push(snap());if(UNDO.length>60)UNDO.shift();REDO.length=0;}
@@ -714,17 +723,23 @@ addEventListener('pointermove',e=>{if(!DRAG)return;const s=cur().st[DRAG.i];if(!
 addEventListener('pointerup',()=>{if(!DRAG)return;const d=DRAG;DRAG=null;if(d.moved){UNDO.push(d.snap);REDO.length=0;refresh();}});
 function selPanel(){const p=$('#selp');if(!p)return;const n=cur(),s=n.st[DRESS.stSel];if(!s){p.classList.remove('on');p.innerHTML='';return;}
   normSt(s);const e=ELBY[s.el];p.classList.add('on');const th=s.th<=.15?0:s.th;
+  const parts=PARTS[s.el]||[],pk=parts.some(q=>q[0]===DRESS.stPart)?DRESS.stPart:'m';const ps=pk==='m'?null:s[pk];
+  const curMat=pk==='m'?s.mat:partMat(s,pk),curCol=pk==='m'?s.col:(ps?ps[1]:null),isOn=k=>pk==='m'?s.mat===k:!!ps&&ps[0]===k;
   p.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>${esc(e?e.zh:s.el)}・${esc(STMAT[s.mat]||s.mat)}</b><span class="note">拖曳移動、拉右下角旋轉縮放</span></div>
    <div class="rng"><span>大小</span><input type="range" min="6" max="110" value="${Math.round(s.d*100)}" oninput="stSet('d',this.value/100,this)"><span>${Math.round(s.d*100)}%</span></div>
    <div class="rng"><span>旋轉</span><input type="range" min="-180" max="180" value="${s.r||0}" oninput="stSet('r',+this.value,this)"><span>${s.r||0}°</span></div>
    <div class="rng thk"><span>厚度</span><input type="range" min="0" max="160" step="5" value="${Math.round(th*100)}" oninput="this.nextElementSibling.textContent=thLab(this.value/100)" onchange="stProp('th',this.value/100)"><span>${thLab(th)}</span></div>
-   <p class="note" style="margin:8px 0 4px">材質</p><div class="chips stm">${Object.entries(STMAT).map(([k,nm])=>`<button class="chip ${s.mat===k?'on':''}" onclick="stProp('mat','${k}')">${nm}</button>`).join('')}</div>
-   <p class="note" style="margin:8px 0 4px">顏色</p><div class="swgrid" style="grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:6px"><div class="swc stdef ${!s.col?'on':''}" title="材質原色" onclick="stProp('col',null)">原</div>${STCOL.map(c=>`<div class="swc ${(s.col||'').toUpperCase()===c?'on':''}" style="background:${c}" onclick="stProp('col','${c}')"></div>`).join('')}<label class="swc stcus" title="自訂顏色" style="background:${s.col&&!STCOL.includes(s.col.toUpperCase())?s.col:'conic-gradient(#ff6b9a,#ffd36b,#7be0c3,#7aa8ff,#c78bff,#ff6b9a)'}"><input type="color" value="${s.col||'#ffffff'}" onchange="stProp('col',this.value.toUpperCase())"></label></div>
+   ${parts.length?`<div class="seg parts"><button class="${pk==='m'?'on':''}" onclick="DRESS.stPart='m';selPanel()">主體</button>${parts.map(([k,nm])=>`<button class="${pk===k?'on':''}" onclick="DRESS.stPart='${k}';selPanel()">${nm}${s[k]?'<i></i>':''}</button>`).join('')}</div>`:''}
+   <p class="note" style="margin:8px 0 4px">${pk==='m'?'材質':esc(parts.find(q=>q[0]===pk)[1])+'的材質'}</p><div class="chips stm">${pk!=='m'?`<button class="chip ${!ps?'on':''}" onclick="stPartSet(null)">原本</button>`:''}${Object.entries(STMAT).map(([k,nm])=>`<button class="chip ${isOn(k)?'on':''}" onclick="${pk==='m'?`stProp('mat','${k}')`:`stPartSet('${k}')`}">${nm}</button>`).join('')}</div>
+   <p class="note" style="margin:8px 0 4px">${pk==='m'?'顏色':esc(parts.find(q=>q[0]===pk)[1])+'的顏色'}</p><div class="swgrid" style="grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:6px"><div class="swc stdef ${!curCol?'on':''}" title="材質原色" onclick="stColor(null)">原</div>${STCOL.map(c=>`<div class="swc ${(curCol||'').toUpperCase()===c?'on':''}" style="background:${c}" onclick="stColor('${c}')"></div>`).join('')}<label class="swc stcus" title="自訂顏色" style="background:${curCol&&!STCOL.includes(curCol.toUpperCase())?curCol:'conic-gradient(#ff6b9a,#ffd36b,#7be0c3,#7aa8ff,#c78bff,#ff6b9a)'}"><input type="color" value="${curCol||'#ffffff'}" onchange="stColor(this.value.toUpperCase())"></label></div>
    <div class="actions" style="justify-content:flex-start;margin-top:8px"><button class="btn sm" onclick="stOrder(1)">${ic('up')} 上移一層</button><button class="btn sm" onclick="stOrder(-1)">${ic('dn')} 下移</button><button class="btn sm" onclick="stDup()">${ic('copy')} 複製</button><button class="btn sm pink" onclick="stDel()">${ic('trash')} 刪除</button></div>`;}
 let ST_T=null;
 function stSet(k,v,el){const s=cur().st[DRESS.stSel];if(!s)return;if(!ST_T){pushUndo();}s[k]=v;el.nextElementSibling.textContent=k==='d'?Math.round(v*100)+'%':v+'°';layoutSt();
   clearTimeout(ST_T);ST_T=setTimeout(()=>{ST_T=null;paintHand('dhand',DRESS,DRESS.skin);},250);}
-function stColor(c){stProp('col',c);}
+function stColor(c){const s=cur().st[DRESS.stSel];if(!s)return;const pk=(PARTS[s.el]||[]).some(q=>q[0]===DRESS.stPart)?DRESS.stPart:'m';
+  if(pk==='m')return stProp('col',c);const m=s[pk]?s[pk][0]:partMat(s,pk);stProp(pk,c||s[pk]?[m,c]:null);}
+// 換第二部分的材質（null＝回到原本）；顏色保留
+function stPartSet(m){const s=cur().st[DRESS.stSel];if(!s)return;const pk=DRESS.stPart;stProp(pk,m?[m,s[pk]?s[pk][1]:null]:null);}
 const thLab=v=>v<=.15?'平面貼紙':v<.7?'薄 '+Math.round(v*100)+'%':v<=1.05?'標準 '+Math.round(v*100)+'%':'厚 '+Math.round(v*100)+'%';
 function stProp(k,v){if(DRESS.stSel<0)return;if(k==='th'&&v<=.15)v=0;edit(n=>{const s=n.st[DRESS.stSel];if(s){normSt(s);s[k]=v;}},false);}
 function stOrder(d){const n=cur(),i=DRESS.stSel,j=i+d;if(j<0||j>=n.st.length)return;pushUndo();[n.st[i],n.st[j]]=[n.st[j],n.st[i]];DRESS.stSel=j;refresh();}
@@ -814,7 +829,7 @@ function patTool(b,n){const pats=D.items.filter(i=>i.kind==='pattern');const cat
       <button class="icbtn" title="往上" onclick="patMove(${i},1)" ${i===n.pats.length-1?'disabled':''}>${ic('up')}</button><button class="icbtn" title="移除" onclick="patDel(${i})">${ic('trash')}</button></div>
       ${sl&&sl[0]===i?`<div class="pop"><div class="note" style="margin-bottom:6px">「${esc(it.slots[sl[1]])}」的顏色</div><div class="swgrid" style="grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:6px">${palette().map(c=>`<div class="swc ${(p.c[sl[1]]||'').toUpperCase()===c.hex.toUpperCase()?'on':''}" title="${esc(c.kw)}" style="background:${c.hex}" onclick="patColor('${c.hex}')"></div>`).join('')}</div>
         <div class="custom" style="margin-top:8px"><input type="color" value="${p.c[sl[1]]||'#ffffff'}" onchange="patColor(this.value)"><span>自訂</span></div></div>`:''}`;}).join('')||'<p class="note">還沒有圖樣，從下面挑一個（點圖層的顏色圈可以改色）</p>'}
-   <h4 style="margin-top:16px">圖樣庫</h4><div class="chips" style="margin-bottom:10px"><button class="chip ${!DRESS.patCat?'on':''}" onclick="DRESS.patCat=null;toolBody()">全部</button>${cats.map(c=>`<button class="chip ${DRESS.patCat===c?'on':''}" onclick="DRESS.patCat='${c}';toolBody()">${esc(c)}</button>`).join('')}</div>
+   <h4 style="margin-top:16px">圖樣庫</h4><div class="chips" style="margin-bottom:10px"><button class="chip ${!DRESS.patCat?'on':''}" onclick="DRESS.patCat=null;toolBody()">全部 ${pats.length}</button>${cats.map(c=>`<button class="chip ${DRESS.patCat===c?'on':''}" onclick="DRESS.patCat='${c}';toolBody()">${esc(c)} <small>${pats.filter(p=>p.cat===c).length}</small></button>`).join('')}</div>
    <div class="pgrid sm scroll">${pats.filter(p=>!DRESS.patCat||p.cat===DRESS.patCat).map(p=>pi((n.pats||[]).some(x=>x.k===p.key),src(p.id),p.name,`patAdd('${p.key}')`,true,p.slots.length>1?p.slots.length+'色':'')).join('')}</div>`;}
 function patAdd(k){const it=BY['pat:'+k];edit(n=>{n.pats=n.pats||[];if(n.pats.length>=3)n.pats.shift();n.pats.push({k,c:it.slots.map((_,j)=>(it.demo&&it.demo[j])||'#FFFFFF')});});DRESS.slot=[cur().pats.length-1,0];toolBody();}
 function patDel(i){const k=cur().pats[i].k;edit(n=>{n.pats=(n.pats||[]).filter(p=>p.k!==k);});DRESS.slot=null;toolBody();}

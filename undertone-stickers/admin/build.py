@@ -40,12 +40,16 @@ EL_CAT = {
 EL2CAT = {e: c for c, es in EL_CAT.items() for e in es}
 FIN_CAT = {'亮面與霧面': ['gloss', 'cream', 'matte', 'velvet', 'satin', 'sugar'], '金屬與珠光': ['chrome', 'glazed', 'pearly'],
            '閃粉': ['glitter', 'crushed', 'shimmer'], '光帶（貓眼、磁石）': ['cateye', 'cateye2', 'magnet'], '透明感': ['jelly', 'milky', 'glass', 'frost']}
-PAT_CAT = {'法式': ['french', 'deepfrench', 'vfrench', 'sidefrench', 'doublefrench', 'microfrench', 'outlinefrench', 'chromefrench', 'starfrench', 'flametip', 'heartfrench', 'tipdots'],
-           '輪廓與留白': ['outline', 'cuticlemoon', 'halfmoon', 'halfhalf', 'diagonal'],
-           '漸層與暈染': ['ombre', 'ombrebase', 'aura', 'blush', 'smoky'],
-           '點點與小圖案': ['dots', 'jpdots', 'dots3', 'hearts', 'stars', 'sparkles', 'ditsy', 'dewdrop', 'daisy', 'clouds'],
-           '線條': ['vlines', 'pinstripe', 'stripes', 'wave', 'linesw', 'retrowave', 'abstract', 'swirl', 'chevron'],
-           '格紋': ['checker', 'wavychecker', 'gingham', 'plaid', 'argyle'], '動物紋與天然紋': ['leopard', 'zebra', 'cow', 'tortoise', 'marble']}
+PAT_CAT = {'經典法式': ['french', 'deepfrench', 'microfrench', 'vfrench', 'sidefrench', 'doublefrench', 'outlinefrench'],
+           '創意法式': ['chromefrench', 'heartfrench', 'starfrench', 'tipdots', 'flametip'],
+           '輪廓與分色': ['outline', 'cuticlemoon', 'halfmoon', 'halfhalf', 'diagonal'],
+           '漸層暈染': ['ombre', 'ombrebase', 'blush', 'aura', 'smoky'],
+           '點點': ['dots', 'jpdots', 'dots3', 'dewdrop'],
+           '可愛小圖': ['hearts', 'stars', 'sparkles', 'daisy', 'ditsy', 'clouds'],
+           '條紋': ['vlines', 'pinstripe', 'stripes', 'chevron', 'wave', 'retrowave'],
+           '流動線條': ['swirl', 'linesw', 'abstract'],
+           '格紋': ['checker', 'gingham', 'plaid', 'wavychecker', 'argyle'],
+           '動物紋與天然石': ['leopard', 'zebra', 'cow', 'tortoise', 'marble']}
 inv = lambda d: {k: c for c, ks in d.items() for k in ks}
 FIN2CAT, PAT2CAT = inv(FIN_CAT), inv(PAT_CAT)
 SHAPE_ZH = {'round': '圓', 'oval': '橢圓', 'almond': '杏仁', 'squoval': '方圓', 'square': '方', 'coffin': '棺材／芭蕾', 'stiletto': '尖錐'}
