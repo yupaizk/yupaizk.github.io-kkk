@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>會老的海藻｜一份洋菜材料的觀察</title>
+<meta name="description" content="桌上這些薄片是用洋菜做的。它們從鍋子裡出來的時候是一鍋熱湯，放涼就有了形狀，之後一直在變。">
+<meta name="theme-color" content="#F6F0E2">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="會老的海藻">
+<meta property="og:description" content="一份洋菜材料的觀察">
+<!-- 網址確定後補上（必須是完整網址）：
+<meta property="og:url" content="https://…/">
+<meta property="og:image" content="https://…/images/hero.jpg">
+-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%236B2340' d='M0 0h8v8H0z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<!-- 字體不擋畫面：展場網路慢時先用系統字體 -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap">
+<script src="script.js" defer></script>
+</head>
+<body>
+<!--
+  照片：把檔案放進 images/（檔名照 images/photo-list.md）就會自動出現，不用改這裡。
+  網址加 ?draft：顯示缺的照片和【待填】。預設是正式版本，兩者都隱藏。
+  補【待填】：填上文字，並刪掉那一行的 class="todo"。
+-->
+<main>
+
+<!-- 1 開場 -->
+<header class="hero">
+  <div class="wrap">
+    <h1>會老的海藻</h1>
+    <div class="hero-text">
+      <p class="subtitle">一份洋菜材料的觀察</p>
+      <p>桌上這些薄片是用洋菜做的。<br>它們從鍋子裡出來的時候是一鍋熱湯，放涼就有了形狀，之後一直在變。</p>
+    </div>
+  </div>
+  <figure class="photo tall" data-src="hero.jpg" data-shot="最好看的一片，背後打光，看得到紋理和邊緣" data-alt="一片透光的洋菜薄片"></figure>
+</header>
+
+<!-- 2 石花菜與七洗七曬 -->
+<section class="wash">
+  <div class="wrap">
+    <h2>七次水，七次太陽</h2>
+    <p>洋菜來自紅藻，石花菜是其中一種。<br>在台灣東北角，石花菜春天到初夏長在礁岩上，海女趁農曆初一、十五前後的大退潮下海採。</p>
+    <p>剛上岸的石花是紫紅色的。反覆洗、反覆曬，大約七次，至少七天，顏色才會慢慢退成米黃。</p>
+  </div>
+  <div class="swatch" id="swatch" data-step="0">
+    <div class="wrap">
+      <div class="swatch-status" aria-live="polite">
+        <p class="swatch-label" id="wash-label">剛採上岸</p>
+        <p class="swatch-done" id="wash-done"></p>
+      </div>
+      <button type="button" id="wash-button">洗一次，曬一次</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="note">顏色為示意，實際會因石花和天氣而不同。</p>
+    <p class="coda">卯澳的海女如今多半七、八十歲了，願意接手的年輕人很少。</p>
+  </div>
+</section>
+
+<!-- 3 一片材料怎麼來 -->
+<section class="process">
+  <div class="wrap process-grid">
+    <h2>從一鍋湯開始</h2>
+    <ol>
+      <li><h3>熬</h3><p>20 克洋菜，400 克水，小火慢慢煮。</p>
+        <figure class="photo" data-src="process-cook.jpg" data-shot="鍋子裡正在熬的膠" data-alt="鍋中熬煮的洋菜"></figure></li>
+      <li><h3>收</h3><p>煮到剩 250 克。試過幾種濃度，這時候的質地最剛好。</p></li>
+      <li><h3>調</h3><p>加一點甘油。洋菜乾了會脆，甘油讓它軟一些。</p></li>
+      <li><h3>鋪</h3><p>趁熱倒平。大約降到 40°C 以下，它就開始凝固。</p>
+        <figure class="photo" data-src="process-pour.jpg" data-shot="趁熱倒平的瞬間或剛鋪好的樣子" data-alt="剛倒平的洋菜液"></figure></li>
+      <li><h3>等</h3><p>剩下的交給空氣。這一步最難控制。</p>
+        <figure class="photo" data-src="process-dry.jpg" data-shot="晾乾中的薄片" data-alt="正在晾乾的薄片"></figure></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4 材料的個性 -->
+<section class="traits">
+  <div class="wrap">
+    <h2>認識它一下</h2>
+    <div class="traits-grid">
+      <article>
+        <figure class="photo tall" data-src="trait-light.jpg" data-shot="手拿薄片對著窗戶或燈" data-alt="手拿薄片對著光"></figure>
+        <h3>透光</h3><p>拿到燈下看，光會穿過去。</p>
+      </article>
+      <article>
+        <figure class="photo" data-src="trait-curl.jpg" data-shot="捲起或縮小的邊緣，近拍" data-alt="薄片捲起的邊緣"></figure>
+        <h3>怕乾，也怕濕</h3><p>乾了會縮、會捲、會變脆。空氣潮濕，它又慢慢變軟。</p>
+      </article>
+      <article>
+        <figure class="photo" data-src="trait-remelt.jpg" data-shot="剪碎的樣本放回鍋裡，不要用發霉的" data-alt="剪碎的樣本放回鍋中"></figure>
+        <h3>可以重來</h3><p>加熱到大約 85°C，它會融回一鍋膠，再倒一次模。</p>
+      </article>
+      <article>
+        <figure class="photo" data-src="trait-age.jpg" data-shot="同一片不同天的對照，同角度、同光線" data-alt="同一片材料在不同天的樣子"></figure>
+        <h3>會老</h3><p>塑膠袋努力維持原樣，這片材料每天都有一點不同。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5 失敗的樣本 -->
+<section class="mold">
+  <figure class="photo" data-src="mold-01.jpg" data-shot="發霉樣本全貌，隔著夾鏈袋拍" data-alt="夾鏈袋裡長了霉點的碎片"></figure>
+  <div class="wrap">
+    <h2>這一片發霉了</h2>
+    <p>12 月 22 日，其中一份樣本長出了深灰綠色的圓點，每顆 2 到 5 毫米，散布在整片材料上。材料本身還是透明的，已經裂成幾塊帶尖角的碎片。</p>
+    <p>洋菜本來就是實驗室拿來養微生物的東西。只要乾得不夠快，別的生命就會先搬進來。</p>
+    <figure class="photo" data-src="mold-02.jpg" data-shot="霉點近拍，隔著夾鏈袋拍" data-alt="深灰綠色圓形霉點近照"></figure>
+    <p>我把它裝進夾鏈袋，留了下來。</p>
+    <!-- 發霉的樣本不在現場展出時，刪掉下面這一行 -->
+    <p class="note">發霉的樣本請隔著袋子看，不要打開。</p>
+  </div>
+</section>
+
+<!-- 6 適合它的角色 -->
+<section class="roles">
+  <div class="wrap">
+    <h2><span>只陪我們</span><span>一下子的東西</span></h2>
+    <p>它不防水，不能裝熱湯，也撐不起重量。<br>可是很多東西本來就只需要存在一陣子。</p>
+    <ul>
+      <li><h3>小包裝</h3><div><p>包一份種子、一撮茶葉。</p><p class="case">智利設計師 <span lang="es">Margarita Talep</span> 用洋菜和蔬果染料做過包裝，設計成兩到四個月左右分解。</p></div></li>
+      <li><h3>緩衝材</h3><div><p>托住一件要寄出去的東西。</p><p class="case">日本團隊 AMAM 用洋菜做包裝材料，拿下 2016 年 Lexus 設計大獎首獎。</p></div></li>
+      <li><h3>裝飾</h3><div><p>花、扣件、只用一季的飾品。</p><p class="case">來自台灣、住在紐約的宋宜萱，用洋菜和雲母粉編織出會分解的花。</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 接下來 -->
+<section class="next">
+  <div class="wrap">
+    <h2>下一鍋</h2>
+    <p class="large">接下來想知道的事：它在土裡多久會消失、煮回去的第二輪會變成什麼樣子、怎樣才能讓它老得慢一點。</p>
+    <p>再遠一點，我想自己養藻，做出每天用得到的器物。</p>
+  </div>
+</section>
+</main>
+
+<!-- 8 展覽資訊 -->
+<footer>
+  <div class="wrap">
+    <dl>
+      <div><dt>作品</dt><dd>會老的海藻</dd></div>
+      <div class="todo"><dt>作者</dt><dd>【待確認是否公開姓名】</dd></div>
+      <div class="todo"><dt>系所</dt><dd>【待填】</dd></div>
+      <div class="todo"><dt>指導老師</dt><dd>【待填】</dd></div>
+      <div class="todo"><dt>展覽</dt><dd>【待填】</dd></div>
+      <div class="todo"><dt>日期</dt><dd>【待填】</dd></div>
+      <div class="todo"><dt>地點</dt><dd>【待填】</dd></div>
+      <div class="todo"><dt>聯絡</dt><dd>【待填】</dd></div>
+    </dl>
+  </div>
+</footer>
+</body>
+</html>
