@@ -230,3 +230,26 @@ footer a { color: inherit; }
 .deck .refs li li { font-size: .875rem; line-height: 1.5; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ───────── 單色：純白底、全站一個顏色、字不加粗、細框 ───────── */
+:root { --c: #1E32E6; --kraft: #FFFFFF; --page: #FFFFFF; --ink: #1A1A1A; --line: var(--c); --rose: var(--c); }
+h1, h2, h3, b, dt, .name, .stop span, .ring span, .future span, .behind, summary, .show .art p { font-weight: 500; color: var(--c); }
+.sub, .fact, .station, .panels, .tabs button { color: var(--c); }
+.panels p { color: var(--ink); }
+.panels .src { color: #5A5A5A; }
+.fact small { color: var(--ink); }
+s { color: #6B6B6B; }
+.cols > * + *, .problem .cols > * + *, .four > *, .six > *, .deck .cols > * + *, .deck .six > * { border-color: transparent !important; }
+.paged main::after { display: none; }
+.deck main { box-shadow: none; }
+.ring::before { border: 1.5px solid var(--c); }
+.start { background: var(--c); font-weight: 500; }
+.start::after, .next::after { content: "→"; margin-left: .5em; }
+.next { background: var(--page); color: var(--c); border: 1.5px solid var(--c); font-weight: 500; }
+.tabs button[aria-selected="true"] { background: var(--c); border-color: var(--c); color: #fff; font-weight: 500; }
+.station, .deck .station { background: none; border-radius: 0; font-weight: 400; }
+.station[aria-current], .deck .station.lit { font-weight: 500; }
+.deck .station, .deck .station[aria-current], .deck .station.lit { margin: 0 8px 0 0; transition: background .4s ease, color .4s ease; }
+.deck .station[aria-current], .deck .station.lit { background: var(--c); color: #fff; border-radius: 4px; }
+.deck .next { bottom: 4px; box-shadow: none; }
+.deck footer details[open] { bottom: 58px; }
