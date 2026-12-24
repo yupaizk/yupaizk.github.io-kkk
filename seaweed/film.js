@@ -44,7 +44,7 @@ void main(){
     vec2 g=vec2(height(p+vec2(e,0.),s)-h,height(p+vec2(0.,e),s)-h)/e;
     float rim=smoothstep(-.10,0.,d);
     float thick=.55+h*.75+rim*.8;
-    vec3 t=mix(tint[i],tint[i]*vec3(.93,.72,.42),age);
+    vec3 t=mix(tint[i],tint[i]*vec3(.90,.72,.46),age);
     vec3 T=pow(t,vec3(thick));
     float lit=dot(normalize(vec3(-g*.24,1.)),normalize(vec3(-.45,.6,.75)));
     T*=clamp(.66+.42*lit,0.,1.12);
@@ -55,7 +55,7 @@ void main(){
         float r=(.12+.2*hh.y)*mold; float l=length(q-o-.2-.6*hash2(o+3.1))+(fbm(q*5.)-.5)*.16;
         T=mix(T,vec3(.20,.25,.21),smoothstep(r,r*.25,l)*.9); }
     }
-    if(pulse>.001){ float v=fbm(p*1.3+s)*7.; float l=abs(fract(v)-.5); T=mix(T,vec3(.54,.11,.27),smoothstep(.07,.02,l)*pulse*.85*smoothstep(0.,-.12,d)); }
+    if(pulse>.001){ float v=fbm(p*1.3+s)*7.; float l=abs(fract(v)-.5); T=mix(T,vec3(.06,.34,.24),smoothstep(.07,.02,l)*pulse*.85*smoothstep(0.,-.12,d)); }
     col*=mix(vec3(1.),clamp(T,0.,1.),m);
   }
   gl_FragColor=vec4(col,1.);
