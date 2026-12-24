@@ -15,19 +15,18 @@
 
   var AMBER = [.93, .84, .64], PALE = [.96, .92, .78];
 
-  /* 地圖：島是一片石花膜。進場時從乾皺攤平，之後像呼吸一樣慢慢起伏 */
+  /* 地圖：島是一片石花膜。膜不動，只有光很慢地掃過表面（約 24 秒一個來回） */
   var isle = new Film($('hero-film'), [{ seed: 3.1, tint: [.93, .86, .68] }]);
-  var born = 0;
+  isle.state.wrinkle = .24;
   function place() { Object.assign(isle.films[0], upright.matches ? { x: .535, y: .6, r: .425 } : { x: .602, y: .487, r: .445 }); isle.draw(); }
-  function breathe() {
-    var t = (performance.now() - born) / 1000;
-    isle.state.wrinkle = still ? .25 : .17 - .1 * Math.cos(t / 2.6) + .85 * Math.exp(-t / .9);
-    isle.films[0].rot = still ? 0 : .05 * Math.sin(t / 6);
-    isle.draw();
-  }
   place();
   upright.addEventListener('change', place);
-  if (!still) setInterval(function () { if (page === 0 && !document.hidden) breathe(); }, 45);
+  if (!still) setInterval(function () {
+    if (page !== 0 || document.hidden) return;
+    var a = performance.now() / 24000 * 2 * Math.PI;
+    isle.light = [-.62 * Math.cos(a), .52 + .12 * Math.sin(a)];
+    isle.draw();
+  }, 33);
 
   /* 特性 */
   var s = function (o) { return Object.assign({ wrinkle: 0, age: 0, mold: 0, crack: 0, melt: 0, pulse: 0 }, o); };
@@ -98,7 +97,6 @@
   });
 
   /* 換頁 */
-  var chart = document.querySelector('.chart'), diving;
   var IDLE = Number(new URLSearchParams(location.search).get('idle')) || 90;  // 沒人操作幾秒後回到地圖
   var NAMES = ['地圖', '生物材料', '塑膠', '熬膠', '個性', '成果', '展覽實驗', '計畫', '產品', '世界', '結語'];
   var pages = [].slice.call(document.querySelectorAll('main > section'));
@@ -125,12 +123,10 @@
   document.body.append(nav);
 
   function go(i) {
-    clearTimeout(diving); chart.classList.remove('dive');
     page = i;
     pages[i].scrollTop = 0;
     pages.forEach(function (p, n) { p.classList.toggle('on', n === i); });
     chapters.forEach(function (c, n) { if (n === i) c.setAttribute('aria-current', 'page'); else c.removeAttribute('aria-current'); });
-    if (i === 0) { born = performance.now(); breathe(); }
     next.textContent = i === 0 ? '出發' : i === pages.length - 1 ? '再走一次' : '下一站';
     var d = document.querySelector('details'); if (d) d.open = false;
   }
@@ -138,13 +134,7 @@
   document.querySelectorAll('.stop').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      var n = Number(a.dataset.go);
-      if (still) return go(n);
-      /* 先往那一站靠近，再翻頁 */
-      chart.style.transformOrigin = a.dataset.x * 100 + '% ' + a.dataset.y * 100 + '%';
-      chart.classList.add('dive');
-      clearTimeout(diving);
-      diving = setTimeout(function () { go(n); }, 420);
+      go(Number(a.dataset.go));
     });
   });
 

@@ -45,11 +45,10 @@ def world(m):
     for i, st in enumerate(m['stops']): pts += m['extra'].get(i, []) + [st[:2]]
     k = m['font']; route = smooth(pts); back = smooth(m['back'])
     s = f'<path class="way" pathLength="1" d="{route}"/><path class="way back" d="{back}"/>'
-    s += f'<circle class="drop" r="{k * .24:.1f}"><animateMotion dur="26s" repeatCount="indefinite" path="{route}L{back[1:]}"/></circle>'
     for i, ((x, y, a, dx, dy), t) in enumerate(zip(m['stops'], NAMES), 1):
         w = len(t) * k + k * 1.2; l = {'c': x - w / 2, 's': x + dx, 'e': x + dx - w}[a]
         x0, x1 = min(l, x - 14) - 8, max(l + w, x + 14) + 8; y0, y1 = min(y - 20, y + dy - k - 6), max(y + 20, y + dy + 12)
-        s += f'<a class="stop" style="--i:{i}" href="#s{i}" data-go="{i}" data-x="{x / m["size"][0]:.3f}" data-y="{y / m["size"][1]:.3f}" aria-label="第 {i} 站，{t}"><rect x="{x0:.0f}" y="{y0:.0f}" width="{x1 - x0:.0f}" height="{y1 - y0:.0f}" fill="transparent"/><circle class="dot" cx="{x}" cy="{y}" r="{k * .29:.1f}"/><text class="n" x="{l:.0f}" y="{y + dy}">{i}</text><text class="t" x="{l + k:.0f}" y="{y + dy}">{t}</text></a>'
+        s += f'<a class="stop" href="#s{i}" data-go="{i}" aria-label="第 {i} 站，{t}"><rect x="{x0:.0f}" y="{y0:.0f}" width="{x1 - x0:.0f}" height="{y1 - y0:.0f}" fill="transparent"/><circle class="dot" cx="{x}" cy="{y}" r="{k * .29:.1f}"/><text class="n" x="{l:.0f}" y="{y + dy}">{i}</text><text class="t" x="{l + k:.0f}" y="{y + dy}">{t}</text></a>'
     return s
 
 art = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{obj()}</defs></svg>'

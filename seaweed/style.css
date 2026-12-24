@@ -57,20 +57,14 @@ svg path { stroke-linejoin: round; stroke-linecap: round; }
   .map.tall { display: block; }
 }
 .way { fill: none; stroke: var(--ink); stroke-width: 1.2; }
-.back { stroke-dasharray: 2 7; animation: flow 1.4s linear infinite; }
+.back { stroke-dasharray: 2 7; }
 .dot { fill: var(--ink); transition: r .2s; }
-.drop { fill: #B98A34; }
 .stop { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .stop:hover .dot, .stop:active .dot, .stop:focus-visible .dot { r: 10px; }
 .stop:focus-visible { outline: none; }
 .stop:focus-visible .t { text-decoration: underline; text-underline-offset: 6px; }
-/* 進場：路線畫出來，站點一個一個出現 */
-.on .way:not(.back) { stroke-dasharray: 1; animation: trace 2.6s ease-in-out both; }
-.on .stop { animation: page .5s calc(var(--i) * .25s) both; }
-.on .drop { animation: page .6s 2.8s both; }
-.chart.dive { transform: scale(2.2); opacity: 0; transition: transform .45s ease-in, opacity .4s ease-in; }
-@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes flow { to { stroke-dashoffset: -9; } }
+/* 進場：膜先出現，路線和站名再一起淡入 */
+.on .map:not(.words) { animation: page 1.2s .5s ease-out both; }
 
 /* ── 生物材料 ── */
 .big { font-weight: 500; font-size: clamp(1.5rem, 4vw, 2.5rem); line-height: 1.45; color: var(--moss); max-width: 15em; }
@@ -176,7 +170,7 @@ footer a { color: inherit; }
 .paged body { position: fixed; inset: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
 .paged main > section { position: absolute; inset: 0 0 var(--nav); margin: 0; padding: 36px var(--m) 40px; overflow: hidden auto; display: none; background: var(--paper); }
 .paged main > .vision { background: var(--ink); }
-.paged main > section.on { display: block; animation: page .4s ease; }
+.paged main > section.on { display: block; animation: page .7s ease-out; }
 @keyframes page { from { opacity: 0; } }
 .paged main > .hero { padding: 0; overflow: hidden; }
 .paged main > .hero.on { display: grid; place-items: center; }
@@ -295,4 +289,4 @@ footer a { color: inherit; }
 @media (min-width: 800px) {
   .versus, .types { grid-template-columns: 1fr 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } .drop { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
