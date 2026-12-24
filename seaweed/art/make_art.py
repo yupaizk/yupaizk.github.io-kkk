@@ -42,7 +42,7 @@ def world():
     return s
 
 art = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{obj()}</defs></svg>'
-words = '<svg class="map words" viewBox="0 0 1080 720" aria-hidden="true"><text class="ttl" x="30" y="176">石花菜</text><text class="sub" x="40" y="236">不只是石花凍</text></svg>'
+words = '<svg class="map words" viewBox="0 0 1080 720" aria-hidden="true"><text class="ttl" x="32" y="122">Shihua</text><text class="ttl" x="32" y="226">Plasticity</text><text class="sub" x="38" y="282">石花菜，不只是石花凍</text></svg>'
 route = f'<svg class="map" viewBox="0 0 1080 720" role="group" aria-label="石花菜的旅程地圖，共八站">{world()}</svg>'
 
 f = pathlib.Path(__file__).resolve().parent.parent / 'index.html'
