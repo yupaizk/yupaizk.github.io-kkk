@@ -40,21 +40,37 @@ svg path { stroke-linejoin: round; stroke-linecap: round; }
 .photo.missing b { display: block; }
 
 /* ── 地圖 ── */
-.hero { padding: 0; overflow-x: auto; overflow-y: hidden; }
-.chart { position: relative; width: max(100%, 860px); aspect-ratio: 3 / 2; }
+.hero { padding: 0; overflow: hidden; }
+.chart { position: relative; width: 100%; aspect-ratio: 3 / 2; }
 .chart > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .map text { fill: var(--ink); }
 .ttl { font-size: 112px; font-weight: 700; letter-spacing: -.035em; }
 .sub { font-size: 25px; font-weight: 400; letter-spacing: .04em; }
+.t, .n { font-size: 21px; font-weight: 500; }
+.n { font-weight: 300; }
+.tall .ttl { font-size: 64px; }
+.tall .sub, .tall .t, .tall .n { font-size: 17px; }
+.map.tall { display: none; }
+@media (orientation: portrait) {
+  .chart { aspect-ratio: 39 / 66; }
+  .map.wide { display: none; }
+  .map.tall { display: block; }
+}
 .way { fill: none; stroke: var(--ink); stroke-width: 1.2; }
-.back { stroke-dasharray: 2 7; }
+.back { stroke-dasharray: 2 7; animation: flow 1.4s linear infinite; }
 .dot { fill: var(--ink); transition: r .2s; }
-.t { font-size: 21px; font-weight: 500; }
-.n { font-size: 21px; font-weight: 300; }
+.drop { fill: #B98A34; }
 .stop { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .stop:hover .dot, .stop:active .dot, .stop:focus-visible .dot { r: 10px; }
 .stop:focus-visible { outline: none; }
 .stop:focus-visible .t { text-decoration: underline; text-underline-offset: 6px; }
+/* 進場：路線畫出來，站點一個一個出現 */
+.on .way:not(.back) { stroke-dasharray: 1; animation: trace 2.6s ease-in-out both; }
+.on .stop { animation: page .5s calc(var(--i) * .25s) both; }
+.on .drop { animation: page .6s 2.8s both; }
+.chart.dive { transform: scale(2.2); opacity: 0; transition: transform .45s ease-in, opacity .4s ease-in; }
+@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes flow { to { stroke-dashoffset: -9; } }
 
 /* ── 生物材料 ── */
 .big { font-weight: 500; font-size: clamp(1.5rem, 4vw, 2.5rem); line-height: 1.45; color: var(--moss); max-width: 15em; }
@@ -108,7 +124,15 @@ dt { font-weight: 500; }
 .case { margin-top: .4em; font-size: .9375rem; line-height: 1.6; color: var(--moss); }
 .cannot { margin-top: 56px; padding: 24px 28px; background: var(--grey); }
 
-/* ── 實測 ── */
+/* ── 展覽實驗（留空） ── */
+.blank { width: min(70vw, 340px); aspect-ratio: 1; margin: 40px auto; border-radius: 50%; border: 1.3px dashed var(--ink); }
+.show:has(.ready) .blank { display: none; }
+
+/* ── 目前的成果 ── */
+.tests b { font-weight: 700; display: block; }
+.forms { display: block; width: 100%; max-width: 300px; margin: 16px 0; }
+.forms circle { fill: var(--amber); }
+.forms path { fill: none; stroke: #C2A26A; stroke-width: 5; }
 .tests article { margin-top: 48px; }
 .dots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; max-width: 420px; }
 .dots li { aspect-ratio: 1; border-radius: 50%; background: var(--c); display: grid; place-items: center; font-weight: 500; }
@@ -141,32 +165,48 @@ dt { font-weight: 500; }
 .last p { font-weight: 700; font-size: clamp(2rem, 6.4vw, 4.5rem); line-height: 1.35; max-width: none; }
 .last p + p { color: var(--moss); }
 footer { padding-bottom: 32px; }
-footer dl > div { display: grid; grid-template-columns: 6rem 1fr; padding-block: 4px; }
+footer dl > div { display: grid; grid-template-columns: 8rem 1fr; padding-block: 4px; }
 summary { min-height: 44px; display: flex; align-items: center; font-weight: 500; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 footer li { padding-block: 4px; font-size: .9375rem; }
 footer a { color: inherit; }
 
-/* ───────── 展場模式：橫式平板與桌機，一頁一個畫面（script.js 加上 .deck） ───────── */
-.deck, .deck body { height: 100%; overflow: hidden; }
-.deck body { position: fixed; inset: 0; font-size: 1.125rem; line-height: 1.65; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
-.deck { --m: 44px; --nav: 64px; }
-.deck main > section { position: absolute; inset: 0 0 var(--nav); margin: 0; padding: 40px var(--m) 32px; overflow: hidden; display: none; background: var(--paper); }
-.deck main > .vision { background: var(--ink); }
-.deck main > section.on { display: grid; animation: page .4s ease; }
+/* ───────── 換頁：一次只看一站（script.js 加上 .paged） ───────── */
+.paged, .paged body { height: 100%; overflow: hidden; }
+.paged { --nav: 60px; }
+.paged body { position: fixed; inset: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.paged main > section { position: absolute; inset: 0 0 var(--nav); margin: 0; padding: 36px var(--m) 40px; overflow: hidden auto; display: none; background: var(--paper); }
+.paged main > .vision { background: var(--ink); }
+.paged main > section.on { display: block; animation: page .4s ease; }
 @keyframes page { from { opacity: 0; } }
-.deck h2 { font-size: min(3.5rem, 8.4vh); margin-bottom: 0; }
-
-.deck .deck-nav { position: absolute; inset: auto 0 0; height: var(--nav); display: flex; padding-left: 34px; background: var(--paper); }
+.paged main > .hero { padding: 0; overflow: hidden; }
+.paged main > .hero.on { display: grid; place-items: center; }
+.paged .chart { width: auto; height: 100%; max-width: 100%; }
+.paged .last { margin-top: 12vh; }
+.paged .deck-nav { position: absolute; inset: auto 0 0; height: var(--nav); display: flex; padding-left: calc(var(--m) - 10px); background: var(--paper); }
 .route { flex: 1; display: flex; justify-content: space-between; margin-right: 24px; }
 .station { padding: 0 10px; border: 0; background: none; font-size: 1rem; white-space: nowrap; color: var(--moss); position: relative; }
 .station::before { content: ""; position: absolute; top: 0; left: 10px; right: 10px; height: 1px; background: #C9CDC6; }
 .station[aria-current] { color: var(--ink); font-weight: 700; }
 .station[aria-current]::before { height: 4px; background: var(--ink); }
-.next { flex: none; width: 148px; border: 0; background: var(--ink); color: #fff; font-size: 1.125rem; font-weight: 500; }
+.next { flex: none; width: 132px; border: 0; background: var(--ink); color: #fff; font-size: 1.125rem; font-weight: 500; }
 .next:focus-visible, .station:focus-visible { outline-offset: -5px; }
+/* 可能的產品：點物件名稱，一次看一個 */
+.paged .object-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 14px; margin-bottom: 16px; }
+.paged .swaps { display: block; }
+.paged .swaps li { display: none; }
+.paged .swaps li.on { display: block; }
+.paged .cannot { margin-top: 28px; }
+/* 直式：底部只留「地圖」和目前這一站 */
+.paged:not(.deck) .route { justify-content: flex-start; gap: 12px; }
+.paged:not(.deck) .station:not(:first-child, [aria-current]) { display: none; }
 
-.deck main > .hero { padding: 0; place-items: center; }
-.deck .chart { width: auto; height: 100%; max-width: 100%; }
+/* ───────── iPad 橫式與桌機的排版（.deck） ───────── */
+.deck body { font-size: 1.125rem; line-height: 1.65; }
+.deck { --m: 44px; --nav: 64px; }
+.deck main > section { padding: 40px var(--m) 32px; overflow: hidden; }
+.deck main > section.on { display: grid; }
+.deck .next { width: 148px; }
+.deck h2 { font-size: min(3.5rem, 8.4vh); margin-bottom: 0; }
 
 .deck .what { grid-template: auto auto 1fr auto / 1fr; gap: 12px; }
 .deck .big { font-size: 1.75rem; max-width: none; }
@@ -204,10 +244,10 @@ footer a { color: inherit; }
 
 .deck .swap { grid-template: auto 1fr auto / 210px 1fr; gap: 14px 28px; }
 .deck .swap h2 { grid-area: 1 / 1 / 2 / 3; }
-.deck .object-tabs { grid-area: 2 / 1; display: grid; gap: 8px; }
+.deck .object-tabs { grid-area: 2 / 1; grid-template-columns: 1fr; gap: 8px; margin: 0; }
 .object-tabs button { min-height: 44px; }
-.deck .swaps { grid-area: 2 / 2; display: block; min-height: 0; }
-.deck .swaps li { display: none; height: 100%; }
+.deck .swaps { grid-area: 2 / 2; min-height: 0; }
+.deck .swaps li { height: 100%; }
 .deck .swaps li.on { display: grid; grid-template: 1fr auto auto auto / 1fr; }
 .deck .pair { min-height: 0; margin: 0 0 10px; }
 .deck .pair svg { height: 100%; min-height: 0; padding: 8px; }
@@ -220,14 +260,19 @@ footer a { color: inherit; }
 .deck .cannot h3 { font-size: 1.125rem; white-space: nowrap; }
 .deck .cannot p { max-width: none; }
 
-.deck .tests { grid-template: auto auto 1fr / repeat(3, 1fr); column-gap: 36px; }
+.deck .tests { grid-template: auto auto 1fr / repeat(4, 1fr); column-gap: 28px; }
 .deck .tests h2, .deck .tests > p { grid-column: 1 / -1; }
 .deck .tests > p { margin-top: 8px; max-width: none; }
-.deck .tests article { margin-top: 22px; }
-.deck .tests .dots { height: 150px; align-items: center; margin: 8px 0; }
-.deck .mold-stage { height: 158px; margin: 0 0 8px; }
-.deck .tests .photo.ready, .deck .tests .photo.missing { margin-top: 8px; height: 110px; aspect-ratio: auto; overflow: hidden; }
+.deck .tests article { margin-top: 4vh; padding-top: 14px; border-top: 1px solid var(--ink); font-size: 1.0625rem; }
+.deck .tests h3 { font-size: 1.3125rem; }
+.deck .tests .dots, .deck .forms { height: 104px; align-items: center; margin: 12px 0; gap: 8px; }
+.deck .mold-stage { height: 104px; margin: 12px 0; }
+.deck .tests .photo.ready, .deck .tests .photo.missing { margin-top: 10px; height: 130px; aspect-ratio: auto; overflow: hidden; }
 .deck .tests .photo img { height: 100%; object-fit: cover; }
+
+.deck .show { grid-template: 1fr auto / 1fr 1fr; gap: 0 40px; }
+.deck .show > p { grid-area: 2 / 1; }
+.deck .show .blank, .deck .show .photo.ready { grid-area: 1 / 2 / 3 / 3; margin: 0; place-self: center; width: min(40vw, 62vh); }
 
 .deck .vision { grid-template: auto 1fr / 1fr 400px; column-gap: 32px; }
 .deck .vision .loop { grid-area: 1 / 2 / 3 / 3; align-self: end; }
@@ -250,4 +295,4 @@ footer a { color: inherit; }
 @media (min-width: 800px) {
   .versus, .types { grid-template-columns: 1fr 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } .drop { display: none; } }

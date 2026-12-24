@@ -28,22 +28,34 @@ def obj():
     o['plinth'] = shape(rect(32, 60, 56, 58), F, S) + shape([(22, 50), (98, 50), (98, 60), (22, 60)], H, S) + shape(ell(60, 32, 18, 16, 9), H, S, True) + line([(52, 32), (60, 27), (68, 33)], S, True) + line([(44, 80), (76, 80)], S) + line([(44, 92), (68, 92)], S)
     return ''.join(f'<g id="o-{k}">{v}</g>' for k, v in o.items())
 
-# ── 地圖 1080 × 720：底下的島是 WebGL 薄膜，這裡只畫路線和站名 ──
-STOPS = [(132, 486, '什麼是生物材料', 'c', 0, 38), (424, 440, '熬成一鍋膠', 's', 20, 12), (508, 300, '它的個性', 's', 20, 7), (652, 186, '塑膠的問題', 'c', 0, -22),
-         (786, 296, '可以替代什麼', 's', 20, 7), (782, 448, '我正在測', 's', 20, 7), (626, 520, '幫助世界', 'e', -20, 7), (900, 654, '接下來', 's', 20, 7)]
-def world():
-    p = [(x, y) for x, y, *_ in STOPS]
-    route = p[:1] + [(280, 500)] + p[1:7] + [(720, 622)] + p[7:]
-    s = f'<path class="way" d="{smooth(route)}"/><path class="way back" d="{smooth([(880, 664), (640, 700), (360, 690), (180, 620), (134, 550)])}"/>'
-    for i, (x, y, t, a, dx, dy) in enumerate(STOPS, 1):
-        w = len(t) * 21 + 26; l = {'c': x - w / 2, 's': x + dx, 'e': x + dx - w}[a]
-        x0, x1 = min(l, x - 14) - 10, max(l + w, x + 14) + 10; y0, y1 = min(y - 24, y + dy - 34), max(y + 24, y + dy + 18)
-        s += f'<a class="stop" href="#s{i}" data-go="{i}" aria-label="第 {i} 站，{t}"><rect x="{x0:.0f}" y="{y0}" width="{x1 - x0:.0f}" height="{y1 - y0}" fill="transparent"/><circle class="dot" cx="{x}" cy="{y}" r="6"/><text class="n" x="{l:.0f}" y="{y + dy}">{i}</text><text class="t" x="{l + 22:.0f}" y="{y + dy}">{t}</text></a>'
+# ── 地圖：底下的島是 WebGL 薄膜，這裡只畫路線和站名 ──
+NAMES = ['什麼是生物材料', '塑膠的問題', '熬成一鍋膠', '它的個性', '目前的成果', '展覽實驗', '接下來的計畫', '可能的產品', '幫助世界']
+# 每站：x, y, 文字靠齊（s 右邊、e 左邊、c 置中）, dx, dy
+WIDE = dict(size=(1080, 720), font=21, cls='wide',
+    stops=[(132, 486, 'c', 0, 38), (424, 440, 's', 20, 12), (508, 312, 's', 20, 7), (652, 186, 'c', 0, -22), (786, 278, 's', 20, 7), (806, 392, 's', 20, 7), (700, 478, 's', 20, 14), (560, 548, 'e', -20, 7), (900, 654, 's', 20, 7)],
+    extra={1: [(280, 500)], 8: [(700, 640)]}, back=[(880, 664), (640, 702), (360, 692), (180, 620), (134, 552)],
+    words=[('ttl', 32, 122, 'Shihua'), ('ttl', 32, 226, 'Plasticity'), ('sub', 38, 282, '石花菜，不只是石花凍')])
+TALL = dict(size=(390, 660), font=17, cls='tall',
+    stops=[(46, 212, 's', 14, 6), (118, 284, 's', 14, -4), (232, 322, 's', 14, 4), (190, 366, 'e', -14, 6), (222, 408, 's', 14, 6), (156, 442, 'e', -14, 6), (204, 488, 's', 14, 6), (128, 528, 's', 14, 6), (86, 606, 's', 14, 6)],
+    extra={}, back=[(74, 604), (22, 520), (16, 380), (30, 270), (42, 226)],
+    words=[('ttl', 18, 68, 'Shihua'), ('ttl', 18, 126, 'Plasticity'), ('sub', 22, 160, '石花菜，不只是石花凍')])
+
+def world(m):
+    pts = []
+    for i, st in enumerate(m['stops']): pts += m['extra'].get(i, []) + [st[:2]]
+    k = m['font']; route = smooth(pts); back = smooth(m['back'])
+    s = f'<path class="way" pathLength="1" d="{route}"/><path class="way back" d="{back}"/>'
+    s += f'<circle class="drop" r="{k * .24:.1f}"><animateMotion dur="26s" repeatCount="indefinite" path="{route}L{back[1:]}"/></circle>'
+    for i, ((x, y, a, dx, dy), t) in enumerate(zip(m['stops'], NAMES), 1):
+        w = len(t) * k + k * 1.2; l = {'c': x - w / 2, 's': x + dx, 'e': x + dx - w}[a]
+        x0, x1 = min(l, x - 14) - 8, max(l + w, x + 14) + 8; y0, y1 = min(y - 20, y + dy - k - 6), max(y + 20, y + dy + 12)
+        s += f'<a class="stop" style="--i:{i}" href="#s{i}" data-go="{i}" data-x="{x / m["size"][0]:.3f}" data-y="{y / m["size"][1]:.3f}" aria-label="第 {i} 站，{t}"><rect x="{x0:.0f}" y="{y0:.0f}" width="{x1 - x0:.0f}" height="{y1 - y0:.0f}" fill="transparent"/><circle class="dot" cx="{x}" cy="{y}" r="{k * .29:.1f}"/><text class="n" x="{l:.0f}" y="{y + dy}">{i}</text><text class="t" x="{l + k:.0f}" y="{y + dy}">{t}</text></a>'
     return s
 
 art = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{obj()}</defs></svg>'
-words = '<svg class="map words" viewBox="0 0 1080 720" aria-hidden="true"><text class="ttl" x="32" y="122">Shihua</text><text class="ttl" x="32" y="226">Plasticity</text><text class="sub" x="38" y="282">石花菜，不只是石花凍</text></svg>'
-route = f'<svg class="map" viewBox="0 0 1080 720" role="group" aria-label="石花菜的旅程地圖，共八站">{world()}</svg>'
+def svg(m, body, attr): return f'<svg class="map {m["cls"]}" viewBox="0 0 {m["size"][0]} {m["size"][1]}" {attr}>{body}</svg>'
+words = ''.join(svg(m, ''.join(f'<text class="{c}" x="{x}" y="{y}">{t}</text>' for c, x, y, t in m['words']), 'aria-hidden="true"') for m in (WIDE, TALL))
+route = ''.join(svg(m, world(m), 'role="group" aria-label="石花菜的旅程地圖，共九站"') for m in (WIDE, TALL))
 
 f = pathlib.Path(__file__).resolve().parent.parent / 'index.html'
 h = f.read_text()
