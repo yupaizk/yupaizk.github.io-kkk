@@ -78,8 +78,8 @@
   });
 
   /* 換頁 */
-  var IDLE = Number(new URLSearchParams(location.search).get('idle')) || 90;  // 沒人操作幾秒後回到地圖
-  var NAMES = ['地圖', '材料', '塑膠', '熬膠', '個性', '成果', '實驗', '計畫', '產品', '世界', '關於'];
+  var IDLE = Number(new URLSearchParams(location.search).get('idle')) || 90;  // 沒人操作幾秒後回到首頁
+  var NAMES = ['首頁', '材料', '塑膠', '熬膠', '個性', '成果', '實驗', '計畫', '產品', '世界', '關於'];
   var pages = [].slice.call(document.querySelectorAll('main > section'));
   var page = 0;
   function button(cls, text, fn) {
@@ -94,7 +94,7 @@
   var line = document.createElement('div');
   line.className = 'route';
   var chapters = pages.map(function (p, i) {
-    var b = button('station', '', function () { go(i); });
+    var b = button('station', '', function () { go(i === page ? 0 : i); });  // 再按一次目前的書籤就回首頁
     b.textContent = NAMES[i];
     line.appendChild(b);
     return b;
@@ -103,21 +103,33 @@
   nav.append(line, next);
   document.body.append(nav);
 
+  /* 首頁：插畫輪播，對應的書籤同步亮燈 */
+  var stops = [].slice.call(document.querySelectorAll('.stop')), now = 0;
+  function light(n) {
+    now = Math.max(n, 0);
+    stops.forEach(function (a, k) { a.classList.toggle('now', k === now); chapters[k + 1].classList.toggle('lit', k === n); });
+  }
+  setInterval(function () { if (page === 0 && !document.hidden) light((now + 1) % stops.length); }, 2800);
+
   function go(i) {
     page = i;
+    root.classList.toggle('home', i === 0);
+    light(i === 0 ? 0 : -1);
     pages[i].scrollTop = 0;
     pages.forEach(function (p, n) { p.classList.toggle('on', n === i); });
     chapters.forEach(function (c, n) { if (n === i) c.setAttribute('aria-current', 'page'); else c.removeAttribute('aria-current'); });
-    next.textContent = i === 0 ? '開始' : i === pages.length - 1 ? '回地圖' : '下一頁';
+    next.textContent = i === pages.length - 1 ? '回首頁' : '下一頁';
     var d = document.querySelector('details'); if (d) d.open = false;
   }
   go(0);
-  document.querySelectorAll('.stop').forEach(function (a) {
+  stops.forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       go(Number(a.dataset.go));
     });
   });
+
+  document.querySelector('.start').addEventListener('click', function () { go(1); });
 
   document.addEventListener('keydown', function (e) {
     if (e.target.getAttribute('role') === 'tab') return;
@@ -136,7 +148,7 @@
     if (dx > 0 && page > 0) go(page - 1);
   }, { passive: true });
 
-  /* 閒置：回到地圖 */
+  /* 閒置：回到首頁 */
   var last = Date.now();
   ['pointerdown', 'pointermove', 'keydown'].forEach(function (n) { document.addEventListener(n, function () { last = Date.now(); }, { passive: true }); });
   setInterval(function () {

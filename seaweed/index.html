@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shihua Plasticity｜石花菜生物材料</title>
-<meta name="claude:search" content="石花菜生物材料的展覽互動頁，像一本圖鑑，用一張海與陸地的地圖串起九站，包含目前的可塑性實驗成果和接下來的裝置計畫。點地圖上的站進入各頁，可以點選材料特性看薄膜變化、比較塑膠物件換成石花菜的樣子。">
+<meta name="claude:search" content="石花菜生物材料的展覽互動頁，像一本圖鑑，首頁輪播九站的插畫，包含目前的可塑性實驗成果和接下來的裝置計畫。點插畫或右側書籤進入各頁，可以點選材料特性看薄膜變化、比較塑膠物件換成石花菜的樣子。">
 <meta name="description" content="石花菜作為生物材料的可塑性實驗、短期成果與計畫">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17,11 +17,11 @@
 <meta property="og:url" content="https://yupaizk.github.io/yupaizk.github.io-kkk/seaweed/">
 <meta property="og:image" content="https://yupaizk.github.io/yupaizk.github.io-kkk/seaweed/images/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Ccircle fill='%23B25462' cx='4' cy='4' r='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
-<script src="film.js" defer></script>
-<script src="script.js" defer></script>
+<script src="film.js?v=2" defer></script>
+<script src="script.js?v=2" defer></script>
 </head>
 <body>
 <!--
@@ -31,21 +31,21 @@
 -->
 <main>
 <section class="hero" id="s0">
-  <div class="chart">
-    <picture class="ground"><source media="(orientation: portrait)" srcset="images/art/map-tall.webp"><img src="images/art/map-wide.webp" width="1734" height="1190" alt=""></picture>
+  <div class="title">
     <h1 lang="en">Shihua<br>Plasticity</h1>
     <p class="sub">石花菜的可塑性實驗</p>
-    <svg class="way wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12 66C14.7 68.8 23.0 83.8 28.0 83.0C33.0 82.2 36.7 68.2 42.0 61.0C47.3 53.8 54.7 45.7 60.0 40.0C65.3 34.3 69.2 28.5 74.0 27.0C78.8 25.5 87.0 25.8 89.0 31.0C91.0 36.2 89.8 52.8 86.0 58.0C82.2 63.2 67.3 57.8 66.0 62.0C64.7 66.2 76.0 79.5 78.0 83.0"/></svg>
-    <svg class="way tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18 37C23.3 37.0 39.3 37.0 50.0 37.0C60.7 37.0 76.7 33.5 82.0 37.0C87.3 40.5 87.3 54.5 82.0 58.0C76.7 61.5 60.7 58.0 50.0 58.0C39.3 58.0 23.2 54.3 18.0 58.0C12.8 61.7 13.7 76.3 19.0 80.0C24.3 83.7 39.5 80.0 50.0 80.0C60.5 80.0 76.7 80.0 82.0 80.0"/></svg>
-    <a class="stop" href="#s1" data-go="1" style="--x:12%;--y:66%;--X:18%;--Y:37%"><img src="images/art/weed.webp" width="520" height="520" alt=""><span><i>1</i>生物材料</span></a>
-    <a class="stop" href="#s2" data-go="2" style="--x:28%;--y:83%;--X:50%;--Y:37%"><img src="images/art/bottle.webp" width="520" height="520" alt=""><span><i>2</i>塑膠的問題</span></a>
-    <a class="stop" href="#s3" data-go="3" style="--x:42%;--y:61%;--X:82%;--Y:37%"><img src="images/art/pot.webp" width="520" height="520" alt=""><span><i>3</i>熬成一鍋膠</span></a>
-    <a class="stop" href="#s4" data-go="4" style="--x:60%;--y:40%;--X:82%;--Y:58%"><img src="images/art/film.webp" width="520" height="520" alt=""><span><i>4</i>它的個性</span></a>
-    <a class="stop" href="#s5" data-go="5" style="--x:74%;--y:27%;--X:50%;--Y:58%"><img src="images/art/samples.webp" width="520" height="520" alt=""><span><i>5</i>目前的成果</span></a>
-    <a class="stop" href="#s6" data-go="6" style="--x:89%;--y:31%;--X:18%;--Y:58%"><img src="images/art/dish.webp" width="520" height="520" alt=""><span><i>6</i>展覽實驗</span></a>
-    <a class="stop" href="#s7" data-go="7" style="--x:86%;--y:58%;--X:19%;--Y:80%"><img src="images/art/machine.webp" width="858" height="598" alt=""><span><i>7</i>接下來的計畫</span></a>
-    <a class="stop" href="#s8" data-go="8" style="--x:67%;--y:65%;--X:50%;--Y:80%"><img src="images/art/pouch.webp" width="520" height="520" alt=""><span><i>8</i>可能的產品</span></a>
-    <a class="stop" href="#s9" data-go="9" style="--x:78%;--y:83%;--X:82%;--Y:80%"><img src="images/art/sprout.webp" width="520" height="520" alt=""><span><i>9</i>幫助世界</span></a>
+    <button type="button" class="start">開始</button>
+  </div>
+  <div class="reel">
+    <a class="stop" href="#s1" data-go="1"><img src="images/art/weed.webp" width="520" height="520" alt=""><span>生物材料</span></a>
+    <a class="stop" href="#s2" data-go="2"><img src="images/art/bottle.webp" width="520" height="520" alt=""><span>塑膠的問題</span></a>
+    <a class="stop" href="#s3" data-go="3"><img src="images/art/pot.webp" width="520" height="520" alt=""><span>熬成一鍋膠</span></a>
+    <a class="stop" href="#s4" data-go="4"><img src="images/art/film.webp" width="520" height="520" alt=""><span>它的個性</span></a>
+    <a class="stop" href="#s5" data-go="5"><img src="images/art/samples.webp" width="520" height="520" alt=""><span>目前的成果</span></a>
+    <a class="stop" href="#s6" data-go="6"><img src="images/art/dish.webp" width="520" height="520" alt=""><span>展覽實驗</span></a>
+    <a class="stop" href="#s7" data-go="7"><img src="images/art/machine.webp" width="858" height="598" alt=""><span>接下來的計畫</span></a>
+    <a class="stop" href="#s8" data-go="8"><img src="images/art/pouch.webp" width="520" height="520" alt=""><span>可能的產品</span></a>
+    <a class="stop" href="#s9" data-go="9"><img src="images/art/sprout.webp" width="520" height="520" alt=""><span>幫助世界</span></a>
   </div>
 </section>
 

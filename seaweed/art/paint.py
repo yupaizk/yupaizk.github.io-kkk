@@ -167,19 +167,9 @@ def samples():
     for x, y, c, e, q in [(60, 64, CREAM, CREAM2, 1), (138, 74, AGAR, AGAR2, 5), (92, 138, AGAR2, AGAR3, 3)]: film_on(s, x, y, 45, c, e, q)
     s.save('samples')
 
-# ── 地圖底圖：海、陸地、山，各一塊 ──
-def scene(name, w, h, sea, land, hills, k):
-    s = Sheet(w, h, k, seed=50, z=5); s.fill(blob(sea), (170, 205, 210), (134, 182, 192), .1, .35); s.fill(blob(land), (216, 225, 190), (192, 208, 164), .1, .35)
-    for p, c in hills: s.fill(blob(p), c, (112, 150, 100))
-    s.save(name)
-
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
-    wide = ('map-wide', 1020, 700, [(-60, 420), (80, 376), (220, 402), (340, 380), (460, 440), (520, 780), (-60, 800)], [(330, 740), (338, 560), (312, 470), (362, 352), (478, 262), (570, 146), (680, 112), (880, 110), (1080, 116), (1100, 400), (1100, 780), (600, 800)],
-            [([(600, 128), (690, 52), (790, 98), (890, 34), (1040, 100), (1040, 124), (820, 116)], (150, 178, 118))], 1.7)
-    tall = ('map-tall', 390, 690, [(-60, 178), (90, 190), (210, 178), (420, 190), (440, 380), (-60, 380)], [(-60, 345), (90, 330), (210, 322), (262, 262), (300, 190), (460, 170), (470, 760), (-80, 760)],
-            [([(-60, 700), (50, 648), (170, 676), (280, 644), (440, 680), (440, 760), (-60, 760)], (150, 178, 118))], 2.6)
     jobs = [(f, ()) for f in (weed, trash, bottle, mushroom, oil, strips, pot, yarn, dropper, dish, machine, pouch, cushion, sequin, shirt, sensor, plinth, sprout, samples, mold)]
-    jobs += [(film, a) for a in (('film', AGAR, AGAR2, 17), ('film-a', CREAM, CREAM2, 18), ('film-c', AGAR2, AGAR3, 19))] + [(scene, wide), (scene, tall)]
+    jobs += [(film, a) for a in (('film', AGAR, AGAR2, 17), ('film-a', CREAM, CREAM2, 18), ('film-c', AGAR2, AGAR3, 19))]
     from multiprocessing import Pool
     with Pool() as p: [x.get() for x in [p.apply_async(f, a) for f, a in jobs]]
