@@ -8,25 +8,11 @@
   /* 每一站都是獨立的一頁。.deck 是 iPad 橫式與桌機的排版，其他尺寸用直式排版 */
   var root = document.documentElement;
   root.classList.add('paged');
-  var upright = matchMedia('(orientation: portrait)');
   var landscape = matchMedia('(min-width: 900px) and (min-height: 560px) and (orientation: landscape)');
   var setDeck = function () { root.classList.toggle('deck', landscape.matches); };
   setDeck();
 
-  var AMBER = [.93, .84, .64], PALE = [.96, .92, .78];
-
-  /* 地圖：島是一片石花膜。膜不動，只有光很慢地掃過表面（約 24 秒一個來回） */
-  var isle = new Film($('hero-film'), [{ seed: 3.1, tint: [.93, .86, .68] }]);
-  isle.state.wrinkle = .24;
-  function place() { Object.assign(isle.films[0], upright.matches ? { x: .535, y: .6, r: .425 } : { x: .602, y: .487, r: .445 }); isle.draw(); }
-  place();
-  upright.addEventListener('change', place);
-  if (!still) setInterval(function () {
-    if (page !== 0 || document.hidden) return;
-    var a = performance.now() / 24000 * 2 * Math.PI;
-    isle.light = [-.62 * Math.cos(a), .52 + .12 * Math.sin(a)];
-    isle.draw();
-  }, 33);
+  var AMBER = [.93, .84, .64];
 
   /* 特性 */
   var s = function (o) { return Object.assign({ wrinkle: 0, age: 0, mold: 0, crack: 0, melt: 0, pulse: 0 }, o); };
@@ -62,11 +48,6 @@
   select(0, true);
   film.draw();
 
-  /* 發霉的樣本 */
-  var mold = new Film($('mold-film'), [{ x: .5, y: .5, r: .47, seed: 6.3, tint: PALE }]);
-  Object.assign(mold.state, s({ wrinkle: .35, mold: 1, crack: .55 }));
-  mold.draw();
-
   /* 照片：檔案存在才顯示 */
   function show(fig, url) {
     var img = document.createElement('img');
@@ -98,7 +79,7 @@
 
   /* 換頁 */
   var IDLE = Number(new URLSearchParams(location.search).get('idle')) || 90;  // 沒人操作幾秒後回到地圖
-  var NAMES = ['地圖', '生物材料', '塑膠', '熬膠', '個性', '成果', '展覽實驗', '計畫', '產品', '世界', '關於'];
+  var NAMES = ['地圖', '材料', '塑膠', '熬膠', '個性', '成果', '實驗', '計畫', '產品', '世界', '關於'];
   var pages = [].slice.call(document.querySelectorAll('main > section'));
   var page = 0;
   function button(cls, text, fn) {
@@ -127,7 +108,7 @@
     pages[i].scrollTop = 0;
     pages.forEach(function (p, n) { p.classList.toggle('on', n === i); });
     chapters.forEach(function (c, n) { if (n === i) c.setAttribute('aria-current', 'page'); else c.removeAttribute('aria-current'); });
-    next.textContent = i === 0 ? '出發' : i === pages.length - 1 ? '再走一次' : '下一站';
+    next.textContent = i === 0 ? '開始' : i === pages.length - 1 ? '回地圖' : '下一頁';
     var d = document.querySelector('details'); if (d) d.open = false;
   }
   go(0);
@@ -137,24 +118,6 @@
       go(Number(a.dataset.go));
     });
   });
-
-  /* 替代：左邊選物件，右邊看它換材料 */
-  var items = [].slice.call(document.querySelectorAll('.swaps li'));
-  var picker = document.createElement('div');
-  picker.className = 'object-tabs';
-  picker.setAttribute('role', 'group');
-  picker.setAttribute('aria-label', '選一個物件');
-  ['小包裝', '緩衝材', '亮片', '合成皮', '電子織物', '展覽道具'].forEach(function (name, i) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.textContent = name;
-    b.addEventListener('click', function () { pick(i); });
-    picker.appendChild(b);
-  });
-  document.querySelector('.swaps').before(picker);
-  function pick(i) {
-    items.forEach(function (li, n) { li.classList.toggle('on', n === i); picker.children[n].setAttribute('aria-pressed', n === i); });
-  }
-  pick(0);
 
   document.addEventListener('keydown', function (e) {
     if (e.target.getAttribute('role') === 'tab') return;
@@ -180,7 +143,7 @@
     if (Date.now() - last < IDLE * 1000) return;
     last = Date.now();
     if (page === 0) return;
-    select(0, true); film.to(STATES[0], true); pick(0); go(0);
+    select(0, true); film.to(STATES[0], true); go(0);
   }, 1000);
 
   landscape.addEventListener('change', setDeck);

@@ -7,7 +7,7 @@ precision highp float;
 uniform vec2 res; uniform float px;
 uniform vec4 f[3];      // x, y, 半徑, 種子
 uniform vec3 tint[3];   // 透過率
-uniform float rot[3]; uniform vec2 light;
+uniform float rot[3];
 uniform float wrinkle, age, mold, crack, melt, pulse;
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 vec2 hash2(vec2 p){ return vec2(hash(p),hash(p+17.7)); }
@@ -46,7 +46,7 @@ void main(){
     float thick=.55+h*.75+rim*.8;
     vec3 t=mix(tint[i],tint[i]*vec3(.90,.72,.46),age);
     vec3 T=pow(t,vec3(thick));
-    float lit=dot(normalize(vec3(-g*.24,1.)),normalize(vec3(light,.75)));
+    float lit=dot(normalize(vec3(-g*.24,1.)),normalize(vec3(-.45,.6,.75)));
     T*=clamp(.66+.42*lit,0.,1.12);
     T+=pow(max(lit,0.),26.)*mix(.10,.26,1.-wrinkle)*.8;
     if(mold>.001){
@@ -63,7 +63,6 @@ void main(){
 
   function Film(canvas, films) {
     this.canvas = canvas; this.films = films;
-    this.light = [-.45, .6];  // 光從哪個方向來
     this.state = { wrinkle: .35, age: 0, mold: 0, crack: 0, melt: 0, pulse: 0 };
     var gl = this.gl = canvas.getContext('webgl', { antialias: false, preserveDrawingBuffer: false });
     if (!gl || !this.build()) { this.gl = null; canvas.classList.add('no-gl'); return; }
@@ -84,7 +83,7 @@ void main(){
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     var u = this.u = {};
-    ['res', 'px', 'f', 'tint', 'rot', 'light'].concat(KEYS).forEach(function (k) { u[k] = gl.getUniformLocation(pr, k); });
+    ['res', 'px', 'f', 'tint', 'rot'].concat(KEYS).forEach(function (k) { u[k] = gl.getUniformLocation(pr, k); });
     return true;
   };
   /* 薄膜座標：x、y 是畫布的比例，r 是畫布短邊的比例 */
@@ -111,7 +110,7 @@ void main(){
         f.push(p.x, h - p.y, p.r, o.seed); t.push.apply(t, o.tint); r.push(o.rot || 0);
       }
       gl.uniform2f(self.u.res, w, h); gl.uniform1f(self.u.px, px);
-      gl.uniform4fv(self.u.f, f); gl.uniform3fv(self.u.tint, t); gl.uniform1fv(self.u.rot, r); gl.uniform2fv(self.u.light, self.light);
+      gl.uniform4fv(self.u.f, f); gl.uniform3fv(self.u.tint, t); gl.uniform1fv(self.u.rot, r);
       KEYS.forEach(function (k) { gl.uniform1f(self.u[k], self.state[k]); });
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     });
