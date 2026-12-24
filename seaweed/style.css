@@ -147,8 +147,7 @@ footer a { color: inherit; }
 .paged main::after { content: ""; position: absolute; inset: 9px; border: 4px double var(--line); pointer-events: none; }
 .paged .deck-nav { position: absolute; inset: auto 8px 0; height: 64px; display: flex; align-items: center; gap: 8px; }
 .route { display: flex; gap: 8px; flex: 1; }
-.station { min-height: 44px; padding: 0 16px; border-radius: 4px; font-weight: 500; white-space: nowrap; background: var(--c); }
-.station:nth-child(4n+1) { --c: #C9D6B0; } .station:nth-child(4n+2) { --c: #A9CBD1; } .station:nth-child(4n+3) { --c: #EACB85; } .station:nth-child(4n) { --c: #DDA9AC; }
+.station { min-height: 44px; padding: 0 16px; border-radius: 4px; font-weight: 500; white-space: nowrap; background: #D3C5A6; }
 .station[aria-current] { font-weight: 700; background: var(--page); }
 .next { min-height: 44px; padding: 0 22px; border-radius: 22px; background: var(--ink); color: #fff; font-weight: 700; }
 .paged:not(.deck) .station:not(:first-child, [aria-current]) { display: none; }
@@ -173,10 +172,9 @@ footer a { color: inherit; }
 .deck .station { flex: 1; min-height: 0; padding: 0; writing-mode: vertical-rl; letter-spacing: .1em; font-size: 1rem; border-radius: 0 5px 5px 0; margin-right: 8px; }
 .deck .station:first-child { display: none; }
 .deck .station[aria-current] { margin: 0 0 0 -8px; }
-/* 首頁：播到的那一張保持原色，其他書籤壓暗 */
-.deck .station { transition: filter .5s ease, margin .5s ease; }
-.deck.home .station:not(.lit) { filter: brightness(.8) saturate(1.05); }
-.deck .station.lit { margin: 0 0 0 -8px; font-weight: 700; }
+/* 首頁：播到的那一張變成書頁的白色 */
+.deck .station { transition: background .4s ease, margin .4s ease; }
+.deck .station.lit { margin: 0 0 0 -8px; background: var(--page); font-weight: 700; }
 /* 「下一頁」坐在框線上 */
 .deck .next { position: absolute; bottom: -6px; left: calc((100% - 50px) / 2); transform: translateX(-50%); height: 46px; padding: 0 30px; box-shadow: 0 0 0 10px var(--page); }
 
