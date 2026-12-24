@@ -243,7 +243,8 @@ s { color: #6B6B6B; }
 .paged main::after { display: none; }
 .deck main { box-shadow: none; }
 .ring::before { border: 1.5px solid var(--c); }
-.start { background: var(--c); font-weight: 500; }
+.start { background: #F26A00; font-weight: 500; }
+.start:active { background: #CC5600; }
 .start::after, .next::after { content: "→"; margin-left: .5em; }
 .next { background: var(--page); color: var(--c); border: 1.5px solid var(--c); font-weight: 500; }
 .tabs button[aria-selected="true"] { background: var(--c); border-color: var(--c); color: #fff; font-weight: 500; }

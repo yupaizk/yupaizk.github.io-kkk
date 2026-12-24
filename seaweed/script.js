@@ -12,7 +12,7 @@
   var setDeck = function () { root.classList.toggle('deck', landscape.matches); };
   setDeck();
 
-  var AMBER = [1, .84, .46];
+  var AMBER = [1, .76, .38];
 
   /* 特性 */
   var s = function (o) { return Object.assign({ wrinkle: 0, age: 0, mold: 0, crack: 0, melt: 0, pulse: 0 }, o); };

@@ -1,4 +1,4 @@
-"""插畫產生器：單色平塗，只有洋菜（作品的材料）是黃的。每張圖都用程式畫，不使用任何現成素材。
+"""插畫產生器：單色平塗，只有石花菜和洋菜（作品的材料）是橘的。每張圖都用程式畫，不使用任何現成素材。
 執行：python3 art/paint.py，輸出到 images/art/*.webp"""
 import math, random, pathlib
 import numpy as np
@@ -6,12 +6,12 @@ from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter as blur
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'images' / 'art'
-INK, FILM = np.array((30, 50, 230)), np.array((255, 190, 24))      # 介面的藍、洋菜的黃
+INK, FILM = np.array((30, 50, 230)), np.array((255, 152, 20))      # 介面的藍、洋菜與石花菜的橘
 def ink(t): return tuple(255 - (255 - INK) * t)
 def agar(t): return tuple(255 - (255 - FILM) * t)
 RED = RED2 = NAVY = MOSS2 = GREEN2 = DARK = ink(1)
 MOSS = TAN = GREEN = ink(1); BLUE = GREY2 = (142, 184, 255); GREY = PALE = (218, 231, 252); WHITE = (255, 255, 255)
-AGAR, AGAR2, AGAR3, CREAM, CREAM2 = agar(.85), (246, 164, 0), (226, 138, 0), agar(.4), agar(.62)
+AGAR, AGAR2, AGAR3, CREAM, CREAM2 = agar(.85), (244, 112, 0), (214, 88, 0), agar(.4), agar(.62)
 SS = 3
 
 class Sheet:
@@ -83,7 +83,7 @@ def feather(x, y, h, lean, seed, w=4):
     return lambda d, k: [line(w, *main)(d, k), line(w * .7, *side)(d, k), line(w * .58, *tip)(d, k)]
 def weed():
     s = Sheet(seed=4)
-    for x, h, l, q, c, e in [(94, 124, -54, 3, BLUE, 0), (106, 128, 54, 5, BLUE, 0), (100, 170, -4, 1, INK, 0)]: s.fill(feather(x, 188, h, l, q, 4.6), c)
+    for x, h, l, q, c, e in [(94, 124, -54, 3, (255, 218, 128), 0), (106, 128, 54, 5, (255, 218, 128), 0), (100, 170, -4, 1, (255, 172, 0), 0)]: s.fill(feather(x, 188, h, l, q, 4.6), c)
     s.save('weed')
 
 def bottle_on(s, x, y, z=1):
