@@ -183,11 +183,6 @@ def sensor():
 def plinth():
     s = Sheet(seed=36); s.paint(poly([(52, 98), (148, 98), (148, 188), (52, 188)]), AMBER, HONEY, body=.78, pool=.36); s.paint(poly([(40, 82), (160, 80), (160, 98), (40, 100)]), CREAM, AMBER)
     s.paint(blob([(78, 82), (68, 54), (86, 40), (90, 18), (112, 16), (118, 42), (136, 56), (124, 82)]), ROSE, PLUM); s.lift(stroke([[(84, 60), (96, 48), (100, 28)]], 4), .55); s.lift(stroke([[(66, 114), (66, 160)]], 4), .5); s.save('plinth')
-def dry():
-    s = Sheet(seed=37); s.paint(ell((152, 42, 20, 20)), AMBER, HONEY); s.paint(stroke([[(152 + 27 * math.cos(a), 42 + 27 * math.sin(a)), (152 + 35 * math.cos(a), 42 + 35 * math.sin(a))] for a in [i * .785 for i in range(8)]], 3), HONEY)
-    s.paint(poly([(18, 176), (56, 112), (186, 112), (172, 176)]), (222, 204, 166), (196, 170, 126)); s.paint(stroke([[(34, 150), (178, 150)], [(46, 130), (182, 130)]], 1.5), SOIL, cover=False, body=.5)
-    for i, (x, y) in enumerate([(66, 134), (102, 130), (142, 136), (56, 166), (96, 168), (138, 168)]): s.paint(frond(x, y + 6, 34, (-1) ** i * 12, i + 3, 3), PLUM, ROSE, cover=False)
-    s.save('dry')
 def sprout():
     s = Sheet(seed=38); s.paint(blob([(14, 160), (54, 142), (100, 136), (148, 142), (186, 160), (170, 184), (100, 192), (30, 184)]), SOIL, (112, 78, 56)); s.paint(blob(disc(58, 164, 13, .1, 3), disc(142, 166, 11, .1, 4)), AMBER, HONEY)
     s.paint(stroke([[(100, 146), (97, 108), (102, 62)]], 5), FOREST); s.paint(blob([(101, 74), (118, 44), (152, 34), (148, 62), (128, 78)]), LEAF, FOREST); s.paint(blob([(98, 100), (80, 72), (46, 66), (54, 92), (76, 106)]), (156, 184, 112), LEAF); s.lift(stroke([[(106, 70), (138, 46)], [(92, 96), (62, 76)]], 1.5), .7); s.save('sprout')
@@ -209,7 +204,7 @@ if __name__ == '__main__':
             [([(610, 128), (660, 66), (724, 84), (762, 40), (840, 58), (888, 30), (960, 64), (1012, 92), (1000, 112), (800, 104)], (150, 178, 118), (112, 150, 100))], 1.7, (650, 70, 320, 34, 22, 6, 8), wv([(230, 440), (20, 640), (190, 672), (14, 450)]))
     tall = ('map-tall', 390, 690, [(-30, 345), (90, 330), (210, 322), (262, 262), (300, 190), (430, 170), (440, 720), (-40, 720)], [(-30, 170), (90, 186), (210, 172), (420, 190), (420, 360), (-30, 370)],
             [([(-20, 690), (60, 652), (150, 668), (250, 648), (410, 664), (410, 720), (-20, 720)], (150, 178, 118), (112, 150, 100))], 2.6, (10, 668, 370, 16, 16, 6, 7), wv([(112, 196), (14, 320)]))
-    jobs = [(f, ()) for f in (weed, trash, bottle, mushroom, oil, strips, pot, yarn, dropper, dish, machine, pouch, cushion, sequin, shirt, sensor, plinth, dry, sprout, samples)]
+    jobs = [(f, ()) for f in (weed, trash, bottle, mushroom, oil, strips, pot, yarn, dropper, dish, machine, pouch, cushion, sequin, shirt, sensor, plinth, sprout, samples)]
     jobs += [(sheetfilm, a) for a in (('film', AMBER, HONEY, 17), ('film-a', CREAM, (222, 194, 136), 18), ('film-c', HONEY, (160, 100, 42), 19), ('mold', CREAM, AMBER, 20, True))] + [(scene, wide), (scene, tall)]
     from multiprocessing import Pool
     with Pool() as p: [x.get() for x in [p.apply_async(f, a) for f, a in jobs]]
