@@ -98,7 +98,7 @@
 
   /* 換頁 */
   var IDLE = Number(new URLSearchParams(location.search).get('idle')) || 90;  // 沒人操作幾秒後回到地圖
-  var NAMES = ['地圖', '生物材料', '塑膠', '熬膠', '個性', '成果', '展覽實驗', '計畫', '產品', '世界', '結語'];
+  var NAMES = ['地圖', '生物材料', '塑膠', '熬膠', '個性', '成果', '展覽實驗', '計畫', '產品', '世界', '關於'];
   var pages = [].slice.call(document.querySelectorAll('main > section'));
   var page = 0;
   function button(cls, text, fn) {
