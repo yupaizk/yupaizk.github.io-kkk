@@ -103,20 +103,39 @@
   nav.append(line, next);
   document.body.append(nav);
 
-  /* 首頁：插畫輪播，對應的書籤同步亮燈 */
-  var stops = [].slice.call(document.querySelectorAll('.stop')), now = 0;
-  function light(n) {
-    now = Math.max(n, 0);
-    stops.forEach(function (a, k) { a.classList.toggle('now', k === now); chapters[k + 1].classList.toggle('lit', k === n); });
+  /* 首頁：插畫直向輪播，可以用手滑；對應的書籤同步亮起來。頭尾各複製一張，才能一直往同一個方向滑 */
+  var reel = document.querySelector('.reel'), real = [].slice.call(reel.children), count = real.length;
+  var copy = function (a) { var c = a.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; return c; };
+  reel.prepend(copy(real[count - 1])); reel.append(copy(real[0]));
+  var stops = [].slice.call(reel.children), touched = 0, holding = false, settle;
+  function slot() { return reel.clientHeight ? Math.round(reel.scrollTop / reel.clientHeight) : 1; }
+  function light(n) {  // n 是第幾站，0 表示都不亮
+    stops.forEach(function (a, k) { a.classList.toggle('now', n > 0 && k === slot()); });
+    chapters.forEach(function (c, k) { c.classList.toggle('lit', n > 0 && k === n); });
   }
-  setInterval(function () { if (page === 0 && !document.hidden) light((now + 1) % stops.length); }, 2800);
+  function station() { return (slot() - 1 + count) % count + 1; }
+  function place(k) { reel.scrollTo({ top: k * reel.clientHeight, behavior: 'instant' }); light(station()); }
+  reel.addEventListener('scroll', function () {
+    if (page !== 0) return;
+    light(station());
+    clearTimeout(settle);
+    settle = setTimeout(function () { if (!holding && page === 0 && (slot() === 0 || slot() === count + 1)) place(station()); }, 140);
+  }, { passive: true });
+  ['touchstart', 'wheel', 'touchend', 'touchcancel'].forEach(function (n) {
+    reel.addEventListener(n, function () { touched = Date.now(); holding = n === 'touchstart'; if (n[0] === 't' && !holding) reel.dispatchEvent(new Event('scroll')); }, { passive: true });
+  });
+  setInterval(function () {
+    if (page !== 0 || document.hidden || holding || Date.now() - touched < 5000) return;
+    reel.scrollTo({ top: (slot() + 1) * reel.clientHeight, behavior: still ? 'instant' : 'smooth' });
+  }, 3200);
+  addEventListener('resize', function () { if (page === 0) place(station()); });
 
   function go(i) {
     page = i;
     root.classList.toggle('home', i === 0);
-    light(i === 0 ? 0 : -1);
     pages[i].scrollTop = 0;
     pages.forEach(function (p, n) { p.classList.toggle('on', n === i); });
+    if (i === 0) place(1); else light(0);
     chapters.forEach(function (c, n) { if (n === i) c.setAttribute('aria-current', 'page'); else c.removeAttribute('aria-current'); });
     next.textContent = i === pages.length - 1 ? '回首頁' : '下一頁';
     var d = document.querySelector('details'); if (d) d.open = false;
