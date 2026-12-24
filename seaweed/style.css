@@ -215,7 +215,7 @@ footer a { color: inherit; }
 .deck .name { margin: 0; font-size: min(7.5rem, 10.5vw); align-self: end; }
 .deck .end .art { --h: 60vh; grid-area: 1 / 2 / 3 / 3; margin: 0; }
 .deck footer a { pointer-events: none; text-decoration: none; }
-.deck footer details[open] { position: absolute; inset: 0; padding: 24px 40px; background: var(--page); z-index: 1; }
+.deck footer details[open] { position: absolute; inset: 0 0 26px; padding: 24px 40px; background: var(--page); z-index: 1; }
 .deck footer ul { columns: 2; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
