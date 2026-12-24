@@ -11,7 +11,11 @@
   var setDeck = function () { root.classList.toggle('deck', landscape.matches); };
   setDeck();
 
-  var AMBER = [.93, .80, .55], PALE = [.96, .92, .78];
+  var AMBER = [.93, .84, .64], PALE = [.96, .92, .78];
+
+  /* 地圖：島就是一片石花膜，每次回到地圖都從乾皺慢慢攤平 */
+  var isle = new Film($('hero-film'), [{ x: .602, y: .487, r: .445, seed: 3.1, tint: [.93, .86, .68] }]);
+  function unfold() { Object.assign(isle.state, s({ wrinkle: 1 })); isle.to([s({ wrinkle: .22 })], still); }
 
   /* 特性 */
   var s = function (o) { return Object.assign({ wrinkle: 0, age: 0, mold: 0, crack: 0, melt: 0, pulse: 0 }, o); };
@@ -99,9 +103,7 @@
   line.className = 'route';
   var chapters = pages.map(function (p, i) {
     var b = button('station', '', function () { go(i); });
-    var dot = document.createElement('i');
-    dot.textContent = i > 0 && i < 9 ? i : '';
-    b.append(dot, NAMES[i]);
+    b.textContent = NAMES[i];
     line.appendChild(b);
     return b;
   });
@@ -113,7 +115,7 @@
     page = i;
     pages.forEach(function (p, n) { p.classList.toggle('on', n === i); });
     chapters.forEach(function (c, n) { if (n === i) c.setAttribute('aria-current', 'page'); else c.removeAttribute('aria-current'); });
-    root.classList.toggle('at-map', i === 0);
+    if (i === 0) unfold();
     next.textContent = i === 0 ? '出發' : i === pages.length - 1 ? '再走一次' : '下一站';
     var d = document.querySelector('details'); if (d) d.open = false;
   }
