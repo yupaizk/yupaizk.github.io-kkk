@@ -3,159 +3,217 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>會老的海藻｜一份洋菜材料的觀察</title>
-<meta name="description" content="桌上這些薄片是用洋菜做的。它們從鍋子裡出來的時候是一鍋熱湯，放涼就有了形狀，之後一直在變。">
-<meta name="theme-color" content="#F6F0E2">
+<title>石花菜，不只是石花凍｜石花菜生物材料</title>
+<meta name="description" content="把石花菜的膠熬濃、鋪平、晾乾，它會變成一片透光的薄膜。它有什麼特性？能取代什麼？可以帶我們去哪裡？">
+<meta name="theme-color" content="#EDF1F1">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:title" content="會老的海藻">
-<meta property="og:description" content="一份洋菜材料的觀察">
-<!-- 網址確定後補上（必須是完整網址）：
-<meta property="og:url" content="https://…/">
-<meta property="og:image" content="https://…/images/hero.jpg">
--->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%236B2340' d='M0 0h8v8H0z'/%3E%3C/svg%3E">
+<meta property="og:title" content="石花菜，不只是石花凍">
+<meta property="og:description" content="一種從海裡來、會改變、用完可以回去的材料">
+<!-- 網址確定後補上完整網址：og:url、og:image -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Ccircle fill='%23F0B44C' cx='4' cy='4' r='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
-<!-- 字體不擋畫面：展場網路慢時先用系統字體 -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&display=swap">
+<script src="film.js" defer></script>
 <script src="script.js" defer></script>
 </head>
 <body>
 <!--
-  照片：把檔案放進 images/（檔名照 images/photo-list.md）就會自動出現，不用改這裡。
-  網址加 ?draft：顯示缺的照片和【待填】。預設是正式版本，兩者都隱藏。
+  網址加 ?draft：顯示缺的照片和【待填】。預設兩者都隱藏。
+  照片放進 images/（檔名見 images/photo-list.md）就會自動出現。
   補【待填】：填上文字，並刪掉那一行的 class="todo"。
 -->
-<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="o-bag"><path d="M34 22h52l4 14v82H30V36z"/><path class="l" d="M30 36h60M42 22v14M54 22v14M66 22v14M78 22v14"/><path class="l" d="M46 72h28M46 84h18"/></g>
+    <g id="o-foam"><path d="M16 52l44-22 44 22v38l-44 22-44-22z"/><path class="l" d="M16 52l44 22 44-22M60 74v38"/><path d="M44 50l16-8 16 8-16 8z"/></g>
+    <g id="o-sequin"><circle cx="42" cy="44" r="20"/><circle cx="76" cy="54" r="20"/><circle cx="52" cy="78" r="20"/><circle cx="84" cy="88" r="16"/><path class="l" d="M42 44h.1M76 54h.1M52 78h.1M84 88h.1"/></g>
+    <g id="o-cloth"><path d="M20 30c14-10 26 8 40 0s26-8 40 0v62c-14 10-26-8-40 0s-26 8-40 0z"/><path class="l" d="M36 34c4 18-6 34 2 52M60 30c4 20-6 36 0 58M82 28c4 18-4 34 2 56"/></g>
+    <g id="o-sense"><path d="M22 24h76v72H22z"/><path class="l" d="M22 40h52v14H38v14h46v14H22"/><circle cx="74" cy="40" r="4"/><circle cx="84" cy="68" r="4"/></g>
+    <g id="o-plinth"><path d="M30 46h60v66H30z"/><path d="M22 34h76v12H22z"/><path class="l" d="M60 34V16M50 16h20"/></g>
+  </defs>
+</svg>
 
-<!-- 1 開場 -->
 <header class="hero">
-  <div class="wrap">
-    <h1>會老的海藻</h1>
-    <div class="hero-text">
-      <p class="subtitle">一份洋菜材料的觀察</p>
-      <p>桌上這些薄片是用洋菜做的。<br>它們從鍋子裡出來的時候是一鍋熱湯，放涼就有了形狀，之後一直在變。</p>
-    </div>
+  <div class="hero-title">
+    <h1>石花菜<br>不只是<br>石花凍</h1>
   </div>
-  <figure class="photo tall" data-src="hero.jpg" data-shot="最好看的一片，背後打光，看得到紋理和邊緣" data-alt="一片透光的洋菜薄片"></figure>
+  <canvas class="film" id="hero-film" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <p>把石花菜的膠熬濃、鋪平、晾乾，它會變成一片<strong>透光的薄膜</strong>。</p>
+    <p>塑膠做得到的事，有些它也做得到。用完以後，它可以煮回去，或是回到土裡。</p>
+    <p class="hint">拖拖看，字會從薄膜後面透出來</p>
+  </div>
 </header>
 
-<!-- 2 石花菜與七洗七曬 -->
-<section class="wash">
-  <div class="wrap">
-    <h2>七次水，七次太陽</h2>
-    <p>洋菜來自紅藻，石花菜是其中一種。<br>在台灣東北角，石花菜春天到初夏長在礁岩上，海女趁農曆初一、十五前後的大退潮下海採。</p>
-    <p>剛上岸的石花是紫紅色的。反覆洗、反覆曬，大約七次，至少七天，顏色才會慢慢退成米黃。</p>
+<main>
+<section class="what">
+  <h2>什麼是生物材料？</h2>
+  <p class="big">用生物做成，或由生物長出來的材料。</p>
+  <div class="versus">
+    <div class="plastic"><h3>塑膠</h3><p>多半從石油來。<br>我們希望它永遠不變。</p></div>
+    <div class="bio"><h3>生物材料</h3><p>從海藻、菌絲、細菌來。<br>它會變、會老，可以回到循環裡。</p></div>
   </div>
-  <div class="swatch" id="swatch" data-step="0">
-    <div class="wrap">
-      <div class="swatch-status" aria-live="polite">
-        <p class="swatch-label" id="wash-label">剛採上岸</p>
-        <p class="swatch-done" id="wash-done"></p>
+  <dl class="types">
+    <div><dt>做出來的</dt><dd>加熱、混合、鋪平、晾乾。這次展的石花菜材料是這一種。</dd></div>
+    <div><dt>長出來的</dt><dd>讓細菌、菌絲或微藻自己長成材料。這條路我還在研究。</dd></div>
+  </dl>
+</section>
+
+<section class="make">
+  <h2>一鍋湯，<br>怎麼變成材料？</h2>
+  <p>紅藻的細胞裡有一種膠，叫洋菜。石花凍會結凍，靠的就是它。我讓這個膠變得更濃，再讓水離開。</p>
+  <ol class="shrink">
+    <li><span class="sq" style="--s:1"></span><b>420 克</b><span>20 克洋菜<br>加 400 克水</span></li>
+    <li><span class="sq" style="--s:.7715"></span><b>250 克</b><span>小火熬濃<br>加甘油變軟</span></li>
+    <li><span class="sq" style="--s:.2289"></span><b>約 22 克</b><span>鋪平、晾乾<br>變成薄膜</span></li>
+  </ol>
+  <p class="note">方塊面積等於重量比例。22 克是加 2 克甘油時的推算值。</p>
+</section>
+
+<section class="traits" aria-labelledby="traits-h">
+  <h2 id="traits-h">它是一種<br>有個性的材料</h2>
+  <p>點一個特性，看它怎麼變。</p>
+  <div class="lab">
+    <div class="stage">
+      <p class="behind" aria-hidden="true">石花菜</p>
+      <canvas class="film" id="trait-film" aria-hidden="true"></canvas>
+    </div>
+    <div class="lab-side">
+      <div class="tabs" role="tablist" aria-label="石花菜材料的特性">
+        <button role="tab" id="t0" aria-controls="p0">透光</button>
+        <button role="tab" id="t1" aria-controls="p1">會呼吸</button>
+        <button role="tab" id="t2" aria-controls="p2">會老</button>
+        <button role="tab" id="t3" aria-controls="p3">會重生</button>
+        <button role="tab" id="t4" aria-controls="p4">兩種觸感</button>
+        <button role="tab" id="t5" aria-controls="p5">濕了會導電</button>
       </div>
-      <button type="button" id="wash-button">洗一次，曬一次</button>
-    </div>
-  </div>
-  <div class="wrap">
-    <p class="note">顏色為示意，實際會因石花和天氣而不同。</p>
-    <p class="coda">卯澳的海女如今多半七、八十歲了，願意接手的年輕人很少。</p>
-  </div>
-</section>
-
-<!-- 3 一片材料怎麼來 -->
-<section class="process">
-  <div class="wrap process-grid">
-    <h2>從一鍋湯開始</h2>
-    <ol>
-      <li><h3>熬</h3><p>20 克洋菜，400 克水，小火慢慢煮。</p>
-        <figure class="photo" data-src="process-cook.jpg" data-shot="鍋子裡正在熬的膠" data-alt="鍋中熬煮的洋菜"></figure></li>
-      <li><h3>收</h3><p>煮到剩 250 克。試過幾種濃度，這時候的質地最剛好。</p></li>
-      <li><h3>調</h3><p>加一點甘油。洋菜乾了會脆，甘油讓它軟一些。</p></li>
-      <li><h3>鋪</h3><p>趁熱倒平。大約降到 40°C 以下，它就開始凝固。</p>
-        <figure class="photo" data-src="process-pour.jpg" data-shot="趁熱倒平的瞬間或剛鋪好的樣子" data-alt="剛倒平的洋菜液"></figure></li>
-      <li><h3>等</h3><p>剩下的交給空氣。這一步最難控制。</p>
-        <figure class="photo" data-src="process-dry.jpg" data-shot="晾乾中的薄片" data-alt="正在晾乾的薄片"></figure></li>
-    </ol>
-  </div>
-</section>
-
-<!-- 4 材料的個性 -->
-<section class="traits">
-  <div class="wrap">
-    <h2>認識它一下</h2>
-    <div class="traits-grid">
-      <article>
-        <figure class="photo tall" data-src="trait-light.jpg" data-shot="手拿薄片對著窗戶或燈" data-alt="手拿薄片對著光"></figure>
-        <h3>透光</h3><p>拿到燈下看，光會穿過去。</p>
-      </article>
-      <article>
-        <figure class="photo" data-src="trait-curl.jpg" data-shot="捲起或縮小的邊緣，近拍" data-alt="薄片捲起的邊緣"></figure>
-        <h3>怕乾，也怕濕</h3><p>乾了會縮、會捲、會變脆。空氣潮濕，它又慢慢變軟。</p>
-      </article>
-      <article>
-        <figure class="photo" data-src="trait-remelt.jpg" data-shot="剪碎的樣本放回鍋裡，不要用發霉的" data-alt="剪碎的樣本放回鍋中"></figure>
-        <h3>可以重來</h3><p>加熱到大約 85°C，它會融回一鍋膠，再倒一次模。</p>
-      </article>
-      <article>
-        <figure class="photo" data-src="trait-age.jpg" data-shot="同一片不同天的對照，同角度、同光線" data-alt="同一片材料在不同天的樣子"></figure>
-        <h3>會老</h3><p>塑膠袋努力維持原樣，這片材料每天都有一點不同。</p>
-      </article>
+      <div class="panels">
+        <div role="tabpanel" id="p0" aria-labelledby="t0" tabindex="0"><p>從清透到琥珀色，帶著海藻自己的顏色。</p><p class="use">可以跟光一起設計：燈、窗、看得見內容的包裝。</p></div>
+        <div role="tabpanel" id="p1" data-off aria-labelledby="t1" tabindex="0"><p>空氣潮濕，它變軟。空氣乾燥，它變硬、起皺。</p><p class="use">可以做會回應環境的東西，摸一下就知道現在的濕度。</p></div>
+        <div role="tabpanel" id="p2" data-off aria-labelledby="t2" tabindex="0"><p>它會縮、會捲、會變黃。太潮濕還會發霉，最後分解。</p><p class="use">可以做有使用痕跡的東西，像皮革和木頭一樣。</p></div>
+        <div role="tabpanel" id="p3" data-off aria-labelledby="t3" tabindex="0"><p>剪碎，加熱到大約 85°C，它又融回一鍋膠，可以再倒一次。</p><p class="use">可以做使用者自己重做的東西。失敗品是下一鍋的原料。</p></div>
+        <div role="tabpanel" id="p4" data-off aria-labelledby="t4" tabindex="0"><p>濕的時候冰涼、有彈性。乾了像玻璃紙，會沙沙響。</p><p class="use">一個材料，可以設計成乾和濕兩種使用狀態。</p></div>
+        <div role="tabpanel" id="p5" data-off aria-labelledby="t5" tabindex="0"><p>含水又含鹽的時候，微弱的電流可以通過。乾了就停。</p><p class="use">材料本身可能就是感測器。這一項來自文獻，我還沒有測。</p></div>
+      </div>
+      <p class="note">畫面是程式模擬的示意。真的在桌上，請看、請比較。</p>
     </div>
   </div>
 </section>
 
-<!-- 5 失敗的樣本 -->
-<section class="mold">
-  <figure class="photo" data-src="mold-01.jpg" data-shot="發霉樣本全貌，隔著夾鏈袋拍" data-alt="夾鏈袋裡長了霉點的碎片"></figure>
-  <div class="wrap">
-    <h2>這一片發霉了</h2>
-    <p>12 月 22 日，其中一份樣本長出了深灰綠色的圓點，每顆 2 到 5 毫米，散布在整片材料上。材料本身還是透明的，已經裂成幾塊帶尖角的碎片。</p>
-    <p>洋菜本來就是實驗室拿來養微生物的東西。只要乾得不夠快，別的生命就會先搬進來。</p>
-    <figure class="photo" data-src="mold-02.jpg" data-shot="霉點近拍，隔著夾鏈袋拍" data-alt="深灰綠色圓形霉點近照"></figure>
-    <p>我把它裝進夾鏈袋，留了下來。</p>
-    <!-- 發霉的樣本不在現場展出時，刪掉下面這一行 -->
+<section class="swap">
+  <h2>有些東西，<br>只需要陪我們<br>一下子</h2>
+  <p>包裝拆開就丟，展板展完就丟。用幾分鐘的東西，不需要一個留下幾百年的材料。</p>
+  <p class="fact"><b>40%</b><span>全球塑膠垃圾裡，大約四成是包裝。</span></p>
+  <p class="fact"><b>9%</b><span>真正被回收的塑膠垃圾，只有這麼多。</span></p>
+  <p class="note">OECD，2022</p>
+
+  <h3 class="swap-h">如果換成石花菜</h3>
+  <ul class="swaps">
+    <li><div class="pair"><svg class="now" viewBox="0 0 120 130"><use href="#o-bag"/></svg><svg class="new" viewBox="0 0 120 130"><use href="#o-bag"/></svg></div>
+      <h4><s>塑膠小包裝</s>會消失的包裝</h4><p>包種子、茶葉、香料。拆開後泡水煮掉，或直接埋進花盆。</p><p class="case">Margarita Talep 用洋菜和蔬果染料做過包裝。</p></li>
+    <li><div class="pair"><svg class="now" viewBox="0 0 120 130"><use href="#o-foam"/></svg><svg class="new" viewBox="0 0 120 130"><use href="#o-foam"/></svg></div>
+      <h4><s>保麗龍、氣泡紙</s>輕盈的緩衝</h4><p>把膠冷凍再乾燥，會變成多孔的海綿狀，托住輕的東西。</p><p class="case">日本團隊 AMAM 以此拿下 2016 年 Lexus 設計大獎首獎。</p></li>
+    <li><div class="pair"><svg class="now" viewBox="0 0 120 130"><use href="#o-sequin"/></svg><svg class="new" viewBox="0 0 120 130"><use href="#o-sequin"/></svg></div>
+      <h4><s>塑膠亮片、閃粉</s>海藻亮片</h4><p>加入雲母粉就會反光，用在不常清洗的裝飾和展演服裝。</p><p class="case">來自台灣的宋宜萱，用洋菜做亮片、花和燈。</p></li>
+    <li><div class="pair"><svg class="now" viewBox="0 0 120 130"><use href="#o-cloth"/></svg><svg class="new" viewBox="0 0 120 130"><use href="#o-cloth"/></svg></div>
+      <h4><s>PVC、PU 合成皮</s>會變老的布</h4><p>石花膜和布結合，表面會慢慢變色、起皺，記住使用的時間。</p><p class="case">NOT × LIENX 用洋菜做過高級訂製服。</p></li>
+    <li><div class="pair"><svg class="now" viewBox="0 0 120 130"><use href="#o-sense"/></svg><svg class="new" viewBox="0 0 120 130"><use href="#o-sense"/></svg></div>
+      <h4><s>縫進布裡的金屬線</s>可以分解的感測</h4><p>布和電路分不開，最後變成電子垃圾。短期的互動裝置，也許能用海藻來做。</p><p class="case">康乃爾大學 EcoThreads 用褐藻的膠紡出可分解的線。</p></li>
+    <li><div class="pair"><svg class="now" viewBox="0 0 120 130"><use href="#o-plinth"/></svg><svg class="new" viewBox="0 0 120 130"><use href="#o-plinth"/></svg></div>
+      <h4><s>珍珠板、壓克力展具</s>展完就回家的展品</h4><p>展覽結束，把作品煮回一鍋膠，做下一件。</p></li>
+  </ul>
+
+  <div class="cannot">
+    <h3>它做不到的</h3>
+    <p>防水、裝熱飲、長時間放戶外、承受重量。這些工作還是需要別的材料。</p>
+  </div>
+</section>
+
+<section class="tests">
+  <h2>我正在測</h2>
+  <p>桌上的樣本是一份還沒寫完的紀錄。一次只改一個條件，看它怎麼反應。</p>
+  <article>
+    <h3>熬多濃？</h3>
+    <ul class="dots"><li style="--c:#F8E3B4">400 克</li><li class="ok" style="--c:#F0B44C">250 克</li><li style="--c:#C97A23">150 克</li></ul>
+    <p>同樣 20 克洋菜，熬到剩 250 克的質地最剛好。</p>
+    <figure class="photo" data-src="test-boil.jpg" data-shot="400 / 250 / 150 克三片樣本排在一起，俯拍" data-alt="三種熬煮濃度的石花菜薄片"></figure>
+  </article>
+  <article>
+    <h3>加多少甘油？</h3>
+    <ul class="dots"><li style="--c:#F6D68F">1 克</li><li style="--c:#F6D68F">2 克</li><li style="--c:#F6D68F">4 克</li></ul>
+    <p>甘油讓它不容易脆裂。水乾掉以後，甘油會占到 5%、9% 和 17%，軟硬就差在這裡。還在觀察。</p>
+    <figure class="photo" data-src="test-glycerin.jpg" data-shot="甘油 1 / 2 / 4 克三片樣本排在一起，俯拍" data-alt="三種甘油用量的石花菜薄片"></figure>
+  </article>
+  <article>
+    <h3>太潮濕會怎樣？</h3>
+    <div class="mold-stage"><canvas class="film" id="mold-film" aria-hidden="true"></canvas></div>
+    <p>12 月 22 日，一份樣本長出深灰綠色的圓點，裂成帶尖角的碎片。洋菜本來就是實驗室養微生物的材料。它會被生物吃掉，所以也回得去。</p>
+    <figure class="photo" data-src="mold-01.jpg" data-shot="發霉樣本，隔著夾鏈袋拍" data-alt="夾鏈袋裡長了霉點的石花菜碎片"></figure>
     <p class="note">發霉的樣本請隔著袋子看，不要打開。</p>
-  </div>
+  </article>
 </section>
 
-<!-- 6 適合它的角色 -->
-<section class="roles">
-  <div class="wrap">
-    <h2><span>只陪我們</span><span>一下子的東西</span></h2>
-    <p>它不防水，不能裝熱湯，也撐不起重量。<br>可是很多東西本來就只需要存在一陣子。</p>
-    <ul>
-      <li><h3>小包裝</h3><div><p>包一份種子、一撮茶葉。</p><p class="case">智利設計師 <span lang="es">Margarita Talep</span> 用洋菜和蔬果染料做過包裝，設計成兩到四個月左右分解。</p></div></li>
-      <li><h3>緩衝材</h3><div><p>托住一件要寄出去的東西。</p><p class="case">日本團隊 AMAM 用洋菜做包裝材料，拿下 2016 年 Lexus 設計大獎首獎。</p></div></li>
-      <li><h3>裝飾</h3><div><p>花、扣件、只用一季的飾品。</p><p class="case">來自台灣、住在紐約的宋宜萱，用洋菜和雲母粉編織出會分解的花。</p></div></li>
-    </ul>
+<section class="vision">
+  <h2>它可以怎麼<br>幫助世界？</h2>
+  <div class="loop">
+    <svg viewBox="0 0 340 340" role="img" aria-label="循環：採集、洗曬、熬膠、做成物件、使用，然後煮回去重做，或埋回土裡">
+      <circle class="ring" cx="170" cy="170" r="118"/>
+      <path class="short" d="M74 239 Q170 190 272 229"/>
+      <g class="nodes">
+        <circle cx="170" cy="52" r="9"/><circle cx="272" cy="111" r="9"/><circle cx="272" cy="229" r="9"/><circle cx="170" cy="288" r="9"/><circle cx="68" cy="229" r="9"/><circle cx="68" cy="111" r="9"/>
+      </g>
+      <g class="names">
+        <text x="170" y="32">海裡採集</text><text x="272" y="92">洗、曬</text><text x="272" y="258">熬成膠</text><text x="170" y="318">做成物件</text><text x="68" y="258">使用</text><text x="68" y="92">回到土裡</text><text x="170" y="198">煮回去</text>
+      </g>
+    </svg>
   </div>
+  <ol class="helps">
+    <li><h3>少做一次性的塑膠</h3><p>短命的東西，交給短命的材料。</p></li>
+    <li><h3>讓廢料變成原料</h3><p>用過的、做壞的，煮一煮就是下一鍋。</p></li>
+    <li><h3>用完能回去</h3><p>一項 2024 年的研究把洋菜膜埋進土裡，14 天內就開始分解。</p></li>
+    <li><h3>留住海邊的手藝</h3><p>東北角的海女下海採石花，在岸邊洗洗曬曬好幾天。新的用途，也許能讓這門手藝有新的理由繼續。</p></li>
+  </ol>
 </section>
 
-<!-- 7 接下來 -->
-<section class="next">
-  <div class="wrap">
-    <h2>下一鍋</h2>
-    <p class="large">接下來想知道的事：它在土裡多久會消失、煮回去的第二輪會變成什麼樣子、怎樣才能讓它老得慢一點。</p>
-    <p>再遠一點，我想自己養藻，做出每天用得到的器物。</p>
-  </div>
+<section class="future">
+  <h2>接下來，<br>往哪裡去</h2>
+  <ol>
+    <li><span>現在</span><h3>一座正在變化的材料庫</h3><p>不同配方的石花片，從第 0 天開始縮、捲、變色。你看到的每一片，明天都會有點不一樣。</p></li>
+    <li><span>下一步</span><h3><span>從海女的手，</span><span>到你的手，</span><span>再回到土裡</span></h3><p>採集、熬膠、做成物件、使用、再重做。一個物件就是一條完整的循環。</p></li>
+    <li><span>未來</span><h3>自己養的藻，做自己的器物</h3><p>海藻不能無限採，所以要自己養。再把海藻和菌絲結合，做出更耐用的日常器具。</p></li>
+  </ol>
+</section>
+
+<section class="end">
+  <p>它不假裝自己是塑膠。</p>
+  <p>它會變、會老，<br>然後回去。</p>
 </section>
 </main>
 
-<!-- 8 展覽資訊 -->
 <footer>
-  <div class="wrap">
-    <dl>
-      <div><dt>作品</dt><dd>會老的海藻</dd></div>
-      <div class="todo"><dt>作者</dt><dd>【待確認是否公開姓名】</dd></div>
-      <div class="todo"><dt>系所</dt><dd>【待填】</dd></div>
-      <div class="todo"><dt>指導老師</dt><dd>【待填】</dd></div>
-      <div class="todo"><dt>展覽</dt><dd>【待填】</dd></div>
-      <div class="todo"><dt>日期</dt><dd>【待填】</dd></div>
-      <div class="todo"><dt>地點</dt><dd>【待填】</dd></div>
-      <div class="todo"><dt>聯絡</dt><dd>【待填】</dd></div>
-    </dl>
-  </div>
+  <dl>
+    <div class="todo"><dt>作品名稱</dt><dd>【待填】</dd></div>
+    <div class="todo"><dt>系所</dt><dd>【待填】</dd></div>
+    <div class="todo"><dt>指導老師</dt><dd>【待填】</dd></div>
+    <div class="todo"><dt>展覽</dt><dd>【待填】</dd></div>
+    <div class="todo"><dt>日期地點</dt><dd>【待填】</dd></div>
+  </dl>
+  <details>
+    <summary>資料來源</summary>
+    <ul>
+      <li><a href="https://www.oecd.org/en/about/news/press-releases/2022/02/plastic-pollution-is-growing-relentlessly-as-waste-management-and-recycling-fall-short.html">OECD：全球塑膠垃圾與回收率</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11511331/">Polymers 2024：食品包裝材料的土壤分解研究</a></li>
+      <li><a href="https://www.dezeen.com/2019/01/18/margarita-talep-algae-bioplastic-packaging-design/">Margarita Talep，Desintegra.me</a></li>
+      <li><a href="https://www.designboom.com/project/agar-plasticity-potential-usefulness-agar-packaging/">AMAM，Agar Plasticity</a></li>
+      <li><a href="https://www.craftcouncil.org/magazine/article/agar-illuminated">宋宜萱，Agar Illuminated</a></li>
+      <li><a href="https://www.designboom.com/design/bioplastic-couture-collection-sustainable-fabric-options-not-lienx-11-16-2022/">NOT × LIENX</a></li>
+      <li><a href="https://www.hybridbody.human.cornell.edu/ecothreads">Cornell Hybrid Body Lab，EcoThreads</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Agar">洋菜的融化與凝固溫度</a></li>
+      <li>配方與測試結果：作者的實驗紀錄</li>
+    </ul>
+  </details>
 </footer>
 </body>
 </html>
