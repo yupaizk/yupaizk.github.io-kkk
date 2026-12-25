@@ -171,7 +171,7 @@ footer a { color: inherit; }
 .deck .fact { font-size: 1.375rem; }
 .deck .fact b { font-size: min(10rem, 24vh); }
 .deck .three { --h: min(24vw, 46vh); }
-.deck .future .three { --h: min(24vw, 46vh); }
+.deck .future .three { --h: min(20vw, 38vh); }
 
 .deck .lab { display: grid; grid-template-columns: 6fr 5fr; gap: 24px; align-items: center; }
 .deck .stage { height: min(68vh, 48vw); }
@@ -184,13 +184,10 @@ footer a { color: inherit; }
 .deck .show .art { --h: 72vh; margin: 0; }
 .deck .show .photo.ready { height: 66vh; }
 
-.deck .cannot { margin-top: 14px; }
 
 .deck main > .vision.on { grid-template-columns: auto 1fr; gap: 8px 48px; align-items: center; }
 .deck .ring { width: min(68vh, 46vw); margin: 0; }
 .deck .ring img { width: min(13.5vh, 9vw); }
-.deck .helps { text-align: left; gap: 18px; }
-.deck .helps h3 { font-size: 1.5rem; }
 
 .deck main > .end.on { grid-template: auto auto / 1fr 1fr; gap: 6vh 24px; }
 .deck .name { margin: 0; font-size: min(7.5rem, 10.5vw); align-self: end; }
@@ -227,15 +224,14 @@ s { color: #6B6B6B; }
 .deck footer details[open] { bottom: 58px; }
 
 /* 開始：像果凍一樣輕輕彈一下，箭頭往前推 */
-.start { animation: jelly 2.8s ease-in-out infinite; }
-.start::after { display: inline-block; animation: nudge 2.8s ease-in-out infinite; }
-.start:active { animation: none; transform: scale(.95); }
-@keyframes jelly { 0%, 50%, 100% { transform: none; } 60% { transform: scale(1.06, .92); } 70% { transform: scale(.96, 1.06); } 80% { transform: scale(1.025, .98); } 90% { transform: scale(.995, 1.01); } }
+.start, .next { animation: jelly 2.8s ease-in-out infinite; }
+.start::after, .next::after { display: inline-block; animation: nudge 2.8s ease-in-out infinite; }
+.start:active, .next:active { animation: none; scale: .95; }
+@keyframes jelly { 0%, 50%, 100% { scale: 1; } 60% { scale: 1.06 .92; } 70% { scale: .96 1.06; } 80% { scale: 1.025 .98; } 90% { scale: .995 1.01; } }
 @keyframes nudge { 0%, 50%, 100% { transform: none; } 66% { transform: translateX(.45em); } 84% { transform: translateX(-.08em); } }
 
 /* 材料：上面生物材料、中間塑膠、下面是解法 */
 .what p { margin: 0; }
-.idea { text-align: center; margin-top: 12px; }
 .deck .what p { font-size: 1.25rem; line-height: 1.6; }
 .row { padding: 24px 0; border-bottom: 1.5px solid var(--c); display: grid; gap: 16px; }
 .who { display: flex; align-items: center; gap: 16px; }
@@ -254,16 +250,26 @@ s { color: #6B6B6B; }
 .deck .fix b { font-size: 1.75rem; }
 
 /* 成果、計畫、產品、世界：一句標題、一句說明 */
-.tests h3, .goods h3 { font-size: 1.25rem; }
 .why { font-size: 1rem; line-height: 1.5; margin-top: 6px; }
 cite { display: block; font-style: normal; font-size: .875rem; color: #5A5A5A; margin-top: 2px; }
-.deck .tests h3 { font-size: 1.375rem; }
-.deck .goods h3 { font-size: 1.75rem; }
-.deck .tests article p { font-size: 1.0625rem; max-width: 13em; margin: 4px auto 0; }
+.tests h4 { font-weight: 500; font-size: 1.1875rem; color: var(--c); }
+.goods { grid-template-columns: 1fr 1fr; --h: 104px; }
+.goods h3 { font-size: 1.25rem; }
+.swap h2 { text-align: center; margin: 0 0 16px; font-size: 1.75rem; }
+/* 單行置中，超過一行就靠左 */
+.cols p, .cannot { width: fit-content; margin-left: auto; margin-right: auto; text-align: left; }
+.deck main > section:not(.hero) { padding-bottom: 14vh; }
+.deck .next { bottom: 4vh; }
+.deck footer details[open] { bottom: 14vh; }
+.deck .goods { grid-template-columns: none; --h: min(13.5vw, 26vh); }
+.deck .goods > * { padding: 10px 12px; }
+.deck .goods h3 { font-size: 1.625rem; }
+.deck .swap h2 { font-size: 2.25rem; margin-bottom: 3vh; }
 .deck .future h3 { font-size: 1.75rem; }
 .deck .future span { font-size: 1.25rem; }
-.deck .cannot { margin-top: 4vh; font-size: 1.25rem; }
-.deck .helps { gap: 4.5vh; }
+.deck .cannot { margin-top: 3vh; font-size: 1.25rem; }
+.deck .helps { text-align: left; gap: 5vh; }
 .deck .helps h3 { font-size: 2rem; }
+.deck .helps p { font-size: 1.25rem; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
