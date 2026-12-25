@@ -274,4 +274,7 @@ cite { display: block; font-style: normal; font-size: .875rem; color: #5A5A5A; m
 p, h3, h4 { text-wrap: balance; }
 .refs i { display: inline-block; }
 
+.who img.real { aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.deck .who img.real { height: auto; }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
