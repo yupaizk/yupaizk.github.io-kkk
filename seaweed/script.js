@@ -20,9 +20,7 @@
     [s({ wrinkle: .1 })],
     [s({ wrinkle: 1 }), s({ wrinkle: .1, melt: .35 }), s({ wrinkle: .9 })],
     [s({ wrinkle: 1 }), s({ wrinkle: 1, age: .4 }), s({ wrinkle: 1, age: .6, mold: 1 })],
-    [s({ wrinkle: .8, crack: 1 }), s({ wrinkle: 0, melt: 1 }), s({ wrinkle: .1 })],
-    [s({ melt: .5 }), s({ wrinkle: 1 })],
-    [s({ melt: .3 }), s({ melt: .3, pulse: 1 })]
+    [s({ wrinkle: .8, crack: 1 }), s({ wrinkle: 0, melt: 1 }), s({ wrinkle: .1 })]
   ];
   var film = new Film($('trait-film'), [{ x: .5, y: .5, r: .44, seed: 3.1, tint: AMBER }]);
   Object.assign(film.state, STATES[0][0]);
@@ -38,7 +36,7 @@
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { select(i); });
     t.addEventListener('keydown', function (e) {
-      var d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 3, ArrowUp: -3 }[e.key];
+      var d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 2, ArrowUp: -2 }[e.key];
       if (!d) return;
       e.preventDefault();
       var n = (i + d + tabs.length) % tabs.length;
@@ -79,7 +77,7 @@
 
   /* 換頁 */
   var IDLE = Number(new URLSearchParams(location.search).get('idle')) || 90;  // 沒人操作幾秒後回到首頁
-  var NAMES = ['首頁', '材料', '熬膠', '個性', '成果', '實驗', '計畫', '產品', '世界', '關於'];
+  var NAMES = ['首頁', '材料', '特性', '成果', '實驗', '計畫', '產品', '世界', '關於'];
   var pages = [].slice.call(document.querySelectorAll('main > section'));
   var page = 0;
   function button(cls, text, fn) {

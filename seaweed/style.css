@@ -20,9 +20,7 @@ h1, h2, h3, b, dt { font-weight: 700; }
 h3 { font-size: 1.5rem; line-height: 1.35; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .note { font-size: .9375rem; }
-.src { font-size: .875rem; line-height: 1.5; text-align: center; margin-top: 16px; color: #4A5A54; }
 .panels p { font-size: 1.0625rem; font-weight: 400; line-height: 1.6; margin-top: 8px; }
-.panels .src { font-size: .875rem; text-align: left; }
 .cols p { text-wrap: pretty; }
 .fact small { display: block; font-size: 1rem; line-height: 1.5; margin-top: 6px; }
 .tests article p { font-size: 1rem; line-height: 1.55; }
@@ -70,10 +68,9 @@ h1 { font-size: min(17vw, 9.5vh); }
 
 /* ── 個性 ── */
 .stage { position: relative; height: min(88vw, 46vh); display: grid; place-items: center; }
-.behind { font-weight: 700; font-size: 25vw; line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
 .film { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; }
 .film.no-gl { background: radial-gradient(circle, #E9D3A3 0 46%, transparent 46.5%); }
-.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+.tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
 .tabs button { min-height: 48px; border: 1.5px solid var(--line); border-radius: 24px; }
 .tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700; }
 .panels { display: grid; margin: 20px 0 12px; font-size: 1.25rem; font-weight: 500; line-height: 1.5; }
@@ -183,14 +180,12 @@ footer a { color: inherit; }
 .deck .fact { font-size: 1.375rem; }
 .deck .fact b { font-size: min(10rem, 24vh); }
 .deck .three { --h: min(24vw, 46vh); }
-.deck .make h3 { font-size: 2.25rem; }
 .deck .future .three { --h: min(18.5vw, 42vh); }
 
 .deck .lab { display: grid; grid-template-columns: 6fr 5fr; gap: 24px; align-items: center; }
 .deck .stage { height: min(68vh, 48vw); }
-.deck .behind { font-size: min(12.4vw, 18vh); }
 .deck .panels { margin: 28px 0 12px; font-size: 1.5rem; }
-.deck .panels p:not(.src) { font-size: 1.125rem; }
+.deck .panels p { font-size: 1.125rem; }
 
 .deck .four { grid-template-columns: none; --h: min(16vw, 32vh); }
 .deck .four .art { margin: 18px 0 20px; }
@@ -226,10 +221,9 @@ footer a { color: inherit; }
 
 /* ───────── 單色：純白底、全站一個顏色、字不加粗、細框 ───────── */
 :root { --c: #1E32E6; --kraft: #FFFFFF; --page: #FFFFFF; --ink: #1A1A1A; --line: var(--c); --rose: var(--c); }
-h1, h2, h3, b, dt, .name, .stop span, .ring span, .future span, .behind, summary, .show .art p { font-weight: 500; color: var(--c); }
+h1, h2, h3, b, dt, .name, .stop span, .ring span, .future span, summary, .show .art p { font-weight: 500; color: var(--c); }
 .sub, .fact, .station, .panels, .tabs button { color: var(--c); }
 .panels p { color: var(--ink); }
-.panels .src { color: #5A5A5A; }
 .fact small { color: var(--ink); }
 s { color: #6B6B6B; }
 .cols > * + *, .four > *, .six > *, .deck .cols > * + *, .deck .six > * { border-color: transparent !important; }
@@ -256,27 +250,23 @@ s { color: #6B6B6B; }
 @keyframes nudge { 0%, 50%, 100% { transform: none; } 66% { transform: translateX(.45em); } 84% { transform: translateX(-.08em); } }
 
 /* 材料：上面生物材料、中間塑膠、下面是解法 */
-.what h4 { font-weight: 500; font-size: 1.25rem; color: var(--c); margin: 0 0 4px; }
 .what p { margin: 0; }
+.six-note { text-align: center; margin-top: 12px; }
+.deck .what p { font-size: 1.25rem; line-height: 1.6; }
 .row { padding: 24px 0; border-bottom: 1.5px solid var(--c); display: grid; gap: 16px; }
 .who { display: flex; align-items: center; gap: 16px; }
 .who img { width: 96px; height: 96px; object-fit: contain; }
 .who h3 { margin: 0; font-size: 1.75rem; }
-.solve { margin: 28px 0 16px; font-size: 1.625rem; text-align: center; }
-.fix { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; text-align: center; }
+.fix { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 18px; text-align: center; }
 .fix span { display: block; color: #5A5A5A; }
 .fix b { display: block; font-size: 1.5rem; color: #C24E00; }
-.what .src { margin-top: 20px; }
 .deck .row { grid-template-columns: 1.15fr 1fr 1fr; gap: 0; padding: 2.4vh 0; align-items: center; }
-.deck .row > div + div { align-self: stretch; padding: 1.5vh 28px; }
+.deck .row > div + div { align-self: stretch; display: grid; align-content: center; padding: 1.5vh 28px; }
 .deck .row > div:nth-child(2) { border-left: 1.5px solid var(--c); }
 .deck .who { gap: 24px; }
-.deck .who img { width: 19vh; height: 19vh; }
+.deck .who img { width: 21vh; height: 21vh; }
 .deck .who h3 { font-size: 2.25rem; }
-.deck .what h4 { font-size: 1.5rem; }
-.deck .solve { margin: 3vh 0 1.8vh; font-size: 2rem; }
-.deck .fix { grid-template-columns: repeat(3, 1fr); }
+.deck .fix { margin-top: 5vh; grid-template-columns: repeat(3, 1fr); }
 .deck .fix b { font-size: 1.75rem; }
-.deck .what .src { margin-top: 1.8vh; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
