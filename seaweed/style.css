@@ -64,9 +64,6 @@ h1 { font-size: min(17vw, 9.5vh); }
 .stop[data-go="7"] img { height: calc(var(--s) * .72); }
 .stop span { font-size: 1.5rem; font-weight: 700; line-height: 1.4; }
 
-/* ── 塑膠 ── */
-.problem .cols { grid-template-columns: 1fr 1fr; }
-.problem .cols > * + * { border-top: 0; border-left: 1.5px solid var(--line); }
 .three { --h: 14vh; }
 .three > * { padding-block: 16px; }
 .fact b { display: block; font-weight: 300; font-size: clamp(4.5rem, 21vw, 7rem); line-height: 1.1; letter-spacing: -.05em; }
@@ -183,9 +180,6 @@ footer a { color: inherit; }
 .deck .cols > * + * { border-top: 0; border-left: 1.5px solid var(--line); }
 .deck .art { margin-bottom: 22px; }
 .deck .two { --h: min(19vw, 44vh); }
-.deck .what h3 { font-size: 2.25rem; }
-.deck .what .cols p { font-size: 1.1875rem; max-width: 19em; margin: 4px auto 0; }
-.deck .problem { --h: 30vh; gap: 8px; }
 .deck .fact { font-size: 1.375rem; }
 .deck .fact b { font-size: min(10rem, 24vh); }
 .deck .three { --h: min(24vw, 46vh); }
@@ -229,7 +223,6 @@ footer a { color: inherit; }
 .deck .refs > li { break-inside: avoid; }
 .deck .refs li li { font-size: .875rem; line-height: 1.5; }
 
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 /* ───────── 單色：純白底、全站一個顏色、字不加粗、細框 ───────── */
 :root { --c: #1E32E6; --kraft: #FFFFFF; --page: #FFFFFF; --ink: #1A1A1A; --line: var(--c); --rose: var(--c); }
@@ -239,7 +232,7 @@ h1, h2, h3, b, dt, .name, .stop span, .ring span, .future span, .behind, summary
 .panels .src { color: #5A5A5A; }
 .fact small { color: var(--ink); }
 s { color: #6B6B6B; }
-.cols > * + *, .problem .cols > * + *, .four > *, .six > *, .deck .cols > * + *, .deck .six > * { border-color: transparent !important; }
+.cols > * + *, .four > *, .six > *, .deck .cols > * + *, .deck .six > * { border-color: transparent !important; }
 .paged main::after { display: none; }
 .deck main { box-shadow: none; }
 .ring::before { border: 1.5px solid var(--c); }
@@ -254,3 +247,36 @@ s { color: #6B6B6B; }
 .deck .station[aria-current], .deck .station.lit { background: var(--c); color: #fff; border-radius: 4px; }
 .deck .next { bottom: 4px; box-shadow: none; }
 .deck footer details[open] { bottom: 58px; }
+
+/* 開始：像果凍一樣輕輕彈一下，箭頭往前推 */
+.start { animation: jelly 2.8s ease-in-out infinite; }
+.start::after { display: inline-block; animation: nudge 2.8s ease-in-out infinite; }
+.start:active { animation: none; transform: scale(.95); }
+@keyframes jelly { 0%, 50%, 100% { transform: none; } 60% { transform: scale(1.06, .92); } 70% { transform: scale(.96, 1.06); } 80% { transform: scale(1.025, .98); } 90% { transform: scale(.995, 1.01); } }
+@keyframes nudge { 0%, 50%, 100% { transform: none; } 66% { transform: translateX(.45em); } 84% { transform: translateX(-.08em); } }
+
+/* 材料：上面生物材料、中間塑膠、下面是解法 */
+.what h4 { font-weight: 500; font-size: 1.25rem; color: var(--c); margin: 0 0 4px; }
+.what p { margin: 0; }
+.row { padding: 24px 0; border-bottom: 1.5px solid var(--c); display: grid; gap: 16px; }
+.who { display: flex; align-items: center; gap: 16px; }
+.who img { width: 96px; height: 96px; object-fit: contain; }
+.who h3 { margin: 0; font-size: 1.75rem; }
+.solve { margin: 28px 0 16px; font-size: 1.625rem; text-align: center; }
+.fix { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; text-align: center; }
+.fix span { display: block; color: #5A5A5A; }
+.fix b { display: block; font-size: 1.5rem; color: #C24E00; }
+.what .src { margin-top: 20px; }
+.deck .row { grid-template-columns: 1.15fr 1fr 1fr; gap: 0; padding: 2.4vh 0; align-items: center; }
+.deck .row > div + div { align-self: stretch; padding: 1.5vh 28px; }
+.deck .row > div:nth-child(2) { border-left: 1.5px solid var(--c); }
+.deck .who { gap: 24px; }
+.deck .who img { width: 19vh; height: 19vh; }
+.deck .who h3 { font-size: 2.25rem; }
+.deck .what h4 { font-size: 1.5rem; }
+.deck .solve { margin: 3vh 0 1.8vh; font-size: 2rem; }
+.deck .fix { grid-template-columns: repeat(3, 1fr); }
+.deck .fix b { font-size: 1.75rem; }
+.deck .what .src { margin-top: 1.8vh; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
