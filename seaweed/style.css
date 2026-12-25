@@ -80,8 +80,10 @@ h1 { font-size: min(17vw, 9.5vh); }
 .four > *:nth-child(2) { border-top: 0; }
 .four > *:nth-child(even) { border-left: 1.5px solid var(--line); }
 .tests .art { margin-top: 12px; }
-.trio img { height: 66%; margin-inline: -7%; }
-.trio img:nth-child(2) { height: 100%; z-index: 1; }
+.dry { gap: 0; }
+.dry img { height: 72%; }
+.dry img:nth-child(2) { height: 56%; }
+.dry img:nth-child(3) { height: 38%; }
 .duo img { height: 72%; }
 article:has(.ready) .art { display: none; }
 .tests .photo { height: var(--h); margin: 12px 0 14px; }
