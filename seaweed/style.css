@@ -87,9 +87,6 @@ article:has(.ready) .art { display: none; }
 .tests .photo { height: var(--h); margin: 12px 0 14px; }
 
 /* ── 實驗 ── */
-.show .art { --h: min(80vw, 54vh); position: relative; margin: 6vh 0 0; }
-.show .art p { position: absolute; inset: 0; display: grid; place-content: center; font-size: 1.5rem; font-weight: 700; }
-.show:has(.ready) .art { display: none; }
 
 .future span { color: var(--rose); font-weight: 700; }
 
@@ -181,8 +178,6 @@ footer a { color: inherit; }
 .deck .four { grid-template-columns: none; --h: min(17.5vw, 34vh); }
 .deck .four .art { margin: 18px 0 20px; }
 .deck .tests .photo { height: var(--h); margin: 18px 0 20px; }
-.deck .show .art { --h: 72vh; margin: 0; }
-.deck .show .photo.ready { height: 66vh; }
 
 
 .deck main > .vision.on { grid-template-columns: auto 1fr; gap: 8px 48px; align-items: center; }
@@ -202,7 +197,7 @@ footer a { color: inherit; }
 
 /* ───────── 單色：純白底、全站一個顏色、字不加粗、細框 ───────── */
 :root { --c: #1E32E6; --kraft: #FFFFFF; --page: #FFFFFF; --ink: #1A1A1A; --line: var(--c); --rose: var(--c); }
-h1, h2, h3, b, dt, .name, .stop span, .ring span, .future span, summary, .show .art p { font-weight: 500; color: var(--c); }
+h1, h2, h3, b, dt, .name, .stop span, .ring span, .future span, summary { font-weight: 500; color: var(--c); }
 .sub, .fact, .station, .panels, .tabs button { color: var(--c); }
 .panels p { color: var(--ink); }
 .fact small { color: var(--ink); }
@@ -243,8 +238,9 @@ s { color: #6B6B6B; }
 .deck .row { grid-template-columns: 1.15fr 1fr 1fr; gap: 0; padding: 2.4vh 0; align-items: center; }
 .deck .row > div + div { align-self: stretch; display: grid; align-content: center; padding: 1.5vh 28px; }
 .deck .row > div:nth-child(2) { border-left: 1.5px solid var(--c); }
-.deck .who { gap: 24px; }
-.deck .who img { width: 21vh; height: 21vh; }
+.deck .who { gap: 20px; }
+.who h3 { white-space: nowrap; }
+.deck .who img { width: min(21vh, 13vw); height: 21vh; }
 .deck .who h3 { font-size: 2.25rem; }
 .deck .fix { margin-top: 5vh; grid-template-columns: repeat(3, 1fr); }
 .deck .fix b { font-size: 1.75rem; }
@@ -271,5 +267,9 @@ cite { display: block; font-style: normal; font-size: .875rem; color: #5A5A5A; m
 .deck .helps { text-align: left; gap: 5vh; }
 .deck .helps h3 { font-size: 2rem; }
 .deck .helps p { font-size: 1.25rem; }
+
+/* 斷行：手排的斷句（br.l），不留孤字 */
+p, h3, h4 { text-wrap: balance; }
+.refs i { display: inline-block; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
