@@ -277,4 +277,12 @@ p, h3, h4 { text-wrap: balance; }
 .who img.real { aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 .deck .who img.real { height: auto; }
 
+/* 圓點對齊、標題和內文留一點距離、來源的附註不縮排 */
+.dry, .duo { align-items: center; }
+.cols h3 + p, .cols h4 + p, .cols p + .why, .helps h3 + p { margin-top: 6px; }
+.refs i { margin-left: 0; }
+.refs a { margin-right: .5em; }
+html:not(.deck) .w { display: none; }
+.deck .who { min-height: 21vh; }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
