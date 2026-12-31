@@ -40,7 +40,7 @@ function go(i, push = true) {
     $('#jump').hidden = !nx;
     bar.classList.toggle('end', !!nx && n === own.length - 1);
     $('#next').setAttribute('aria-label', n < own.length - 1 ? '下一頁' : nx ? '下一件作品' : '回首頁');
-    [1, 2, 3].forEach(q => { const w = el.dataset.tone[q - 1] === 'w'; bar.style.setProperty('--t' + q, w ? '#fff' : '#141414'); bar.classList.toggle('s' + q, w); });
+    [1, 2, 3].forEach(q => { const w = el.dataset.tone[q - 1] === 'w'; bar.style.setProperty('--t' + q, w ? '#fff' : '#047df2'); bar.classList.toggle('s' + q, w); });
   }
   if (el && el.classList.contains('uintro') && !scroll) $('#ut').play().catch(() => {});
   if (was !== w) { if (el || !was) scrollTo(0, 0); else $('.tiles').scrollIntoView({ behavior: 'instant' }); }
@@ -90,11 +90,43 @@ fig.onpointermove = e => {
 };
 fig.onpointerup = fig.onpointercancel = () => { grab = null; };
 
+/* 動態 */
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+slides.forEach(s => {
+  const h = s.querySelector('h2');
+  if (h) {
+    h.setAttribute('aria-label', h.textContent);
+    h.innerHTML = [...h.textContent].map((c, i) => `<span class="c" aria-hidden="true" style="--i:${i}">${c}</span>`).join('');
+  }
+  for (const q of ['p', 'figure', '.bach .row img', '.styles button']) s.querySelectorAll(q).forEach((e, i) => e.style.setProperty('--i', i));
+});
+document.querySelectorAll('.tile').forEach((t, i) => t.style.setProperty('--i', i));
+new IntersectionObserver(([e]) => $('.tiles').classList.toggle('seen', e.isIntersecting), { threshold: .05 }).observe($('.tiles'));
+/* 封面跟著滑鼠輕輕移動 */
+$('.cov').addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || calm.matches) return;
+  $('.cov').style.setProperty('--px', (.5 - e.clientX / innerWidth) * 16 + 'px');
+  $('.cov').style.setProperty('--py', (.5 - e.clientY / innerHeight) * 10 + 'px');
+});
+/* 風格頁自動輪播，按過按鈕就停 */
+let auto = true, seen = -1;
+for (let n = 1; n < 9; n++) new Image().src = `img/nail${n}.webp`;
+setInterval(() => {
+  if (!auto || calm.matches || document.hidden ) return;
+  if (at < 0 || !slides[at].classList.contains('under') || root.classList.contains('scroll')) { seen = -1; return; }
+  if (seen !== at) { seen = at; return; }
+  const b = [...document.querySelectorAll('.styles button')];
+  pick(b[(b.findIndex(o => o.getAttribute('aria-pressed') === 'true') + 1) % b.length]);
+}, 2400);
+
 /* UNDERTONE：換風格 */
-document.querySelectorAll('.styles button').forEach(b => { b.onclick = () => {
+function pick(b) {
   document.querySelectorAll('.styles button').forEach(o => o.setAttribute('aria-pressed', o === b));
-  $('#set').src = `img/nail${b.dataset.n}.webp`; $('#set').alt = b.textContent + '風格的五片指甲';
-}; });
+  const set = $('#set');
+  set.src = `img/nail${b.dataset.n}.webp`; set.alt = b.textContent + '風格的五片指甲';
+  set.classList.remove('swap'); void set.offsetWidth; set.classList.add('swap');
+}
+document.querySelectorAll('.styles button').forEach(b => { b.onclick = () => { auto = false; pick(b); }; });
 document.querySelectorAll('a.tile').forEach(a => { a.onclick = e => { e.preventDefault(); go(first(a.hash.slice(1))); }; });
 $('#home').onclick = e => { e.preventDefault(); go(-1); };
 /* 滑鼠真的移動時才換主視覺，捲動經過不算 */
