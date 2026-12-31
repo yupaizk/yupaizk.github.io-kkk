@@ -494,3 +494,21 @@ h2 .c{display:inline-block;white-space:pre}
 }
 @media(prefers-reduced-motion:reduce){*,::before{animation:none!important}}
 @media print{*,::before{animation:none!important}}
+
+/* 封面圓圈：內圈的線和星星像唱片一樣慢慢轉，外圍一圈圈光暈往外散；字不動 */
+.rip{fill:none;stroke:#fff;stroke-width:5;opacity:0;transform-box:fill-box;transform-origin:center}
+.orb{transform-box:view-box;transform-origin:800px 541px}
+@keyframes a-orb{to{rotate:360deg}}
+@keyframes a-rip{from{opacity:.75;scale:1}to{opacity:0;scale:1.32}}
+@media screen{.orb{animation:a-orb 40s linear infinite}.rip{animation:a-rip 5s 1s ease-out infinite}.rip.r2{animation-delay:3.5s}
+.cov svg{overflow:visible}.cov .cw{--z:1.02;transform-origin:50% 100%;transform:translate(var(--px,0),var(--py,0)) scale(var(--z))}
+@media(max-width:1300px) and (min-aspect-ratio:1/1){.cov .cw{--z:.9}}}
+/* 左下校名：校名大、系所小，深藍 */
+.sch span{display:block;font-weight:500}.sch span:first-child{font-weight:700;font-size:1.9em;line-height:1.3;letter-spacing:.06em;margin-bottom:.25em}
+@media(min-aspect-ratio:1/1){.sch{color:#0a50b4;font-size:clamp(14px,1.2vw,22px);line-height:1.5}}
+@media print{.sch{color:#0a50b4;left:36px;bottom:36px;font-size:17px;line-height:1.5}}
+/* 鼠標：平常是藍圈圈，可以點的地方變星星 */
+@media(hover:hover) and (pointer:fine){
+html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='9' fill='none' stroke='%23fff' stroke-width='8'/%3E%3Ccircle cx='14' cy='14' r='9' fill='none' stroke='%23047df2' stroke-width='4'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23047df2'/%3E%3C/svg%3E") 14 14,auto}
+a,button,.tile,#fig,#bar :is(a,button){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpolygon points='18.0,4.5 21.9,13.2 31.3,14.2 24.3,20.5 26.2,29.8 18.0,25.1 9.8,29.8 11.7,20.5 4.7,14.2 14.1,13.2' fill='%23047df2' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 18 18,pointer!important}
+}
