@@ -432,3 +432,7 @@ h2,.strip .lead{font-weight:500;letter-spacing:0}
 @media print{.touch .side,.origin .txt{transform:none}.touch .side{top:120px}.origin .txt{top:200px}}
 /* 封面漸層收到最底，不蓋到臉 */
 .cov::after{height:13%;background:linear-gradient(#047df200,#047df2b3 45%,#047df2)}.sch{bottom:max(2.6vh,16px)}#see{bottom:max(3vh,18px)}
+
+/* 封面橫式構圖：圓框完整、人物整個頭都看得到 */
+@media (min-aspect-ratio:1/1){.cov{background:linear-gradient(#0474e6,#1a92fb 45%,#8ad8fb 80%,#c9effd)}.cov::after{display:none}.sch{color:#141414;bottom:max(3.6vh,20px);left:max(32px,2.1vw)}.sch span{display:block}#see{background:#047df2;color:#fff;bottom:max(3.6vh,20px);right:max(32px,2.1vw)}}
+@media print{.cov{background:linear-gradient(#0474e6,#1a92fb 45%,#8ad8fb 80%,#c9effd)}.cov::after{display:none}.sch{color:#141414;left:34px}.sch span{display:block}}
