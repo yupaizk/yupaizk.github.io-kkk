@@ -430,3 +430,5 @@ h2,.strip .lead{font-weight:500;letter-spacing:0}
 .artone h2{top:calc(50% - 325px)}
 @media print{.bend .row,.bitem .row{height:auto;grid-template-rows:auto}.bend h2{top:142px}.bend .row{top:258px}.bitem h2{top:113px!important}.bitem .row{top:215px;grid-template-rows:300px 300px}.bitem .row img{height:240px}}
 @media print{.touch .side,.origin .txt{transform:none}.touch .side{top:120px}.origin .txt{top:200px}}
+/* 封面漸層收到最底，不蓋到臉 */
+.cov::after{height:13%;background:linear-gradient(#047df200,#047df2b3 45%,#047df2)}.sch{bottom:max(2.6vh,16px)}#see{bottom:max(3vh,18px)}
