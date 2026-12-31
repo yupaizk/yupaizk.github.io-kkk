@@ -135,9 +135,6 @@ let mx, my;
 addEventListener('pointermove', e => { if (mx !== undefined && (e.clientX !== mx || e.clientY !== my)) tiles.classList.add('live'); mx = e.clientX; my = e.clientY; }, { passive: true });
 addEventListener('scroll', () => tiles.classList.remove('live'), { passive: true });
 
-/* 公開網站上，訪客打不開的私人頁面按鈕先收起來 */
-if (location.hostname.endsWith('github.io')) document.querySelectorAll('.slide a[href*="claude.ai/"]').forEach(a => a.remove());
-
 $('#prev').onclick = prev;
 $('#next').onclick = next;
 $('#jump').onclick = () => go(first(works[works.indexOf(slides[at].dataset.work) + 1]));
